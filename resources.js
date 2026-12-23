@@ -34,6 +34,7 @@ const neuroscienceResources = [
 const resourceGrid = document.querySelector('#resource-grid');
 const resourceSearch = document.querySelector('#resource-search');
 const resourceEmpty = document.querySelector('#resource-empty');
+const resourceStatus = document.querySelector('#resource-status');
 const resourceFilters = document.querySelectorAll('.resource-filter');
 let activeCategory = 'all';
 
@@ -53,12 +54,17 @@ const renderResources = () => {
     </article>
   `).join('');
   resourceEmpty.hidden = matches.length > 0;
+  resourceStatus.textContent = `${matches.length} ${matches.length === 1 ? 'resource' : 'resources'} found`;
 };
 
 resourceFilters.forEach((filter) => {
   filter.addEventListener('click', () => {
     activeCategory = filter.dataset.category;
-    resourceFilters.forEach((item) => item.classList.toggle('is-active', item === filter));
+    resourceFilters.forEach((item) => {
+      const active = item === filter;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
     renderResources();
   });
 });
