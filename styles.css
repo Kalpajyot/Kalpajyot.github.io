@@ -125,7 +125,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   background: var(--accent);
   box-shadow: var(--shadow);
 }
-.hero-banner img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; }
+.hero-banner img { display: block; width: 100%; height: auto; }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr);
@@ -413,7 +413,6 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   .nav-links a::after { right: auto; width: 40px; }
   .theme-toggle { align-self: flex-start; margin-top: 8px; }
   .hero-banner { margin-top: 20px; border-radius: 5px; }
-  .hero-banner img { aspect-ratio: 16 / 7; }
   .hero { display: flex; min-height: auto; flex-direction: column; align-items: stretch; gap: 42px; padding-top: 60px; padding-bottom: 72px; }
   .hero-copy { order: 1; }
   .hero-photo-wrap { order: 0; align-self: center; width: min(62%, 230px); }
