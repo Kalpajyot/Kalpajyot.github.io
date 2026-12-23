@@ -1,0 +1,3285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive chapter guide to the movement section of Kandel’s Principles of Neural Science.">
+  <title>Neural Control of Movement</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #192b3b;
+      --muted: #485e71;
+      --accent: #194c88;
+      --line: #c8d5e2;
+      --surface: #fff;
+      --page: #f1f5f9;
+      font: 100%/1.55 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--page); }
+    a { color: var(--accent); text-underline-offset: 0.16em; }
+    a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 3px solid #245b9b;
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    h1, h2, p { margin: 0; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .breadcrumbs {
+      max-width: 78rem;
+      margin: auto;
+      padding: 0.8rem clamp(1rem, 4vw, 2.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.7rem;
+      align-items: baseline;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .breadcrumbs a { font-weight: 650; }
+    .breadcrumb-level {
+      margin-inline-start: auto;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .overview-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 1rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .zoom-controls { display: flex; gap: 0.4rem; align-items: center; }
+    button {
+      min-width: 2.45rem;
+      min-height: 2.45rem;
+      padding: 0.2rem 0.65rem;
+      border: 1px solid #91a9be;
+      border-radius: 0.45rem;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: #eaf3ff; }
+    button:disabled { opacity: 0.45; cursor: default; }
+    #zoom-level { min-width: 3.15rem; text-align: center; font-variant-numeric: tabular-nums; }
+    #overview-viewer {
+      height: clamp(29rem, calc(100dvh - 6.85rem), 1200px);
+      overflow: auto;
+      background: #e8eef4;
+    }
+    #overview-viewer > svg { display: block; width: min(100%, 1920px); height: auto; margin-inline: auto; }
+    .chapter-hit:hover > .hit-frame, .chapter-hit:focus-visible > .hit-frame {
+      stroke: #173f6d;
+      stroke-width: 4;
+    }
+    .chapter-hit:focus-visible { outline: none; }
+    .chapter-hit:hover > .chapter-tag, .chapter-hit:focus-visible > .chapter-tag { fill: #245b9b; }
+    .chapter-hit > .chapter-tag { fill: #253f56; stroke: #fff; stroke-width: 1.4; }
+    .chapter-hit > .chapter-tag-label { fill: #fff; font: bold 14px Arial,sans-serif; }
+    .chapter-index, .reader { max-width: 75rem; margin: auto; padding: clamp(1.2rem, 4vw, 2.8rem); }
+    .chapter-index h2 { font-size: 1.25rem; margin-bottom: 0.9rem; }
+    .chapter-grid {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+      gap: 0.65rem;
+    }
+    .chapter-grid a {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      padding: 0.75rem 0.85rem;
+      height: 100%;
+      border: 1px solid var(--line);
+      border-radius: 0.55rem;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .chapter-grid a:hover { border-color: #416993; background: #eff6ff; }
+    .chapter-grid .chapter-number {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .page-heading {
+      font-size: clamp(1.85rem, 4.3vw, 3.2rem);
+      line-height: 1.13;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .page-heading:focus, #overview-heading:focus { outline: none; }
+    .chapter-label { color: var(--muted); font-weight: 650; margin-bottom: 0.35rem; }
+    .lede {
+      max-width: 68ch;
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 1.07rem;
+    }
+    .chart-instruction { color: var(--muted); margin: 1.3rem 0 0.5rem; font-size: 0.93rem; }
+    .flowchart {
+      position: relative;
+      max-width: 58rem;
+      border: 1px solid var(--line);
+      border-radius: 0.85rem;
+      background: var(--surface);
+      padding: 1.25rem clamp(1.1rem, 4vw, 3.2rem);
+      display: grid;
+      gap: 1.85rem;
+      overflow: hidden;
+    }
+    .flow-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .flow-edge { fill: none; stroke: #546e84; stroke-width: 1.8; }
+    .flow-edge.return { stroke: #287789; stroke-dasharray: 5 4; }
+    .flow-row { display: flex; justify-content: center; align-items: stretch; gap: clamp(1rem, 4vw, 3rem); }
+    .flow-node {
+      position: relative;
+      display: grid;
+      gap: 0.23rem;
+      align-content: center;
+      text-align: center;
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 21rem;
+      padding: 0.62rem 0.7rem;
+      border: 1.5px solid var(--node-border, #9db1c2);
+      border-radius: 0.6rem;
+      background: var(--node-bg, #f2f6fa);
+      color: var(--node-ink, #203e57);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .flow-node strong { line-height: 1.24; }
+    .flow-node span { font-size: 0.9rem; line-height: 1.32; }
+    .flow-node:hover, .flow-node:focus-visible { border-color: currentColor; text-decoration: underline; }
+    .tone-cortical { --node-bg: #eaf3ff; --node-border: #83a9d4; --node-ink: #194c88; }
+    .tone-spinal { --node-bg: #e9f5ee; --node-border: #86b6a0; --node-ink: #225e4a; }
+    .tone-cerebellar { --node-bg: #fff0e2; --node-border: #d99a60; --node-ink: #8b420a; }
+    .tone-basal { --node-bg: #f2ecfb; --node-border: #b09bce; --node-ink: #644290; }
+    .tone-execution { --node-bg: #fff0ef; --node-border: #d89897; --node-ink: #953539; }
+    .flow-node.research-focus {
+      --node-bg: #153e6e;
+      --node-border: #4c8bd2;
+      --node-ink: #fff;
+      border-width: 2px;
+    }
+    .chart-note { margin-top: 0.55rem; color: var(--muted); font-size: 0.88rem; }
+    .reader-footer { max-width: 58rem; margin-top: 1.45rem; color: var(--muted); font-size: 0.95rem; }
+    .source-line + .source-line { margin-top: 0.25rem; }
+    .page-navigation {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.55rem 1.5rem;
+    }
+    .page-navigation a { font-weight: 650; }
+    .explanation {
+      max-width: 58rem;
+      margin-top: 1.2rem;
+      padding: clamp(0.95rem, 3vw, 1.8rem);
+      border: 1px solid var(--line);
+      border-radius: 0.85rem;
+      background: var(--surface);
+    }
+    .explanation h2 { font-size: 1.22rem; }
+    .explanation ul { padding-left: 1.35rem; margin: 0.6rem 0 0; }
+    .explanation li { padding-left: 0.13rem; }
+    .explanation li + li { margin-top: 0.65rem; }
+    .mechanism { margin: 1.4rem 0 0; }
+    .mechanism figcaption { font-weight: 650; margin-bottom: 0.55rem; }
+    .sequence {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      flex-wrap: wrap;
+    }
+    .sequence-step {
+      padding: 0.45rem 0.6rem;
+      background: var(--node-bg, #f2f6fa);
+      border: 1px solid var(--node-border, #9db1c2);
+      border-radius: 0.4rem;
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--node-ink, #203e57);
+    }
+    .sequence-arrow { color: #526d82; font-weight: 700; }
+    .depth-link {
+      max-width: 58rem;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      border: 1px solid #83a9d4;
+      border-radius: 0.65rem;
+      background: #eaf3ff;
+      text-decoration: none;
+    }
+    .depth-link:hover { border-color: var(--accent); text-decoration: underline; }
+    .depth-link strong, .depth-link small { display: block; }
+    .depth-link small { color: var(--muted); font-size: 0.9rem; }
+    .mechanism-steps {
+      max-width: 58rem;
+      margin: 1.2rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 1.55rem;
+      list-style: none;
+    }
+    .mechanism-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--node-border, #9db1c2);
+      border-radius: 0.65rem;
+      background: var(--surface);
+      break-inside: avoid;
+    }
+    .mechanism-step + .mechanism-step::before {
+      content: "↓";
+      position: absolute;
+      inset-block-end: 100%;
+      inset-inline-start: 1.55rem;
+      color: var(--muted);
+      line-height: 1.55rem;
+      font-weight: 700;
+    }
+    .step-index {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      color: var(--node-ink, var(--accent));
+      background: var(--node-bg, #eaf3ff);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .mechanism-step h2, .case-card h2 { font-size: 1.08rem; margin-bottom: 0.25rem; }
+    .case-grid {
+      max-width: 58rem;
+      margin-top: 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+      gap: 0.85rem;
+    }
+    .case-card {
+      padding: 0.95rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      background: var(--surface);
+      break-inside: avoid;
+    }
+    .case-card h2 { color: var(--node-ink, var(--accent)); }
+    @media (max-width: 44rem) {
+      #overview-viewer { height: clamp(15rem, 63vw, 31rem); }
+      .flow-node span { font-size: 0.82rem; }
+    }
+    @page { size: landscape; margin: 8mm; }
+    @media print {
+      body { background: #fff; }
+      .site-header, .overview-tools, .chapter-index, .page-navigation, .depth-link { display: none; }
+      #overview-viewer { height: auto; overflow: visible; background: #fff; }
+      #overview-viewer > svg { width: 100% !important; break-inside: avoid; }
+      .reader { max-width: none; padding: 0; }
+      .flowchart, .explanation { break-inside: avoid; }
+      .flowchart { gap: 1.05rem; padding-block: 0.75rem; }
+      .flow-node { padding-block: 0.34rem; }
+      .reader, #overview-viewer { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+      <nav id="breadcrumbs" class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="#chapters">Browse chapters</a>
+    </nav>
+  </header>
+  <main>
+    <section id="overview">
+      <h1 id="overview-heading" class="visually-hidden" tabindex="-1">Neural Control of Movement</h1>
+      <div class="overview-tools" id="overview-tools" hidden>
+        <p>Select a numbered block to open its chapter.</p>
+        <div class="zoom-controls" role="group" aria-label="Overview zoom">
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="fit" aria-label="Fit diagram to window">Fit</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <output id="zoom-level" aria-label="Zoom relative to fit">100%</output>
+        </div>
+      </div>
+      <div id="overview-viewer" tabindex="0" aria-label="Scrollable chapter overview diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" role="img" aria-labelledby="title description">
+  <title id="title">Neural Control of Movement</title>
+  <desc id="description">Three branches organize the movement control system: movement generation, voluntary movement, and modulatory systems. A highlighted movement preparation box bridges the motor cortices and neural drive to muscle. Dashed lines show sensory feedback to spinal circuits, motor cortex, cerebellum, and sensorimotor control.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #192b3b; }
+      .title { font-size: 52px; font-weight: 700; letter-spacing: -1.4px; }
+      .subtitle { font-size: 22px; fill: #485e71; }
+      .branch { font-size: 20px; font-weight: 700; letter-spacing: 1.05px; }
+      .heading { font-size: 26px; font-weight: 700; }
+      .subheading { font-size: 22px; font-weight: 700; }
+      .body { font-size: 19px; }
+      .prep-detail { font-size: 18px; }
+      .small { font-size: 17px; }
+      .note { font-size: 16px; fill: #485e71; }
+      .center { text-anchor: middle; }
+      .navy { fill: #203e57; }
+      .white { fill: #fff; }
+      .blue-text { fill: #194c88; }
+      .green-text { fill: #225e4a; }
+      .orange-text { fill: #8b420a; }
+      .purple-text { fill: #644290; }
+      .red-text { fill: #953539; }
+      .teal-text { fill: #166073; }
+      .panel { fill: #f7f9fc; stroke: #d8e2ec; stroke-width: 1.4; }
+      .neutral-card { fill: #f2f6fa; stroke: #9db1c2; stroke-width: 1.6; }
+      .blue-card { fill: #eaf3ff; stroke: #83a9d4; stroke-width: 1.7; }
+      .green-card { fill: #e9f5ee; stroke: #86b6a0; stroke-width: 1.7; }
+      .orange-card { fill: #fff0e2; stroke: #d99a60; stroke-width: 1.7; }
+      .purple-card { fill: #f2ecfb; stroke: #b09bce; stroke-width: 1.7; }
+      .red-card { fill: #fff0ef; stroke: #d89897; stroke-width: 1.7; }
+      .teal-card { fill: #e9f6f8; stroke: #80b6c0; stroke-width: 1.7; }
+      .edge { fill: none; stroke: #47627a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .command { stroke: #245b9b; stroke-width: 4.4; }
+      .spinal { stroke: #2b775a; }
+      .cerebellar { stroke: #ad591d; }
+      .basal { stroke: #7951a5; }
+      .execution { stroke: #b14448; stroke-width: 3; }
+      .copy { stroke-dasharray: 2 5; }
+      .feedback { stroke: #287789; stroke-width: 2.5; stroke-dasharray: 8 6; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#47627a"/>
+    </marker>
+    <marker id="command" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.3" markerHeight="3.3" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#245b9b"/>
+    </marker>
+    <marker id="spinal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#2b775a"/>
+    </marker>
+    <marker id="cerebellar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#ad591d"/>
+    </marker>
+    <marker id="basal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#7951a5"/>
+    </marker>
+    <marker id="execution" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.3" markerHeight="4.3" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#b14448"/>
+    </marker>
+    <marker id="feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#287789"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1200" fill="#fff"/>
+  <text x="95" y="73" class="title">Neural Control of Movement</text>
+  <text x="97" y="107" class="subtitle">Based on Kandel’s <tspan font-style="italic">Principles of Neural Science</tspan>, 6th ed., Part V · Movement</text>
+
+  <g aria-label="Three branches of the movement control system">
+    <rect x="95" y="338" width="410" height="361" rx="14" class="panel"/>
+    <rect x="530" y="338" width="860" height="361" rx="14" class="panel"/>
+    <rect x="1415" y="338" width="410" height="361" rx="14" class="panel"/>
+    <text x="300" y="369" class="branch center green-text">A. MOVEMENT GENERATION</text>
+    <text x="960" y="369" class="branch center blue-text">B. VOLUNTARY MOVEMENT PATHWAY</text>
+    <text x="1620" y="369" class="branch center purple-text">C. MODULATORY SYSTEMS</text>
+  </g>
+
+  <g aria-label="Information flow">
+    <path d="M960 181V203" class="edge" marker-end="url(#arrow)"/>
+    <path d="M960 286V311" class="edge"/>
+    <path d="M960 311H300V338" class="edge" marker-end="url(#arrow)"/>
+    <path d="M960 311H1620V338" class="edge" marker-end="url(#arrow)"/>
+    <path d="M960 311V338" class="edge" marker-end="url(#arrow)"/>
+    <path d="M960 375V389" class="edge" marker-end="url(#arrow)"/>
+    <path d="M960 477V508" class="edge command" marker-end="url(#command)"/>
+    <path d="M960 670V760" class="edge command" marker-end="url(#command)"/>
+    <path d="M960 379H640V516" class="edge" marker-end="url(#arrow)"/>
+    <path d="M1135 477V494H1283V516" class="edge" marker-end="url(#arrow)"/>
+    <path d="M640 675V782H700" class="edge" marker-end="url(#arrow)"/>
+    <path d="M1283 675V813H1220" class="edge" marker-end="url(#arrow)"/>
+    <path d="M300 543V496" class="edge spinal" marker-end="url(#spinal)"/>
+    <path d="M485 477H517V818H700" class="edge spinal" marker-end="url(#spinal)"/>
+    <path d="M1435 420H1179" class="edge basal" marker-end="url(#basal)"/>
+    <path d="M1435 578H1427V448H1179" class="edge cerebellar" marker-end="url(#cerebellar)"/>
+    <path d="M1179 466H1405V631H1435" class="edge cerebellar copy" marker-end="url(#cerebellar)"/>
+    <path d="M960 842V858" class="edge execution" marker-end="url(#execution)"/>
+    <path d="M960 924V945" class="edge execution" marker-end="url(#execution)"/>
+    <path d="M960 995V1018" class="edge feedback" marker-end="url(#feedback)"/>
+    <path d="M673 1063H60V465H115" class="edge feedback" marker-end="url(#feedback)"/>
+    <path d="M1247 1063H1860V247H1400" class="edge feedback" marker-end="url(#feedback)"/>
+    <path d="M1860 383H1210V403H1179" class="edge feedback" marker-end="url(#feedback)"/>
+    <path d="M1860 605H1805" class="edge feedback" marker-end="url(#feedback)"/>
+    <path d="M1610 1063V1017" class="edge feedback" marker-end="url(#feedback)"/>
+    <circle cx="1860" cy="383" r="4" fill="#287789"/>
+    <circle cx="1860" cy="605" r="4" fill="#287789"/>
+    <circle cx="1610" cy="1063" r="4" fill="#287789"/>
+  </g>
+
+  <g aria-label="Movement control and sensorimotor principles">
+    <rect x="650" y="129" width="620" height="52" rx="12" fill="#203e57"/>
+    <text x="960" y="163" class="heading center white">Movement Control System</text>
+    <rect x="520" y="203" width="880" height="83" rx="12" class="neutral-card"/>
+    <text x="960" y="237" class="heading center">Principles of Sensorimotor Control</text>
+    <text x="960" y="265" class="body center">Intention and goals · Internal models · Sensorimotor transformations · Feedforward and feedback</text>
+  </g>
+
+  <g aria-label="Spinal circuits and locomotion">
+    <rect x="115" y="398" width="370" height="98" rx="10" class="green-card"/>
+    <text x="135" y="430" class="subheading green-text">Spinal sensorimotor integration</text>
+    <text x="135" y="458" class="body">Stretch reflex · Golgi tendon reflex</text>
+    <text x="135" y="482" class="body">Interneurons · Reflex modulation</text>
+    <text x="313" y="527" class="note green-text">Rhythmic spinal drive</text>
+    <rect x="115" y="543" width="370" height="100" rx="10" class="green-card"/>
+    <text x="135" y="574" class="subheading green-text">Locomotion</text>
+    <text x="135" y="603" class="body">Central pattern generators (CPGs)</text>
+    <text x="135" y="627" class="body">Rhythm generation · Gait control</text>
+    <text x="606" y="809" class="small center green-text">Spinal output</text>
+  </g>
+
+  <g aria-label="Cortical planning, movement preparation, gaze, and posture">
+    <rect x="741" y="389" width="438" height="88" rx="10" class="blue-card"/>
+    <text x="960" y="420" class="heading center blue-text">Motor Cortices</text>
+    <text x="960" y="447" class="small center">SMA · Premotor cortex · Primary motor cortex (M1)</text>
+    <text x="960" y="469" class="small center blue-text">Motor planning · Corticospinal output</text>
+
+    <rect x="546" y="516" width="184" height="159" rx="10" class="blue-card"/>
+    <text x="558" y="547" class="subheading blue-text" style="font-size: 21px">Control of Gaze</text>
+    <text x="558" y="574" class="small">Frontal eye fields</text>
+    <text x="558" y="595" class="small">Superior colliculus</text>
+    <text x="558" y="616" class="small">Saccades</text>
+    <text x="558" y="637" class="small">Eye–head</text>
+    <text x="558" y="658" class="small">coordination</text>
+
+    <rect x="745" y="508" width="430" height="162" rx="12" fill="#153e6e" stroke="#70a7e8" stroke-width="4"/>
+    <text x="960" y="549" class="heading center white" style="font-size: 32px">Movement Preparation</text>
+    <path d="M767 567H1153" stroke="#6d95be" stroke-width="1.3"/>
+    <text x="960" y="598" class="prep-detail center white">Premovement inhibition · Corticospinal excitability</text>
+    <text x="960" y="627" class="prep-detail center white">Motor unit recruitment readiness</text>
+    <text x="960" y="653" class="prep-detail center white">Reaction time processes · Neural drive formation</text>
+
+    <rect x="1196" y="516" width="174" height="159" rx="10" class="neutral-card"/>
+    <text x="1213" y="547" class="subheading navy">Posture</text>
+    <text x="1213" y="574" class="small" style="font-size: 16px">Anticipatory postural</text>
+    <text x="1213" y="595" class="small">adjustments</text>
+    <text x="1213" y="618" class="small">Balance control</text>
+    <text x="1213" y="640" class="small">Vestibulospinal and</text>
+    <text x="1213" y="661" class="small">reticulospinal tracts</text>
+
+    <text x="626" y="737" class="small" text-anchor="end">Brainstem</text>
+    <text x="626" y="757" class="small" text-anchor="end">gaze output</text>
+    <rect x="770" y="710" width="380" height="30" rx="15" fill="#e8f2ff" stroke="#b4cde7"/>
+    <text x="960" y="731" class="small center blue-text" font-weight="700">FEEDFORWARD · DESCENDING COMMAND</text>
+  </g>
+
+  <g aria-label="Basal ganglia and cerebellum">
+    <rect x="1435" y="398" width="370" height="98" rx="10" class="purple-card"/>
+    <text x="1455" y="430" class="subheading purple-text">Basal Ganglia</text>
+    <text x="1455" y="458" class="body">Action selection · Movement initiation</text>
+    <text x="1455" y="482" class="body">Vigor · Reward-based learning</text>
+    <text x="1310" y="412" class="note center purple-text">Selection via thalamus</text>
+    <rect x="1435" y="543" width="370" height="100" rx="10" class="orange-card"/>
+    <text x="1455" y="575" class="subheading orange-text">Cerebellum</text>
+    <text x="1455" y="603" class="body">Prediction · Error detection</text>
+    <text x="1455" y="627" class="body">Coordination · Timing · Motor learning</text>
+    <text x="1310" y="440" class="note center orange-text">Prediction via thalamus</text>
+    <text x="1324" y="485" class="note center orange-text">Efference copy</text>
+  </g>
+
+  <g aria-label="Neural drive, muscle activation, movement, and sensory feedback">
+    <rect x="700" y="760" width="520" height="82" rx="11" class="neutral-card"/>
+    <text x="960" y="789" class="heading center">Neural Drive to Muscle</text>
+    <text x="960" y="812" class="small center">Descending commands · Spinal or brainstem integration</text>
+    <text x="960" y="831" class="small center">Motor neuron recruitment</text>
+    <rect x="700" y="858" width="520" height="66" rx="11" class="red-card"/>
+    <text x="960" y="886" class="subheading center red-text">Motor Unit and Muscle Action</text>
+    <text x="960" y="911" class="body center">α-motoneurons · Motor units · Contraction · Force</text>
+    <rect x="760" y="945" width="400" height="50" rx="11" fill="#9d353d"/>
+    <text x="960" y="978" class="heading center white">Movement Execution</text>
+    <rect x="673" y="1018" width="574" height="79" rx="11" class="teal-card"/>
+    <text x="960" y="1050" class="heading center teal-text">Sensory Feedback</text>
+    <text x="960" y="1078" class="body center">Proprioception · Cutaneous feedback · Vision · Vestibular input</text>
+    <rect x="1420" y="947" width="380" height="70" rx="11" class="teal-card"/>
+    <text x="1610" y="977" class="subheading center teal-text">Correction and Adaptation</text>
+    <text x="1610" y="1001" class="small center">Online correction · Trial-to-trial learning</text>
+    <rect x="1374" y="1050" width="176" height="26" rx="9" fill="#fff"/>
+    <text x="1462" y="1069" class="small center teal-text" font-weight="700">FEEDBACK RETURN</text>
+    <text x="83" y="812" class="note teal-text" transform="rotate(-90 83 812)">Spinal sensory feedback</text>
+  </g>
+
+
+  <g aria-label="Brain–machine interfaces">
+    <path d="M520 990H638V1041H673" class="edge feedback" marker-end="url(#feedback)"/>
+    <rect x="128" y="938" width="392" height="89" rx="11" class="neutral-card"/>
+    <text x="148" y="975" class="subheading">Brain–Machine Interfaces</text>
+    <text x="148" y="1004" class="body">Motor decoding · Artificial sensory feedback</text>
+  </g>
+
+  <g aria-label="Legend and source">
+    <path d="M95 1124H1825" stroke="#d8e2ec" stroke-width="1.4"/>
+    <rect x="95" y="1141" width="15" height="15" rx="3" fill="#245b9b"/>
+    <text x="119" y="1154" class="small">Cortical</text>
+    <rect x="234" y="1141" width="15" height="15" rx="3" fill="#2b775a"/>
+    <text x="258" y="1154" class="small">Spinal</text>
+    <rect x="354" y="1141" width="15" height="15" rx="3" fill="#ad591d"/>
+    <text x="378" y="1154" class="small">Cerebellum</text>
+    <rect x="509" y="1141" width="15" height="15" rx="3" fill="#7951a5"/>
+    <text x="533" y="1154" class="small">Basal ganglia</text>
+    <rect x="681" y="1141" width="15" height="15" rx="3" fill="#b14448"/>
+    <text x="705" y="1154" class="small">Muscle and execution</text>
+    <path d="M948 1148H988" class="edge command" marker-end="url(#command)"/>
+    <text x="1000" y="1154" class="small">Feedforward command</text>
+    <path d="M1207 1148H1247" class="edge cerebellar copy" marker-end="url(#cerebellar)"/>
+    <text x="1259" y="1154" class="small">Efference copy</text>
+    <path d="M1413 1148H1453" class="edge feedback" marker-end="url(#feedback)"/>
+    <text x="1465" y="1154" class="small">Sensory feedback</text>
+    <text x="95" y="1182" class="note">Conceptual synthesis of Part V, Chapters 30–39. Arrows show functional information flow and may summarize several synaptic relays.</text>
+  </g>
+</svg>
+
+      </div>
+      <section class="chapter-index" id="chapters">
+        <h2>Chapters 30–39</h2>
+        <ol class="chapter-grid" id="chapter-grid" start="30"></ol>
+      </section>
+      <noscript><p class="chapter-index">Turn on JavaScript to open chapter flowcharts, notes, mechanisms, and examples in this file.</p></noscript>
+    </section>
+    <section id="reader" class="reader" hidden></section>
+  </main>
+  <script type="application/json" id="chapter-data">
+[
+  {
+    "number": 30,
+    "title": "Principles of Sensorimotor Control",
+    "short": "Sensorimotor control",
+    "tone": "neutral",
+    "section": 254331375,
+    "intro": "A movement begins with a goal. The nervous system estimates the state of the body, chooses a command, and updates that command as new information arrives.",
+    "rows": [
+      [
+        "goals"
+      ],
+      [
+        "transformations"
+      ],
+      [
+        "feedforward",
+        "feedback"
+      ],
+      [
+        "learning"
+      ]
+    ],
+    "edges": [
+      [
+        "goals",
+        "transformations"
+      ],
+      [
+        "transformations",
+        "feedforward"
+      ],
+      [
+        "transformations",
+        "feedback"
+      ],
+      [
+        "feedforward",
+        "learning"
+      ],
+      [
+        "feedback",
+        "learning"
+      ],
+      [
+        "learning",
+        "goals",
+        "return"
+      ]
+    ],
+    "nodes": [
+      [
+        "goals",
+        "Goals and state estimation",
+        "Represent the desired outcome and the current body state",
+        [
+          "Task goals|A goal specifies an outcome, such as reaching a cup, while allowing multiple successful joint and muscle configurations.",
+          "State estimates|Vision, proprioception, and predictions from past commands help estimate where the body is and how it is moving.",
+          "Uncertainty|Sensory signals are noisy and delayed. Their influence varies with how reliable they are for the task."
+        ]
+      ],
+      [
+        "transformations",
+        "Sensorimotor transformations",
+        "Convert sensory information into task-specific commands",
+        [
+          "Reference frames|A target initially represented relative to the eyes must be related to the hand, body, and joints to guide a reach.",
+          "Redundancy|Many combinations of joint rotations and muscle forces can achieve the same endpoint.",
+          "Task constraints|The selected solution reflects the goal, biomechanical constraints, and costs such as effort or movement variability."
+        ]
+      ],
+      [
+        "feedforward",
+        "Feedforward control and internal models",
+        "Predict the consequences of a motor command",
+        [
+          "Feedforward command|Previous experience helps shape commands in advance of incoming feedback, especially when a movement is fast.",
+          "Forward model|An efference copy of the command can be used to predict the resulting body state and sensory consequences.",
+          "Predictive compensation|The controller can adjust for expected loads or interaction torques before the disturbance is sensed."
+        ],
+        [
+          "Efference copy",
+          "Predicted body state",
+          "Estimated sensory consequences"
+        ]
+      ],
+      [
+        "feedback",
+        "Feedback control",
+        "Use new sensory evidence to update an ongoing action",
+        [
+          "Error signals|A mismatch between estimated and desired states can elicit a correction when it matters for the task.",
+          "State updates|Incoming sensory signals update predictions as the limb moves, with delays that differ across pathways.",
+          "Task-dependent gains|The same perturbation can produce a larger response when it threatens the task goal than when it leaves the endpoint unchanged."
+        ]
+      ],
+      [
+        "learning",
+        "Motor learning and adaptation",
+        "Update commands and predictions across trials",
+        [
+          "Error-based adaptation|Mismatches between predicted and experienced outcomes can drive gradual recalibration in a new environment.",
+          "Practice and reinforcement|Repeated success can strengthen effective choices and improve skill even when the precise sensory error is unavailable.",
+          "Aftereffects|A temporary error when a perturbation is removed can reveal that the controller changed during adaptation."
+        ]
+      ]
+    ]
+  },
+  {
+    "number": 31,
+    "title": "The Motor Unit and Muscle Action",
+    "short": "Motor units and muscle",
+    "tone": "execution",
+    "section": 254331511,
+    "intro": "Motor neurons translate synaptic input into muscle force through motor unit recruitment, discharge rate, and muscle mechanics.",
+    "rows": [
+      [
+        "motor-unit"
+      ],
+      [
+        "recruitment",
+        "muscle-mechanics"
+      ],
+      [
+        "force"
+      ],
+      [
+        "coordination"
+      ]
+    ],
+    "edges": [
+      [
+        "motor-unit",
+        "recruitment"
+      ],
+      [
+        "motor-unit",
+        "muscle-mechanics"
+      ],
+      [
+        "recruitment",
+        "force"
+      ],
+      [
+        "muscle-mechanics",
+        "force"
+      ],
+      [
+        "force",
+        "coordination"
+      ]
+    ],
+    "nodes": [
+      [
+        "motor-unit",
+        "Motor unit organization",
+        "A motoneuron and the fibers it innervates",
+        [
+          "Anatomy|An α-motoneuron and its extrafusal muscle fibers form a motor unit. A motor pool contains the motoneurons supplying a muscle.",
+          "Unit properties|Motor units differ in twitch force, contraction speed, and fatigue resistance.",
+          "Innervation ratio|Relatively few muscle fibers per motor unit support finer gradation of force."
+        ]
+      ],
+      [
+        "recruitment",
+        "Recruitment and rate coding",
+        "Increase the number and firing rates of active units",
+        [
+          "Size principle|With increasing net excitatory drive in many tasks, smaller, lower-threshold motor units are generally recruited first.",
+          "Rate coding|Increasing a motor unit’s discharge rate can increase its force through temporal summation of twitches.",
+          "Shared and local inputs|Motoneuron discharge reflects a mixture of descending, sensory, and spinal inputs filtered by intrinsic motoneuron properties."
+        ],
+        [
+          "Synaptic input",
+          "Motor unit recruitment and discharge",
+          "Summed motor unit force"
+        ]
+      ],
+      [
+        "muscle-mechanics",
+        "Muscle contraction and mechanics",
+        "Translate activation into force and joint torque",
+        [
+          "Cross-bridge cycling|Excitation–contraction coupling increases intracellular calcium, allowing actin and myosin interactions to generate tension.",
+          "Length and velocity|Active force depends on sarcomere length and contraction velocity. A given activation can therefore produce different forces.",
+          "Tendon and leverage|Tendon compliance shapes transmission of force, and a muscle’s moment arm determines how force contributes to joint torque."
+        ]
+      ],
+      [
+        "force",
+        "Force production",
+        "Sum motor unit forces across the muscle",
+        [
+          "Graded output|The nervous system varies recruitment and discharge rate together to meet changing force and speed demands.",
+          "Contractile delay|Electrical activation precedes measurable force because of excitation–contraction coupling and mechanical transmission.",
+          "Fatigue|During sustained activity, the force produced for a given neural input can change as muscle and neural properties change."
+        ]
+      ],
+      [
+        "coordination",
+        "Multimuscle coordination",
+        "Distribute torque and stiffness across joints",
+        [
+          "Agonists and antagonists|Their relative activity shapes net torque, braking, and the timing of movement.",
+          "Coactivation|Simultaneous activation of opposing muscles can raise joint stiffness and help stabilize an uncertain load.",
+          "Multijoint effects|A torque at one joint can influence other joints through limb mechanics, so forces must be coordinated across muscles."
+        ]
+      ]
+    ]
+  },
+  {
+    "number": 32,
+    "title": "Sensory-Motor Integration in the Spinal Cord",
+    "short": "Spinal integration",
+    "tone": "spinal",
+    "section": 254331625,
+    "intro": "Spinal networks combine information from muscles, tendons, and skin with descending commands to shape motor output.",
+    "rows": [
+      [
+        "afferents"
+      ],
+      [
+        "stretch",
+        "tendon"
+      ],
+      [
+        "interneurons"
+      ],
+      [
+        "modulation"
+      ]
+    ],
+    "edges": [
+      [
+        "afferents",
+        "stretch"
+      ],
+      [
+        "afferents",
+        "tendon"
+      ],
+      [
+        "stretch",
+        "interneurons"
+      ],
+      [
+        "tendon",
+        "interneurons"
+      ],
+      [
+        "interneurons",
+        "modulation"
+      ]
+    ],
+    "nodes": [
+      [
+        "afferents",
+        "Proprioceptive and cutaneous input",
+        "Detect muscle length, tension, and contact",
+        [
+          "Muscle spindles|Group Ia and II afferents signal aspects of muscle length and its changes. γ-motoneurons help regulate spindle sensitivity.",
+          "Golgi tendon organs|Group Ib afferents convey information about muscle–tendon tension, including tension produced by active contraction.",
+          "Cutaneous receptors|Skin afferents report contact and mechanical events that can modify grip, withdrawal, or stepping."
+        ]
+      ],
+      [
+        "stretch",
+        "Stretch reflex and reciprocal inhibition",
+        "Ia feedback excites homonymous motoneurons",
+        [
+          "Excitatory limb|Stretch increases spindle Ia discharge. Ia afferents can excite α-motoneurons of the same muscle through monosynaptic connections.",
+          "Reciprocal inhibition|Ia inhibitory interneurons can reduce activity in an antagonist, allowing the response to be coordinated across a joint.",
+          "Gain|Background activation, posture, and task demands alter the size of the response to a given stretch."
+        ],
+        [
+          "Muscle stretch",
+          "Spindle Ia afferent",
+          "α-motoneuron excitation",
+          "Muscle contraction"
+        ]
+      ],
+      [
+        "tendon",
+        "Golgi tendon feedback",
+        "Ib afferents relay load through interneurons",
+        [
+          "Sensory variable|Golgi tendon organs are sensitive to tension transmitted through the musculotendinous junction.",
+          "Interneuron pathway|Ib signals act through spinal interneurons. A canonical resting pathway can inhibit homonymous motoneurons.",
+          "Task dependence|During behaviors such as stance in locomotion, force-sensitive feedback can help support extensor activity."
+        ]
+      ],
+      [
+        "interneurons",
+        "Spinal interneurons and reflex networks",
+        "Transform sensory input into coordinated responses",
+        [
+          "Convergence|Interneurons receive combinations of descending commands and afferent signals, then influence multiple motor pools.",
+          "Withdrawal|Noxious stimulation can recruit ipsilateral flexors and support the contralateral limb through crossed circuits.",
+          "Recurrent inhibition|Renshaw cells receive motoneuron collateral input and provide inhibitory feedback to elements of the spinal network."
+        ]
+      ],
+      [
+        "modulation",
+        "Reflex modulation and motor output",
+        "Adjust the response to the phase and task",
+        [
+          "Descending control|Supraspinal pathways alter spinal excitability and influence whether an incoming signal produces a strong motor response.",
+          "Presynaptic control|Regulation of transmitter release from afferent terminals can alter how much sensory input reaches spinal targets.",
+          "Functional output|Spinal processing helps stabilize posture and modify movement while integrating voluntary commands."
+        ]
+      ]
+    ]
+  },
+  {
+    "number": 33,
+    "title": "Locomotion",
+    "short": "Locomotion",
+    "tone": "spinal",
+    "section": 254333088,
+    "intro": "Stepping emerges from spinal rhythm and pattern generation, adjusted by sensory input and commands from the brain.",
+    "rows": [
+      [
+        "descending"
+      ],
+      [
+        "rhythm",
+        "sensory"
+      ],
+      [
+        "pattern"
+      ],
+      [
+        "gait"
+      ]
+    ],
+    "edges": [
+      [
+        "descending",
+        "rhythm"
+      ],
+      [
+        "rhythm",
+        "pattern"
+      ],
+      [
+        "sensory",
+        "pattern"
+      ],
+      [
+        "pattern",
+        "gait"
+      ],
+      [
+        "gait",
+        "sensory",
+        "return"
+      ]
+    ],
+    "nodes": [
+      [
+        "descending",
+        "Initiation and descending control",
+        "Brainstem and cortical signals set locomotor goals",
+        [
+          "Initiation and speed|In animal preparations, stimulation of the mesencephalic locomotor region can initiate stepping through brainstem reticulospinal pathways.",
+          "Visually guided walking|Cortical inputs help place the feet and negotiate obstacles when stepping must be adapted to the environment.",
+          "Supraspinal coordination|The cerebellum and basal ganglia contribute to coordination and action selection during locomotion."
+        ]
+      ],
+      [
+        "rhythm",
+        "Spinal central pattern generation",
+        "Generate alternating activity in spinal circuits",
+        [
+          "Intrinsic rhythm|Isolated or reduced animal preparations can generate rhythmic locomotor-like output under appropriate activation, demonstrating spinal rhythm-generating capacity.",
+          "Timing and pattern|Rhythm sets the timing of the cycle. Spinal networks distribute activity across flexors, extensors, and limbs.",
+          "Human evidence|Multiple lines of evidence support spinal contributions to human stepping, with direct circuit identification stronger in experimental animal models."
+        ]
+      ],
+      [
+        "sensory",
+        "Phase-dependent sensory feedback",
+        "Update stepping from load, limb position, and contact",
+        [
+          "Load feedback|Extensor load input can reinforce support during stance and influence the timing of the transition to swing.",
+          "Limb position|Information about hip position and muscle length contributes to phase transitions and placement.",
+          "Context|The same cutaneous signal can evoke different responses during stance and swing."
+        ]
+      ],
+      [
+        "pattern",
+        "Coordination within and between limbs",
+        "Adapt flexor–extensor and left–right activity",
+        [
+          "Within-limb pattern|Flexor and extensor bursts are timed to lift, advance, and then support each limb.",
+          "Between-limb coordination|Spinal commissural circuits contribute to phasing between left and right sides.",
+          "Distributed control|The expressed pattern reflects interactions among descending drive, spinal networks, and sensory input."
+        ]
+      ],
+      [
+        "gait",
+        "Gait and adaptive stepping",
+        "Adjust support, swing, direction, and stability",
+        [
+          "Stance and swing|Stance supports and propels the body, while swing repositions the limb for the next contact.",
+          "Speed and transitions|Step timing, stride length, and interlimb coordination change with speed and terrain.",
+          "Error correction|Perturbations can evoke rapid corrections. Repeated perturbations can also alter subsequent steps."
+        ]
+      ]
+    ]
+  },
+  {
+    "number": 34,
+    "title": "Voluntary Movement: Motor Cortices",
+    "short": "Motor cortices",
+    "tone": "cortical",
+    "section": 254333231,
+    "intro": "Parietal and frontal networks turn a goal into a prepared action. Corticospinal and brainstem output then meet spinal inputs that shape muscle activation.",
+    "rows": [
+      [
+        "intention"
+      ],
+      [
+        "parietal",
+        "premotor"
+      ],
+      [
+        "movement-preparation"
+      ],
+      [
+        "m1"
+      ],
+      [
+        "neural-drive"
+      ]
+    ],
+    "edges": [
+      [
+        "intention",
+        "parietal"
+      ],
+      [
+        "intention",
+        "premotor"
+      ],
+      [
+        "parietal",
+        "movement-preparation"
+      ],
+      [
+        "premotor",
+        "movement-preparation"
+      ],
+      [
+        "movement-preparation",
+        "m1"
+      ],
+      [
+        "m1",
+        "neural-drive"
+      ]
+    ],
+    "nodes": [
+      [
+        "intention",
+        "Intention and action goals",
+        "Specify the desired result and relevant context",
+        [
+          "Goal formation|The same object can elicit different voluntary actions depending on the context, such as grasping a cup to drink or move it aside.",
+          "Competing options|Several action possibilities may be represented before one is selected and initiated.",
+          "Distributed circuits|Cortical activity operates within loops involving the thalamus, basal ganglia, cerebellum, and other motor structures."
+        ]
+      ],
+      [
+        "parietal",
+        "Posterior parietal cortex",
+        "Combine target, body state, and task context",
+        [
+          "Multisensory integration|Parietal regions combine visual and somatic information about the target and the limb.",
+          "Reference frames|Gaze, hand position, and target location can be represented in overlapping coordinate frames to guide reaching and grasping.",
+          "Parietal–frontal interactions|Reciprocal connections with frontal motor areas help update action plans as the target or body changes."
+        ]
+      ],
+      [
+        "premotor",
+        "Premotor cortex and supplementary motor area",
+        "Select and organize the upcoming action",
+        [
+          "Premotor cortex|Lateral premotor circuits help translate external cues and object properties into actions.",
+          "Supplementary motor areas|Medial motor areas contribute to internally guided action and to organizing sequences and bimanual movements.",
+          "Interaction|Both lateral and medial areas contribute across multiple tasks and interact with parietal cortex and M1."
+        ]
+      ],
+      [
+        "movement-preparation",
+        "Movement Preparation",
+        "Bridge motor planning and the formation of neural drive",
+        [
+          "Premovement inhibition|On many tasks, corticospinal responses are suppressed during preparation. Its timing and muscle selectivity depend on the task and how excitability is measured.",
+          "Corticospinal excitability|A TMS-evoked motor potential probes the excitability of the pathway at a particular time. Its amplitude can reflect cortical and spinal contributions.",
+          "Motor unit recruitment readiness|Before detected EMG onset, changes in neural state can affect how the pool responds to the subsequent command. Motor unit discharges or appropriate physiological probes are needed to measure this directly.",
+          "Reaction time processes|Separate the instruction cue, go cue, and EMG onset. Go cue to EMG onset measures premotor reaction time. EMG onset to force onset estimates electromechanical delay, while detectable motion may occur later.",
+          "Neural drive formation|In the output-null account of delayed reaching, preparatory population activity can change while producing little muscle activation. Activity that drives downstream output grows near movement onset."
+        ],
+        [
+          "Instruction cue",
+          "Preparatory interval",
+          "Go cue",
+          "EMG onset",
+          "Movement onset"
+        ]
+      ],
+      [
+        "m1",
+        "Primary motor cortex and descending output",
+        "Convert distributed activity into descending motor commands",
+        [
+          "Population activity|M1 activity varies with movement parameters and task context. Different features can be read out from coordinated activity across neurons.",
+          "Corticospinal pathways|Corticospinal fibers influence spinal networks. Direct corticomotoneuronal connections contribute to fractionated hand and finger control in primates.",
+          "Ongoing control|M1 contributes to rapid responses to sensory perturbations as well as to the initial descending command."
+        ]
+      ],
+      [
+        "neural-drive",
+        "Neural drive to muscle",
+        "Integrate descending and local input at the motor pool",
+        [
+          "Motor pool integration|Motoneurons combine descending, spinal interneuronal, and afferent input with their intrinsic properties.",
+          "Motor unit output|Recruitment and firing rate determine how unit forces contribute to net muscle force. Summed motor unit discharges can estimate the timing of common neural drive.",
+          "Measurement|Align firing rates or decomposed EMG to cue and movement events. Surface EMG amplitude is also affected by peripheral factors and recording geometry."
+        ],
+        [
+          "Descending and afferent input",
+          "Motoneuron pool",
+          "Motor unit discharge",
+          "Muscle force"
+        ]
+      ]
+    ]
+  },
+  {
+    "number": 35,
+    "title": "The Control of Gaze",
+    "short": "Gaze",
+    "tone": "cortical",
+    "section": 254333422,
+    "intro": "Gaze circuits orient the fovea to a target, track it when it moves, and stabilize retinal images when the head moves.",
+    "rows": [
+      [
+        "selection"
+      ],
+      [
+        "saccades",
+        "pursuit"
+      ],
+      [
+        "stabilization",
+        "execution"
+      ]
+    ],
+    "edges": [
+      [
+        "selection",
+        "saccades"
+      ],
+      [
+        "selection",
+        "pursuit"
+      ],
+      [
+        "saccades",
+        "execution"
+      ],
+      [
+        "pursuit",
+        "execution"
+      ],
+      [
+        "stabilization",
+        "execution",
+        "lateral"
+      ]
+    ],
+    "nodes": [
+      [
+        "selection",
+        "Target selection and gaze goals",
+        "Choose where to look and what to track",
+        [
+          "Cortical input|Frontal eye fields and parietal areas contribute to selecting targets and directing gaze.",
+          "Superior colliculus|Collicular activity helps select orienting targets and organize gaze shifts toward them.",
+          "Coordinate frames|A gaze shift may involve both eyes and head. The relative contribution of each depends on starting position and desired displacement."
+        ]
+      ],
+      [
+        "saccades",
+        "Saccades and brainstem burst circuits",
+        "Rapidly redirect the line of sight",
+        [
+          "Function|Saccades move the fovea rapidly to a new target or remembered location.",
+          "Burst generation|Brainstem burst neurons generate phasic commands. Omnipause neurons release inhibition around saccade onset.",
+          "Eye and head|Collicular and brainstem circuits coordinate eye and head contributions during large gaze shifts."
+        ],
+        [
+          "Frontal eye fields and superior colliculus",
+          "Brainstem burst neurons",
+          "Extraocular motoneurons",
+          "Saccade"
+        ]
+      ],
+      [
+        "pursuit",
+        "Smooth pursuit and vergence",
+        "Track a moving target and align the eyes in depth",
+        [
+          "Smooth pursuit|Visual motion signals and prediction help move the two eyes smoothly with a tracked target.",
+          "Visual pathways|Motion-sensitive cortical areas supply pursuit-related signals to downstream brainstem and cerebellar pathways.",
+          "Vergence|Convergence or divergence changes the angle between the eyes to align their visual axes with targets at different depths."
+        ]
+      ],
+      [
+        "stabilization",
+        "Vestibulo-ocular and optokinetic reflexes",
+        "Counter retinal image motion during self-motion",
+        [
+          "Vestibulo-ocular reflex|Vestibular signals evoke compensatory eye movements during head motion, keeping gaze relatively stable.",
+          "Optokinetic response|Wide-field visual motion can drive compensatory slow eye movements, complemented by resetting quick phases.",
+          "Adaptation|Retinal slip can serve as an error signal for recalibrating vestibulo-ocular reflex gain."
+        ]
+      ],
+      [
+        "execution",
+        "Extraocular motor output",
+        "Move and hold the eyes using brainstem circuits",
+        [
+          "Motoneuron pools|Cranial motor nuclei III, IV, and VI innervate the six extraocular muscles of each eye.",
+          "Pulse and step|A strong phasic command moves the eye, and a sustained command counteracts orbital elastic forces to maintain its new position.",
+          "Neural integration|Brainstem and cerebellar circuits help convert eye velocity commands into the tonic output needed to hold gaze."
+        ]
+      ]
+    ]
+  },
+  {
+    "number": 36,
+    "title": "Posture",
+    "short": "Posture and balance",
+    "tone": "neutral",
+    "section": 254333552,
+    "intro": "Postural control estimates body orientation and combines anticipatory and corrective responses to maintain stability during stance and movement.",
+    "rows": [
+      [
+        "goals"
+      ],
+      [
+        "sensory"
+      ],
+      [
+        "anticipatory",
+        "reactive"
+      ],
+      [
+        "descending"
+      ],
+      [
+        "balance"
+      ]
+    ],
+    "edges": [
+      [
+        "goals",
+        "sensory"
+      ],
+      [
+        "sensory",
+        "anticipatory"
+      ],
+      [
+        "sensory",
+        "reactive"
+      ],
+      [
+        "anticipatory",
+        "descending"
+      ],
+      [
+        "reactive",
+        "descending"
+      ],
+      [
+        "descending",
+        "balance"
+      ],
+      [
+        "balance",
+        "sensory",
+        "return"
+      ]
+    ],
+    "nodes": [
+      [
+        "goals",
+        "Equilibrium and orientation",
+        "Stabilize the body and align its segments",
+        [
+          "Equilibrium|Muscle activity counters gravity, support-surface motion, and other disturbances.",
+          "Orientation|The nervous system aligns the head, trunk, and limbs with task-relevant references such as gravity or the support surface.",
+          "Task priority|A stable posture for standing quietly can differ from one needed to reach, walk, or carry an object."
+        ]
+      ],
+      [
+        "sensory",
+        "Sensory integration and reweighting",
+        "Estimate body motion using vision, vestibular, and somatic input",
+        [
+          "Somatosensory cues|Proprioceptive and plantar cutaneous information describe body configuration and interaction with the support surface.",
+          "Vestibular and visual cues|Head-motion and gravity-related vestibular signals complement information from the visual environment.",
+          "Reweighting|The controller can rely more on vestibular signals when vision or support-surface cues become unreliable."
+        ]
+      ],
+      [
+        "anticipatory",
+        "Anticipatory postural adjustments",
+        "Prepare for the predictable disturbance of an action",
+        [
+          "Feedforward preparation|Postural muscle activity can change before a voluntary movement that would otherwise disturb balance.",
+          "Example|Before a fast arm movement, trunk and leg activation can shift support to counter the expected movement-induced forces.",
+          "Context dependence|Timing and muscle selection vary with the direction of movement, stance, and available support."
+        ]
+      ],
+      [
+        "reactive",
+        "Automatic postural responses",
+        "Respond to unexpected perturbations",
+        [
+          "Reactive correction|Sensory signals after a disturbance recruit coordinated responses across joints and muscles.",
+          "Response selection|Depending on the perturbation and available support, a person can use ankle, hip, stepping, or reaching responses.",
+          "Adaptability|Prior exposure and the behavioral goal can change the gain or pattern of the response."
+        ]
+      ],
+      [
+        "descending",
+        "Vestibulospinal and reticulospinal pathways",
+        "Distribute postural commands to spinal circuits",
+        [
+          "Vestibulospinal pathways|Vestibular nuclei influence axial and limb circuits to stabilize the head and body relative to gravity and motion.",
+          "Reticulospinal pathways|Brainstem reticular networks shape muscle tone and distribute commands supporting posture and locomotion.",
+          "Convergence|Descending pathways interact with cortical, cerebellar, and spinal sensory inputs."
+        ]
+      ],
+      [
+        "balance",
+        "Static and dynamic balance",
+        "Keep the body stable while standing or stepping",
+        [
+          "Stance|Small corrections reduce sway and help keep the body’s center of mass within an appropriate base of support.",
+          "Walking|Dynamic stability depends on the relation between body motion and where the next foot is placed.",
+          "Feedback loop|Each correction changes the state of the body, generating new sensory information for subsequent adjustments."
+        ]
+      ]
+    ]
+  },
+  {
+    "number": 37,
+    "title": "The Cerebellum",
+    "short": "Cerebellum",
+    "tone": "cerebellar",
+    "section": 254333689,
+    "intro": "Cerebellar circuits combine sensory input and copies of motor commands to support prediction, coordination, and adaptive calibration.",
+    "rows": [
+      [
+        "inputs"
+      ],
+      [
+        "microcircuit"
+      ],
+      [
+        "zones",
+        "prediction"
+      ],
+      [
+        "learning"
+      ]
+    ],
+    "edges": [
+      [
+        "inputs",
+        "microcircuit"
+      ],
+      [
+        "microcircuit",
+        "zones"
+      ],
+      [
+        "microcircuit",
+        "prediction"
+      ],
+      [
+        "zones",
+        "learning"
+      ],
+      [
+        "prediction",
+        "learning"
+      ],
+      [
+        "learning",
+        "microcircuit",
+        "return"
+      ]
+    ],
+    "nodes": [
+      [
+        "inputs",
+        "Mossy and climbing fiber inputs",
+        "Bring sensorimotor context and instructive signals",
+        [
+          "Mossy fibers|These carry diverse inputs, including sensory information and signals related to ongoing commands, into the granule-cell system.",
+          "Climbing fibers|Fibers from the inferior olive powerfully influence Purkinje cells and can carry signals related to errors or other instructive events.",
+          "Efference copy|Command-related signals help the cerebellum predict what an outgoing motor command will do."
+        ]
+      ],
+      [
+        "microcircuit",
+        "Cerebellar cortical microcircuit",
+        "Transform input into patterns of Purkinje cell output",
+        [
+          "Granule and parallel fibers|Mossy-fiber input is distributed through granule cells whose parallel fibers contact Purkinje cells.",
+          "Purkinje output|Purkinje cells inhibit their targets, chiefly neurons in the deep cerebellar nuclei and, in some regions, vestibular nuclei.",
+          "Deep nuclei|Nuclear output reflects both excitatory afferent collaterals and Purkinje inhibition, then influences brainstem and thalamocortical circuits."
+        ],
+        [
+          "Mossy fibers",
+          "Granule cells and parallel fibers",
+          "Purkinje cells",
+          "Deep cerebellar nuclei"
+        ]
+      ],
+      [
+        "zones",
+        "Functional zones and outputs",
+        "Coordinate eyes, posture, and skilled movement",
+        [
+          "Vestibulocerebellum|Vestibular and oculomotor loops contribute to balance and gaze stabilization.",
+          "Spinocerebellum|Vermal and intermediate regions help coordinate ongoing axial and limb movements.",
+          "Cerebrocerebellum|Lateral regions interact with cerebral cortex through pontine input and thalamic output, supporting planning and timing."
+        ]
+      ],
+      [
+        "prediction",
+        "Prediction, timing, and error",
+        "Compare expected and experienced consequences",
+        [
+          "Forward model|A proposed cerebellar computation estimates the sensory outcome of motor commands before slow sensory feedback arrives.",
+          "Prediction error|A mismatch between expected and actual feedback can guide correction and adaptation.",
+          "Coordination|Accurate timing and prediction help scale muscle activity and manage interactions across rapidly moving joints."
+        ]
+      ],
+      [
+        "learning",
+        "Motor learning and coordination",
+        "Use experience to recalibrate future movements",
+        [
+          "Plasticity|Multiple cerebellar sites can change with experience, including synapses in cortical and nuclear circuits.",
+          "Adaptation examples|Changes in visuomotor calibration and vestibulo-ocular gain illustrate how errors can reshape later commands.",
+          "Cerebellar dysfunction|Ataxia, dysmetria, and impaired adaptation illustrate roles in timing and coordination."
+        ]
+      ]
+    ]
+  },
+  {
+    "number": 38,
+    "title": "The Basal Ganglia",
+    "short": "Basal ganglia",
+    "tone": "basal",
+    "section": 254333810,
+    "intro": "Basal ganglia loops use context and past outcomes to influence which actions are selected, how vigorously they are performed, and what is learned.",
+    "rows": [
+      [
+        "input"
+      ],
+      [
+        "direct",
+        "indirect"
+      ],
+      [
+        "output"
+      ],
+      [
+        "learning"
+      ]
+    ],
+    "edges": [
+      [
+        "input",
+        "direct"
+      ],
+      [
+        "input",
+        "indirect"
+      ],
+      [
+        "direct",
+        "output"
+      ],
+      [
+        "indirect",
+        "output"
+      ],
+      [
+        "output",
+        "learning"
+      ],
+      [
+        "learning",
+        "input",
+        "return"
+      ]
+    ],
+    "nodes": [
+      [
+        "input",
+        "Corticostriatal and dopaminergic input",
+        "Combine context, action signals, and dopamine",
+        [
+          "Striatum|The caudate and putamen receive extensive cortical input. Related circuits also receive thalamic input and dopaminergic modulation.",
+          "Parallel loops|Motor, oculomotor, associative, and limbic loops link different cortical territories with basal ganglia and thalamic regions.",
+          "Dopamine|Substantia nigra pars compacta influences striatal excitability and plasticity. Its role depends on the cell population and behavioral context."
+        ]
+      ],
+      [
+        "direct",
+        "Direct pathway",
+        "Reduce inhibitory output in the classical circuit model",
+        [
+          "Circuit|Striatal projection neurons inhibit GPi or SNr neurons in the classical direct pathway.",
+          "Disinhibition|Reducing tonic inhibition of downstream targets can facilitate activity in thalamocortical or brainstem circuits.",
+          "Selection|Direct-pathway activity can support selected actions. Direct and indirect populations can both be active during behavior."
+        ],
+        [
+          "Cortex",
+          "Striatum",
+          "GPi or SNr inhibition",
+          "Downstream disinhibition"
+        ]
+      ],
+      [
+        "indirect",
+        "Indirect and hyperdirect pathways",
+        "Shape competition and rapid suppression of actions",
+        [
+          "Indirect route|Striatal projections through GPe can alter subthalamic drive and basal ganglia output. Many additional connections refine the classical diagram.",
+          "Hyperdirect route|Cortex can excite the subthalamic nucleus directly, increasing excitatory drive to output nuclei on a shorter route.",
+          "Coordination|The pathways influence the timing and selectivity of action control through their joint activity."
+        ]
+      ],
+      [
+        "output",
+        "Action selection, initiation, and vigor",
+        "Modulate motor circuits via thalamus and brainstem",
+        [
+          "Output nuclei|GPi and SNr provide major inhibitory outputs to thalamic and brainstem targets.",
+          "Movement vigor|Basal ganglia activity can influence movement speed, amplitude, and effort in relation to expected value.",
+          "Clinical example|Bradykinesia in Parkinson disease illustrates how basal ganglia dysfunction can reduce movement initiation and scaling."
+        ]
+      ],
+      [
+        "learning",
+        "Reinforcement and reward-based learning",
+        "Update the value of actions using outcomes",
+        [
+          "Reward prediction error|Many dopamine neurons signal whether outcomes are better or worse than expected in reinforcement-learning tasks.",
+          "Corticostriatal plasticity|Dopamine interacting with recent activity can strengthen or weaken associations between state, action, and outcome.",
+          "Behavioral effect|Feedback from outcomes changes the likelihood and vigor with which actions are chosen in similar situations."
+        ]
+      ]
+    ]
+  },
+  {
+    "number": 39,
+    "title": "Brain–Machine Interfaces",
+    "short": "Brain–machine interfaces",
+    "tone": "neutral",
+    "section": 254333953,
+    "intro": "A brain–machine interface can read neural signals to control a device or write information back through stimulation. Feedback can close the loop.",
+    "rows": [
+      [
+        "signals"
+      ],
+      [
+        "decoding",
+        "encoding"
+      ],
+      [
+        "closed-loop"
+      ],
+      [
+        "translation"
+      ]
+    ],
+    "edges": [
+      [
+        "signals",
+        "decoding"
+      ],
+      [
+        "signals",
+        "encoding"
+      ],
+      [
+        "decoding",
+        "closed-loop"
+      ],
+      [
+        "encoding",
+        "closed-loop"
+      ],
+      [
+        "closed-loop",
+        "translation"
+      ],
+      [
+        "closed-loop",
+        "encoding",
+        "return"
+      ]
+    ],
+    "nodes": [
+      [
+        "signals",
+        "Neural recording and stimulation",
+        "Access signals from the nervous system",
+        [
+          "Recording modalities|EEG, electrocorticography, and intracortical electrodes sample neural activity at different spatial and temporal scales.",
+          "Neural features|Spike counts, local field potentials, or sensorimotor rhythms can carry movement-related information, depending on the recording method.",
+          "Stimulation|Electrical stimulation can activate neural elements to convey sensory information or alter circuit activity."
+        ]
+      ],
+      [
+        "decoding",
+        "Motor decoding and assistive control",
+        "Estimate motor intent from measured activity",
+        [
+          "Calibration|A decoder learns a relationship between recorded features and an intended variable, such as cursor velocity or a movement category.",
+          "Device commands|The decoded signal can operate a cursor, robotic limb, or another assistive system.",
+          "Changing signals|Movement strategy, electrode stability, and neural adaptation can change decoder performance over time."
+        ],
+        [
+          "Neural recording",
+          "Feature extraction",
+          "Decoder",
+          "Assistive output"
+        ]
+      ],
+      [
+        "encoding",
+        "Sensory encoding and stimulation",
+        "Use device signals to generate sensory feedback",
+        [
+          "Encoding|Sensors can measure contact or force, and an encoder maps those values to stimulation parameters.",
+          "Sensory percepts|Stimulation of a relevant pathway may produce a percept that informs the user about the device or environment.",
+          "Design goal|Feedback should be interpretable and timely enough to support corrections during control."
+        ]
+      ],
+      [
+        "closed-loop",
+        "Closed-loop control and adaptation",
+        "Use feedback to update the next command",
+        [
+          "Feedback|Vision or artificial somatosensory feedback can inform the user about the device’s actual state.",
+          "Co-adaptation|Users learn to control the system while calibration can be adjusted to reflect changes in recorded signals.",
+          "Evaluation|Accuracy, latency, robustness, and performance on meaningful tasks all matter when comparing control systems."
+        ],
+        [
+          "Neural intent",
+          "Decoder and device",
+          "Device sensors",
+          "Sensory feedback"
+        ]
+      ],
+      [
+        "translation",
+        "Restoration and clinical translation",
+        "Match the interface to a practical function",
+        [
+          "Restorative aims|Different interfaces support motor output, convey sensory information, or regulate pathological neural activity.",
+          "Trade-offs|Signal quality, invasiveness, longevity, maintainability, and user burden constrain design.",
+          "Functional outcomes|Successful laboratory control is one milestone. Useful daily operation also depends on reliability, comfort, and the user’s priorities."
+        ]
+      ]
+    ]
+  }
+
+]
+  </script>
+  <script type="application/json" id="depth-data">
+    {
+      "30": {
+        "goals": {
+          "steps": [
+            [
+              "Specify a target",
+              "Represent a desired outcome in task space."
+            ],
+            [
+              "Estimate current state",
+              "Combine recent sensory signals with the predicted effects of past commands."
+            ],
+            [
+              "Compute task error",
+              "Use the discrepancy to guide the next command."
+            ]
+          ],
+          "example": {
+            "title": "Reaching when the hand cursor disappears",
+            "setup": "Briefly hide the hand cursor during reaches while keeping the target visible. Compare reaches with and without the temporary loss of vision.",
+            "observation": "Reaching can continue during the occlusion. Position estimates may become less precise and then recover when the cursor returns.",
+            "interpretation": "The controller can combine proprioception with prediction while visual evidence is unavailable.",
+            "caveat": "This manipulation does not by itself determine which signal accounts for the preserved movement."
+          }
+        },
+        "transformations": {
+          "steps": [
+            [
+              "Locate the target",
+              "Represent target direction relative to gaze and the body."
+            ],
+            [
+              "Relate the target to the arm",
+              "Combine target location with an estimate of initial hand and limb configuration."
+            ],
+            [
+              "Select joint and muscle commands",
+              "Account for limb geometry and the constraints of the action."
+            ]
+          ],
+          "example": {
+            "title": "One endpoint, two starting postures",
+            "setup": "Reach to the same point with the elbow initially raised or lowered. Record hand endpoints and joint angles.",
+            "observation": "The endpoint can remain similar even though the joint-angle trajectories and muscle demands differ.",
+            "interpretation": "Endpoint position alone does not specify the command needed to get there.",
+            "caveat": "Near joint limits, the set of available solutions also changes."
+          }
+        },
+        "feedforward": {
+          "steps": [
+            [
+              "Copy the command",
+              "An internally available copy provides information about the outgoing action."
+            ],
+            [
+              "Predict the next state",
+              "An internal model estimates the command’s consequences given the current state."
+            ],
+            [
+              "Use the prediction",
+              "Predicted consequences guide anticipatory compensation and help update state estimates."
+            ]
+          ],
+          "example": {
+            "title": "Lifting an object that looks heavy",
+            "setup": "Compare the initial lifting forces for visually identical objects after participants have repeatedly lifted one of them.",
+            "observation": "Early force can reflect the expected weight. Corrections can follow once sensory signals indicate the actual load.",
+            "interpretation": "The timing helps distinguish anticipatory scaling from correction to the encountered weight.",
+            "caveat": "Separate effects of visual cues from recent lifting history by counterbalancing trial order."
+          }
+        },
+        "feedback": {
+          "steps": [
+            [
+              "Detect a disturbance",
+              "Sensory signals report a deviation of the limb from its predicted course."
+            ],
+            [
+              "Evaluate task relevance",
+              "The controller weights errors by their consequences for the goal."
+            ],
+            [
+              "Correct the trajectory",
+              "A revised command compensates for the behaviorally relevant deviation."
+            ]
+          ],
+          "example": {
+            "title": "A lateral push toward a narrow or wide target",
+            "setup": "Apply the same sideways perturbation during reaches to two targets differing in width. Compare the corrective response.",
+            "observation": "A narrow target should evoke a stronger lateral correction if the same displacement threatens success more.",
+            "interpretation": "The response depends on the cost of error as well as the displacement.",
+            "caveat": "Match perturbation timing, initial limb posture, and background muscle activity."
+          }
+        },
+        "learning": {
+          "steps": [
+            [
+              "Experience a systematic error",
+              "A perturbation repeatedly moves the outcome away from the predicted consequence."
+            ],
+            [
+              "Update the controller",
+              "Use the discrepancy to recalibrate predictions and commands across trials."
+            ],
+            [
+              "Reveal the recalibration",
+              "When the perturbation ends, the learned compensation briefly persists."
+            ]
+          ],
+          "example": {
+            "title": "Removing a visuomotor rotation",
+            "setup": "Rotate cursor feedback during a series of reaches, then remove the rotation on a catch trial.",
+            "observation": "If the controller adapted, the catch trial can show a reach error opposite to the imposed rotation.",
+            "interpretation": "An aftereffect is a behavioral signature of recalibration.",
+            "caveat": "Explicit re-aiming can also improve performance during training. Use measures such as aiming reports or no-feedback probes to separate contributions."
+          }
+        }
+      },
+      "31": {
+        "motor-unit": {
+          "steps": [
+            [
+              "Activate one motoneuron",
+              "An action potential travels along its axon."
+            ],
+            [
+              "Activate its fiber set",
+              "Axon branches deliver the signal to neuromuscular junctions on the unit’s fibers."
+            ],
+            [
+              "Generate a unit twitch",
+              "The activated fibers contract and contribute to measured muscle force."
+            ]
+          ],
+          "example": {
+            "title": "Recording one unit during a steady contraction",
+            "setup": "Align a force recording to spikes of a low-threshold unit and average a large number of spike-triggered segments.",
+            "observation": "A small averaged force transient can become visible despite ongoing contraction.",
+            "interpretation": "The timing links motor-unit discharge to a mechanical contribution.",
+            "caveat": "Common inputs can synchronize other units, which may bias the estimated twitch."
+          }
+        },
+        "recruitment": {
+          "steps": [
+            [
+              "Raise net excitation",
+              "Synaptic input brings additional motoneurons toward firing threshold."
+            ],
+            [
+              "Recruit further units",
+              "Lower-threshold units generally become active before higher-threshold units in a gradual contraction."
+            ],
+            [
+              "Increase discharge rates",
+              "Already active units can also increase their firing rates and temporal summation."
+            ]
+          ],
+          "example": {
+            "title": "Tracking units during a force ramp",
+            "setup": "Use decomposed EMG during a gradual isometric ramp. Plot each unit’s firing onset and discharge rate against force.",
+            "observation": "Units start firing at different thresholds, and many increase their rates once active.",
+            "interpretation": "Both recruitment and rate coding contribute to the graded force output.",
+            "caveat": "The recorded units are a sample. Detection sensitivity depends on the recording and decomposition method."
+          }
+        },
+        "muscle-mechanics": {
+          "steps": [
+            [
+              "Excite the muscle fiber",
+              "Membrane depolarization triggers calcium release."
+            ],
+            [
+              "Form force-generating cross-bridges",
+              "Actin–myosin interaction generates active tension under the current length and velocity conditions."
+            ],
+            [
+              "Transmit tension to the joint",
+              "The tendon and moment arm shape how fiber tension appears as measured torque."
+            ]
+          ],
+          "example": {
+            "title": "Matched activation at different joint angles",
+            "setup": "Compare isometric extension torque with the joint held at two angles and with similar recorded activation.",
+            "observation": "Torque can differ despite comparable EMG amplitudes.",
+            "interpretation": "Fiber length, tendon behavior, and moment arm can all change the mechanical result.",
+            "caveat": "A joint-torque difference alone cannot isolate sarcomere force."
+          }
+        },
+        "force": {
+          "steps": [
+            [
+              "Fire the motor unit",
+              "Each discharge initiates a delayed mechanical twitch."
+            ],
+            [
+              "Sum overlapping responses",
+              "Rates and relative timing determine how much neighboring twitches overlap."
+            ],
+            [
+              "Transmit and filter force",
+              "Mechanical dynamics smooth fast changes in the motor-unit output."
+            ]
+          ],
+          "example": {
+            "title": "Same activation onset, different force onset",
+            "setup": "Synchronize EMG with a force transducer while changing the amount of pre-tension in an isometric task.",
+            "observation": "The time from EMG onset to detectable force may change with pre-tension.",
+            "interpretation": "The delay contains mechanical as well as excitation–contraction components.",
+            "caveat": "Use the same onset rules and check for baseline activation in both conditions."
+          }
+        },
+        "coordination": {
+          "steps": [
+            [
+              "Specify joint behavior",
+              "Choose how much torque and stiffness are needed."
+            ],
+            [
+              "Distribute activation",
+              "Adjust the balance and overlap of agonist and antagonist activity."
+            ],
+            [
+              "Observe limb response",
+              "The same net torque can coexist with different stiffness and perturbation responses."
+            ]
+          ],
+          "example": {
+            "title": "Holding the wrist against a brief load",
+            "setup": "Compare two conditions with the same wrist angle and net torque but different voluntary coactivation. Apply a small standardized perturbation.",
+            "observation": "More coactivation can reduce the resulting displacement.",
+            "interpretation": "Opposing activity can increase effective joint stiffness without changing net torque substantially.",
+            "caveat": "Later displacements also reflect reflex responses. Separate early mechanical behavior from later correction."
+          }
+        }
+      },
+      "32": {
+        "afferents": {
+          "steps": [
+            [
+              "Change the limb state",
+              "Stretch, active tension, and skin contact activate different receptors."
+            ],
+            [
+              "Encode it in afferent discharge",
+              "Sensor populations carry partly distinct information about the event."
+            ],
+            [
+              "Combine inputs in the spinal cord",
+              "Afferent signals converge with descending and local activity."
+            ]
+          ],
+          "example": {
+            "title": "Passive stretch versus active loading",
+            "setup": "Compare a passive change in muscle length with an isometric contraction at a fixed joint angle.",
+            "observation": "The two conditions can engage length-sensitive and force-sensitive feedback differently.",
+            "interpretation": "Length and tension convey related but distinct information about the limb.",
+            "caveat": "An isometric joint posture does not guarantee fixed fascicle length because tendon can stretch."
+          }
+        },
+        "stretch": {
+          "steps": [
+            [
+              "Impose a rapid stretch",
+              "The muscle spindle responds to the change in length."
+            ],
+            [
+              "Transmit Ia excitation",
+              "Ia afferents excite the motoneuron pool of the stretched muscle."
+            ],
+            [
+              "Recruit a compensating response",
+              "Activation generates force that opposes lengthening."
+            ]
+          ],
+          "example": {
+            "title": "A brief ankle stretch",
+            "setup": "Apply a small dorsiflexion perturbation during constant plantarflexor activation. Look for the short-latency soleus EMG response.",
+            "observation": "A reproducible early response can follow the stretch.",
+            "interpretation": "Its timing is consistent with rapid spinal feedback.",
+            "caveat": "Later components can involve other pathways. Perturbation velocity and baseline EMG affect the response size."
+          }
+        },
+        "tendon": {
+          "steps": [
+            [
+              "Increase musculotendinous load",
+              "Active or passive tension engages Golgi tendon organs."
+            ],
+            [
+              "Relay group Ib activity",
+              "Interneurons transform the afferent signal according to the state of the spinal network."
+            ],
+            [
+              "Modify extensor output",
+              "The response may inhibit or support activity, depending on task and phase."
+            ]
+          ],
+          "example": {
+            "title": "Loading the support limb during a step",
+            "setup": "Imagine a sudden increase in extensor load during stance. Compare this with a similar load-related input during another phase.",
+            "observation": "In stance, load-sensitive feedback can reinforce support or prolong extensor activity.",
+            "interpretation": "The sign and functional effect of tendon-related feedback depend on locomotor context.",
+            "caveat": "A mechanical load activates several receptor classes, so the effect cannot be assigned exclusively to Ib afferents."
+          }
+        },
+        "interneurons": {
+          "steps": [
+            [
+              "Detect a noxious event",
+              "Cutaneous input enters the spinal cord."
+            ],
+            [
+              "Distribute the response",
+              "Interneuronal networks route excitation and inhibition to relevant motor pools across joints and sides."
+            ],
+            [
+              "Withdraw and support",
+              "One limb withdraws while activity in the opposite limb can support weight."
+            ]
+          ],
+          "example": {
+            "title": "An unexpected painful contact underfoot",
+            "setup": "Consider a stimulus to one foot while standing. Compare the movements expected in the stimulated and contralateral limbs.",
+            "observation": "Flexion can remove the stimulated limb while the opposite limb provides support.",
+            "interpretation": "One sensory event recruits a coordinated response across motor pools.",
+            "caveat": "Load distribution and descending influences shape the response. The simple circuit is a functional sketch."
+          }
+        },
+        "modulation": {
+          "steps": [
+            [
+              "Set the behavioral phase",
+              "Descending and local activity establish the current gait or task state."
+            ],
+            [
+              "Adjust transmission and excitability",
+              "Presynaptic regulation, interneuron activity, and motor pool state change response gain."
+            ],
+            [
+              "Express a task-appropriate reflex",
+              "The same stimulus can produce different output in different conditions."
+            ]
+          ],
+          "example": {
+            "title": "Probing reflex gain during walking",
+            "setup": "Deliver comparable peripheral stimuli across stance and swing and compare the normalized reflex response.",
+            "observation": "The reflex can be stronger in some phases and weaker in others even under similar stimulation.",
+            "interpretation": "Gait phase alters how sensory input is transmitted and expressed.",
+            "caveat": "Match stimulus strength and track both background EMG and the direct motor response when interpreting changes."
+          }
+        }
+      },
+      "33": {
+        "descending": {
+          "steps": [
+            [
+              "Set a walking goal",
+              "Higher centers specify initiation, direction, and environmental constraints."
+            ],
+            [
+              "Recruit brainstem output",
+              "Locomotor-region signals influence reticular pathways that descend to the spinal cord."
+            ],
+            [
+              "Engage spinal networks",
+              "Descending activity changes the propensity of spinal circuits to generate a gait pattern."
+            ]
+          ],
+          "example": {
+            "title": "Recruiting locomotion in a reduced animal preparation",
+            "setup": "Compare locomotor output before and during stimulation of a brainstem locomotor region in an experimental preparation.",
+            "observation": "Rhythmic stepping can appear or change speed when the relevant descending pathway is activated.",
+            "interpretation": "Descending input can recruit and tune spinal rhythm-generating networks.",
+            "caveat": "Stimulation can activate neighboring cells or fibers. The preparation and species affect interpretation."
+          }
+        },
+        "rhythm": {
+          "steps": [
+            [
+              "Raise circuit excitability",
+              "Tonic conditions make the spinal network capable of oscillation."
+            ],
+            [
+              "Generate alternating bursts",
+              "Network interactions organize periodic flexor- and extensor-related activity."
+            ],
+            [
+              "Shape the pattern",
+              "Interneurons distribute timing signals to different motor pools."
+            ]
+          ],
+          "example": {
+            "title": "Fictive locomotion without limb movement",
+            "setup": "In a reduced animal preparation, record motor output under conditions that prevent actual stepping while preserving active spinal circuits.",
+            "observation": "Alternating bursts can persist in motor nerves even without step-related mechanical feedback.",
+            "interpretation": "A spinal network can generate a rhythm internally under the tested conditions.",
+            "caveat": "This establishes capacity in the preparation. It does not quantify the spinal contribution during normal human walking."
+          }
+        },
+        "sensory": {
+          "steps": [
+            [
+              "Sense load or limb position",
+              "Afferents report current contact, joint position, and supporting force."
+            ],
+            [
+              "Combine input with cycle phase",
+              "Spinal circuitry processes the same input differently during stance and swing."
+            ],
+            [
+              "Modify phase timing",
+              "The response can stabilize support or alter the next foot placement."
+            ]
+          ],
+          "example": {
+            "title": "A tap during stance versus swing",
+            "setup": "Imagine a brief standardized foot stimulus delivered at two gait phases. Compare the resulting muscle activity and step trajectory.",
+            "observation": "The response may help lift or reposition the foot during swing and support stability during stance.",
+            "interpretation": "The locomotor state determines how the afferent signal is routed.",
+            "caveat": "Matching mechanical stimuli across phases is challenging because load and contact differ."
+          }
+        },
+        "pattern": {
+          "steps": [
+            [
+              "Set cycle timing",
+              "Rhythm-generating activity establishes when transitions are possible."
+            ],
+            [
+              "Distribute muscle bursts",
+              "Pattern circuits coordinate flexors and extensors and couple left and right sides."
+            ],
+            [
+              "Adapt to asymmetry",
+              "Sensory and descending inputs shift timing when the environment changes."
+            ]
+          ],
+          "example": {
+            "title": "A split-belt treadmill",
+            "setup": "Set the two belts to different speeds and track left and right step timing over repeated strides.",
+            "observation": "Early asymmetry can change across strides, and a brief aftereffect may appear when speeds match again.",
+            "interpretation": "Coordination can adapt across limbs in response to different mechanical demands.",
+            "caveat": "Several levels contribute. The walking behavior alone does not locate the plasticity in spinal circuitry."
+          }
+        },
+        "gait": {
+          "steps": [
+            [
+              "Support body weight",
+              "The stance limb manages load and propels the body."
+            ],
+            [
+              "Advance the limb",
+              "Swing repositions the foot for the next contact."
+            ],
+            [
+              "Stabilize the next step",
+              "The new foot placement is adjusted to the body’s motion and the surface."
+            ]
+          ],
+          "example": {
+            "title": "Recovering after a small sideways push",
+            "setup": "In a controlled gait study, compare foot placement after a slight lateral perturbation with unperturbed steps.",
+            "observation": "A step placed toward the direction of the push may enlarge support and help capture the moving body.",
+            "interpretation": "Adaptive foot placement contributes to dynamic stability.",
+            "caveat": "Response direction and magnitude depend on when the push occurs in the cycle."
+          }
+        }
+      },
+      "34": {
+        "intention": {
+          "steps": [
+            [
+              "Represent alternatives",
+              "Context and object properties make several actions available."
+            ],
+            [
+              "Select an action goal",
+              "Expected outcomes and task rules bias which action is selected."
+            ],
+            [
+              "Prepare the selected response",
+              "Distributed motor networks configure the selected action for initiation."
+            ]
+          ],
+          "example": {
+            "title": "One cup, two instructions",
+            "setup": "Ask for either lifting or sliding the same cup while keeping the visual cue and initial arm position comparable.",
+            "observation": "Hand shape and approach can differ before contact despite an identical target object.",
+            "interpretation": "The action goal changes preparation even when the visual object remains constant.",
+            "caveat": "Control for differences in starting posture and object affordances."
+          }
+        },
+        "parietal": {
+          "steps": [
+            [
+              "Combine gaze and limb information",
+              "Visual and somatic signals specify the target and initial hand position."
+            ],
+            [
+              "Represent the reach relation",
+              "Population activity carries information about the target relative to the body or limb."
+            ],
+            [
+              "Update frontal motor plans",
+              "Recurrent parietal–frontal interactions revise commands when the inferred state changes."
+            ]
+          ],
+          "example": {
+            "title": "A goal at the same location under different gaze angles",
+            "setup": "Vary gaze fixation independently of the hand start and target. Record neural or behavioral measures that vary with these variables.",
+            "observation": "Different fixation positions can change the response to the same physical target.",
+            "interpretation": "Varying gaze and hand position independently helps distinguish reference-frame contributions.",
+            "caveat": "Mixed selectivity is common. One fixation effect does not establish a uniquely eye-centered code."
+          }
+        },
+        "premotor": {
+          "steps": [
+            [
+              "Interpret the instruction",
+              "External cues, learned sequences, and internal goals provide context."
+            ],
+            [
+              "Organize candidate responses",
+              "Lateral and medial frontal areas participate in selecting and structuring upcoming actions."
+            ],
+            [
+              "Coordinate the chosen pattern",
+              "Premotor interactions with parietal cortex and M1 help prepare the movement."
+            ]
+          ],
+          "example": {
+            "title": "An external cue versus a memorized sequence",
+            "setup": "Compare cue-driven and self-ordered execution of the same finger sequence, matching rate and movement as closely as possible.",
+            "observation": "Preparatory activity may differ even when the movement sequence is identical.",
+            "interpretation": "Cue and sequence information can engage different contributions from medial and lateral premotor circuits.",
+            "caveat": "Cues can also change attention and timing. Neither area belongs exclusively to one condition."
+          }
+        },
+        "movement-preparation": {
+          "steps": [
+            [
+              "Instruction cue sets the action",
+              "In an instructed-delay task, a direction cue identifies the upcoming reach before movement is allowed."
+            ],
+            [
+              "The motor network enters a preparatory state",
+              "Cortical population activity can change during the delay. A test stimulus can probe how corticospinal excitability changes while baseline EMG is monitored."
+            ],
+            [
+              "The go cue releases execution",
+              "Corticospinal and spinal activity develop into motor-unit discharge, followed by force or visible movement."
+            ]
+          ],
+          "example": {
+            "title": "A delayed reach with a TMS and EMG readout",
+            "setup": "Compare motor-evoked potentials (MEPs) at baseline and during the delay across trials. On separate unstimulated trials, align EMG to the go cue. Example timestamps for an unstimulated trial are go cue at 0 ms, EMG onset at 170 ms, and force onset at 220 ms.",
+            "observation": "The example gives a premotor reaction time of 170 ms and an EMG-to-force delay of 50 ms. A smaller delay-period MEP at matched background EMG is compatible with reduced excitability of the tested pathway.",
+            "interpretation": "Timing separates the go-to-activation interval from the activation-to-force interval. Hannah et al. used TMS to probe distinct inputs to corticospinal neurons. Kaufman et al. examined how preparatory population activity could produce little muscle output.",
+            "caveat": "The timestamps are illustrative. An MEP depends on cortical and spinal factors and cannot independently establish motor-unit recruitment or prove an output-null mechanism."
+          },
+          "studies": [
+            [
+              "Hannah et al. · human motor preparation and TMS",
+              "https://discovery.ucl.ac.uk/id/eprint/10041269/1/JNEUROSCI.2869-17.2017.full.pdf"
+            ],
+            [
+              "Kaufman et al. · preparatory population activity",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC3955357/"
+            ]
+          ]
+        },
+        "m1": {
+          "steps": [
+            [
+              "Activate a motor population",
+              "Many M1 neurons change activity according to the task, movement, and ongoing sensory input."
+            ],
+            [
+              "Transmit descending signals",
+              "Corticospinal output influences interneurons and, for some muscles, motoneurons directly."
+            ],
+            [
+              "Shape execution and corrections",
+              "Spinal processing and feedback act on the descending signal during movement."
+            ]
+          ],
+          "example": {
+            "title": "The same hand displacement under different loads",
+            "setup": "Match reach kinematics across low-load and high-load conditions. Compare M1 activity, muscle EMG, and force.",
+            "observation": "Force and EMG can change substantially even when the recorded hand trajectories match.",
+            "interpretation": "Variation in activity after controlling for kinematics can reveal sensitivity to load or related motor commands.",
+            "caveat": "Changed effort or afferent feedback can also explain activity differences. The comparison does not identify a unique neural code."
+          }
+        },
+        "neural-drive": {
+          "steps": [
+            [
+              "Combine shared and independent input",
+              "Descending and spinal pathways provide synaptic drive to the motor pool."
+            ],
+            [
+              "Convert input into discharge",
+              "Motoneuron thresholds and intrinsic properties affect recruitment and firing rates."
+            ],
+            [
+              "Integrate output across motor units",
+              "Pooling discharge trains can emphasize shared low-frequency components related to force."
+            ]
+          ],
+          "example": {
+            "title": "Estimating shared drive from decomposed EMG",
+            "setup": "During a stable force plateau, divide reliably identified units into two nonoverlapping groups. Sum discharge trains within each group and compare their low-frequency coherence.",
+            "observation": "If both groups receive a shared low-frequency input, their pooled discharges can co-vary. Farina et al. explored this prediction using simulations and recorded motor units.",
+            "interpretation": "Agreement between disjoint groups is consistent with shared input reaching the output of the sampled motor pool.",
+            "caveat": "The estimate depends on unit count, sampling and analysis choices. It does not specify the source of shared input or generalize automatically to fast transients."
+          },
+          "studies": [
+            [
+              "Farina, Negro and Dideriksen · common input and neural drive",
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC4229341/"
+            ]
+          ]
+        }
+      },
+      "35": {
+        "selection": {
+          "steps": [
+            [
+              "Represent possible targets",
+              "Cortical and subcortical activity identifies salient or task-relevant objects."
+            ],
+            [
+              "Bias a location",
+              "Behavioral goals and competing signals influence which target reaches selection."
+            ],
+            [
+              "Configure a gaze shift",
+              "The selected location and current eye–head state guide the resulting displacement."
+            ]
+          ],
+          "example": {
+            "title": "Looking past a salient distractor",
+            "setup": "Present two peripheral objects and ask the participant to look at one defined by a learned cue. Track the first eye movement.",
+            "observation": "A bright distractor can capture some initial saccades, while the cue biases gaze toward the instructed target.",
+            "interpretation": "Gaze selection reflects interactions between stimulus salience and task goals.",
+            "caveat": "Control the detectability and positions of the competing targets."
+          }
+        },
+        "saccades": {
+          "steps": [
+            [
+              "Select a desired displacement",
+              "Cortical and collicular circuits contribute direction and amplitude signals."
+            ],
+            [
+              "Generate a rapid pulse",
+              "Brainstem burst activity produces the phasic output needed to move the eyes."
+            ],
+            [
+              "Hold the new position",
+              "Tonic commands oppose orbital restoring forces after the movement."
+            ]
+          ],
+          "example": {
+            "title": "Comparing small and large saccades",
+            "setup": "Record eye position as a participant looks between targets separated by different angles. Estimate velocity and duration.",
+            "observation": "Larger saccades generally take longer, and peak velocity rises with amplitude before tending to saturate.",
+            "interpretation": "The relation constrains models of burst generation and eye mechanics.",
+            "caveat": "A comparable curve does not identify the site of a neural change by itself."
+          }
+        },
+        "pursuit": {
+          "steps": [
+            [
+              "Detect retinal motion or disparity",
+              "Visual circuits estimate movement across the retina and differences between the two eye images."
+            ],
+            [
+              "Choose tracking or depth alignment",
+              "Downstream networks transform those signals into pursuit or vergence commands."
+            ],
+            [
+              "Reduce residual retinal error",
+              "Updated sensory input adjusts eye velocity or the angle between the eyes."
+            ]
+          ],
+          "example": {
+            "title": "A target suddenly changes velocity",
+            "setup": "Have a participant track a dot that abruptly speeds up. Plot target and eye velocity over time.",
+            "observation": "For a short interval, eye velocity can lag the target. A later smooth acceleration reduces retinal slip.",
+            "interpretation": "The response shows that visual information is processed over time and used to adjust pursuit.",
+            "caveat": "Predictable trials can evoke anticipatory tracking, so vary the time or direction of velocity changes."
+          }
+        },
+        "stabilization": {
+          "steps": [
+            [
+              "Detect head movement",
+              "Vestibular signals report the direction and speed of head motion."
+            ],
+            [
+              "Drive compensatory eye motion",
+              "Brainstem pathways generate an approximately opposite eye movement."
+            ],
+            [
+              "Recalibrate when errors persist",
+              "Retinal slip can inform changes in how strongly the reflex compensates."
+            ]
+          ],
+          "example": {
+            "title": "Turning the head while fixating a point",
+            "setup": "Measure head and eye velocity during small head turns while the participant fixates a stationary target.",
+            "observation": "Eye velocity can be nearly opposite to head velocity, reducing movement of the image on the retina.",
+            "interpretation": "The ratio of eye to head speed is an estimate of compensatory gain.",
+            "caveat": "Voluntary and visual processes may contribute, especially at low frequencies with the target visible."
+          }
+        },
+        "execution": {
+          "steps": [
+            [
+              "Issue a velocity command",
+              "A phasic signal produces rapid movement."
+            ],
+            [
+              "Integrate velocity into a position command",
+              "Neural integration produces a sustained command appropriate for the new eye position."
+            ],
+            [
+              "Maintain gaze",
+              "Tonic motoneuron activity counterbalances elastic orbital forces."
+            ]
+          ],
+          "example": {
+            "title": "What if the position command is too weak?",
+            "setup": "Consider a saccade to an eccentric target followed by brief target extinction. Examine the eye position after the saccade.",
+            "observation": "A weak position-holding command would allow a drift back toward the center.",
+            "interpretation": "Moving the eye and holding it place distinct demands on motor output.",
+            "caveat": "Drift may also reflect changes in visual correction or mechanics. Compare both directions under matched conditions."
+          }
+        }
+      },
+      "36": {
+        "goals": {
+          "steps": [
+            [
+              "Choose a reference",
+              "The task determines whether alignment is relative to gravity, vision, or the support surface."
+            ],
+            [
+              "Estimate orientation and stability",
+              "The nervous system assesses the position and motion of the body and its segments."
+            ],
+            [
+              "Distribute corrective effort",
+              "Motor commands stabilize critical segments and preserve overall balance."
+            ]
+          ],
+          "example": {
+            "title": "Standing on a tilted surface",
+            "setup": "Compare head alignment with surface tilt when vision is available and when it is limited in a controlled posture task.",
+            "observation": "Head orientation can remain nearer vertical even while the feet align with the tilted surface.",
+            "interpretation": "Orientation goals can differ across body segments.",
+            "caveat": "Do not infer a single reference frame from static head angle. Support forces, task instructions, and vision can alter strategy."
+          }
+        },
+        "sensory": {
+          "steps": [
+            [
+              "Sample multiple cues",
+              "Vision, vestibular receptors, and somatosensory receptors provide overlapping estimates."
+            ],
+            [
+              "Assess cue reliability",
+              "An unstable surface or misleading visual surround makes some information less dependable."
+            ],
+            [
+              "Reweight the estimate",
+              "The controller shifts reliance toward cues that better describe the body state."
+            ]
+          ],
+          "example": {
+            "title": "Firm ground versus foam with eyes closed",
+            "setup": "In a supervised balance experiment, compare postural sway across surfaces and visual conditions.",
+            "observation": "Sway can increase when vision is removed on foam because support cues are also less reliable.",
+            "interpretation": "Stability depends on how the nervous system combines available sensory information.",
+            "caveat": "Sway is a net output. The test alone does not estimate the weight assigned to each sensory signal."
+          }
+        },
+        "anticipatory": {
+          "steps": [
+            [
+              "Predict a self-generated disturbance",
+              "The planned movement implies a future shift in torque and body configuration."
+            ],
+            [
+              "Prepare support",
+              "Postural muscles change activity before the voluntary action disturbs balance."
+            ],
+            [
+              "Execute with reduced disruption",
+              "Feedforward adjustments help limit task-related sway."
+            ]
+          ],
+          "example": {
+            "title": "Rapid arm raising with and without support",
+            "setup": "Record trunk or leg EMG and shoulder EMG during rapid arm raises while standing freely and while lightly supported.",
+            "observation": "In free stance, changes in postural EMG can precede shoulder activation. Support may reduce the demand for these adjustments.",
+            "interpretation": "Activity before the disturbance is consistent with anticipatory control.",
+            "caveat": "Control arm acceleration and verify onset relative to the relevant movement, rather than cue onset alone."
+          }
+        },
+        "reactive": {
+          "steps": [
+            [
+              "Detect an unexpected perturbation",
+              "Sensory inputs convey the direction and magnitude of body displacement."
+            ],
+            [
+              "Select a recovery pattern",
+              "The nervous system evaluates available support and the direction of instability."
+            ],
+            [
+              "Produce compensatory movement",
+              "Joint torques or a change of support help stabilize the body."
+            ]
+          ],
+          "example": {
+            "title": "Small and large support-surface translations",
+            "setup": "Compare the early response to small and larger platform translations under supervised conditions.",
+            "observation": "A small translation may be handled without moving the feet. A larger one can elicit a step.",
+            "interpretation": "Recovery strategy varies with stability demands and available support.",
+            "caveat": "Foot placement rules and prior expectations can bias the selected strategy."
+          }
+        },
+        "descending": {
+          "steps": [
+            [
+              "Estimate head and body state",
+              "Vestibular and other sensory inputs reach brainstem and cerebellar networks."
+            ],
+            [
+              "Distribute postural commands",
+              "Vestibular nuclei and reticular formation send descending signals to spinal circuits."
+            ],
+            [
+              "Adjust axial and limb activity",
+              "Local networks combine descending signals with spinal sensory input and task demands."
+            ]
+          ],
+          "example": {
+            "title": "Head orientation during an evoked balance response",
+            "setup": "Compare an evoked postural response with the head facing forward or turned, while retaining the same foot placement.",
+            "observation": "The direction of the response can shift with head orientation.",
+            "interpretation": "Vestibular signals must be interpreted in relation to the body and base of support.",
+            "caveat": "The response is shaped by converging pathways. It cannot establish the isolated contribution of one descending tract."
+          }
+        },
+        "balance": {
+          "steps": [
+            [
+              "Estimate the evolving center of mass",
+              "Body position and velocity determine how stability is changing."
+            ],
+            [
+              "Select support actions",
+              "Alter center of pressure or change foot placement to redirect body motion."
+            ],
+            [
+              "Update from the result",
+              "New sensory information guides the next correction or step."
+            ]
+          ],
+          "example": {
+            "title": "Restoring support with a step",
+            "setup": "Compare two trials with similar sideways center-of-mass positions but different velocities. Observe the next step.",
+            "observation": "The faster-moving body may require a wider or differently timed step.",
+            "interpretation": "Dynamic stability depends on velocity as well as position.",
+            "caveat": "Foot-contact constraints and the timing of the perturbation change which recovery steps are possible."
+          }
+        }
+      },
+      "37": {
+        "inputs": {
+          "steps": [
+            [
+              "Collect sensory and command context",
+              "Mossy-fiber pathways carry information relevant to the current action."
+            ],
+            [
+              "Signal an instructive event",
+              "Climbing fibers provide powerful input to Purkinje cells, often tied to a relevant sensory or outcome event."
+            ],
+            [
+              "Combine the two streams",
+              "Their timing and context influence circuit responses and learning."
+            ]
+          ],
+          "example": {
+            "title": "Varying prediction while holding the outcome fixed",
+            "setup": "Use a task in which a stimulus is usually predictable in one condition and unexpected in another. Compare recorded cerebellar responses to that same stimulus.",
+            "observation": "Some responses may reflect the difference between expectation and outcome rather than stimulus intensity alone.",
+            "interpretation": "This contrast can help separate event reporting from an error-related signal.",
+            "caveat": "Climbing-fiber activity is heterogeneous and can also reflect other event features."
+          }
+        },
+        "microcircuit": {
+          "steps": [
+            [
+              "Expand the input representation",
+              "Granule cells distribute mossy-fiber information along parallel fibers."
+            ],
+            [
+              "Integrate converging activity",
+              "Purkinje cells combine parallel-fiber, local, and climbing-fiber inputs."
+            ],
+            [
+              "Shape nuclear signaling",
+              "Inhibition from Purkinje cells interacts with excitation at the deep nuclei."
+            ]
+          ],
+          "example": {
+            "title": "A simple cerebellar microcircuit prediction",
+            "setup": "In a simplified circuit, increase Purkinje-cell firing while holding excitatory input to its target nucleus constant.",
+            "observation": "The directly targeted nuclear neuron can be suppressed during the increase in Purkinje firing.",
+            "interpretation": "Purkinje output is inhibitory and can modulate signals leaving the cerebellum.",
+            "caveat": "Nuclear neurons also receive excitation, and timing and synchrony can alter the net response."
+          }
+        },
+        "zones": {
+          "steps": [
+            [
+              "Route input by function",
+              "Different cerebellar regions receive distinct combinations of sensorimotor information."
+            ],
+            [
+              "Influence corresponding targets",
+              "Output pathways reach vestibular, brainstem, or thalamocortical circuits."
+            ],
+            [
+              "Change domain-specific behavior",
+              "Regional involvement can be inferred by comparing affected tasks."
+            ]
+          ],
+          "example": {
+            "title": "Comparing gaze stability and reach accuracy",
+            "setup": "Compare gaze stabilization during head motion with upper-limb reaching accuracy in a clinical research dataset.",
+            "observation": "Different profiles can emerge across participants with different patterns of cerebellar involvement.",
+            "interpretation": "The comparison illustrates why cerebellar functions are mapped to partly distinct circuits.",
+            "caveat": "Many tasks recruit several regions. Behavioral profiles alone do not localize a lesion precisely."
+          }
+        },
+        "prediction": {
+          "steps": [
+            [
+              "Predict sensory consequences",
+              "Use the current state and outgoing command to estimate what the movement should feel or look like."
+            ],
+            [
+              "Compare with delayed feedback",
+              "Evaluate the discrepancy when sensory evidence arrives."
+            ],
+            [
+              "Tune later commands",
+              "Use informative errors to recalibrate prediction and control."
+            ]
+          ],
+          "example": {
+            "title": "An unexpected load during reaching",
+            "setup": "Introduce an occasional load that alters hand motion. Compare errors and changes on the next unperturbed reach.",
+            "observation": "An unexpected outcome can drive a subsequent correction even if the same load is not present on the next trial.",
+            "interpretation": "The change in the next reach can reflect an update based on a prediction error.",
+            "caveat": "Responses may also involve explicit strategy or policy changes. Compare suitable control trials."
+          }
+        },
+        "learning": {
+          "steps": [
+            [
+              "Experience repeated mismatch",
+              "Persistent sensory consequences differ from expectations."
+            ],
+            [
+              "Change output over trials",
+              "Plasticity adjusts cerebellar contributions to ongoing and future commands."
+            ],
+            [
+              "Express the learned calibration",
+              "The adapted response may persist when the training condition changes."
+            ]
+          ],
+          "example": {
+            "title": "Recalibrating the vestibulo-ocular reflex",
+            "setup": "Compare reflex gain before and after repeated head movements with systematically altered visual feedback.",
+            "observation": "Reflex gain can shift toward the level that stabilizes the visual scene during training.",
+            "interpretation": "This form of learning uses retinal slip to update a sensorimotor relationship.",
+            "caveat": "Contributions of individual synapses cannot be inferred from behavioral gain alone."
+          }
+        }
+      },
+      "38": {
+        "input": {
+          "steps": [
+            [
+              "Represent the task and current state",
+              "Cortical afferents deliver sensory, motor, and contextual signals to the striatum."
+            ],
+            [
+              "Provide modulatory input",
+              "Dopaminergic signals influence excitability and plasticity as outcomes unfold."
+            ],
+            [
+              "Bias future selection",
+              "Changes in corticostriatal processing alter the effects of similar future cues."
+            ]
+          ],
+          "example": {
+            "title": "The same cue under different reward rules",
+            "setup": "Use the same stimulus under two learned reward contingencies and compare neural activity and choices.",
+            "observation": "If a neural response depends on the learned contingency, it can differ for physically identical cues.",
+            "interpretation": "The response may encode aspects of value or action context in addition to stimulus identity.",
+            "caveat": "Control for differences in vigor, attention, and movement between conditions."
+          }
+        },
+        "direct": {
+          "steps": [
+            [
+              "Activate striatal direct-pathway neurons",
+              "Task-related cortical input influences a striatal projection population."
+            ],
+            [
+              "Inhibit basal ganglia output neurons",
+              "Striatal activity can reduce activity in parts of GPi or SNr."
+            ],
+            [
+              "Disinhibit downstream targets",
+              "Reduced tonic inhibition can facilitate activity in thalamic or brainstem targets."
+            ]
+          ],
+          "example": {
+            "title": "Following the sign through the direct pathway",
+            "setup": "In the classical circuit model, hold other inputs constant and increase inhibition of an SNr output neuron from the striatum.",
+            "observation": "SNr output falls, so an inhibited downstream target can become more active.",
+            "interpretation": "Inhibition of an inhibitor produces disinhibition.",
+            "caveat": "Actual circuits include parallel routes, recurrent connections, and simultaneous activity in direct and indirect populations."
+          }
+        },
+        "indirect": {
+          "steps": [
+            [
+              "Recruit an indirect or hyperdirect route",
+              "Striatal input through GPe or cortical input to the subthalamic nucleus can influence output nuclei."
+            ],
+            [
+              "Increase inhibitory restraint in the classical model",
+              "Subthalamic excitation can increase activity of GPi or SNr output neurons."
+            ],
+            [
+              "Modify competing or ongoing actions",
+              "Output changes alter downstream activity in a context-dependent manner."
+            ]
+          ],
+          "example": {
+            "title": "A stop cue arrives after a go cue",
+            "setup": "In a stop-signal task, compare successful stopping with trials in which the action continues.",
+            "observation": "A rapid increase in restraint can help explain why some prepared actions are interrupted.",
+            "interpretation": "The hyperdirect route is one candidate for rapidly influencing basal ganglia output.",
+            "caveat": "Successful stopping behavior does not demonstrate which neural route was recruited."
+          }
+        },
+        "output": {
+          "steps": [
+            [
+              "Integrate basal ganglia pathway activity",
+              "Direct, indirect, and other inputs shape GPi and SNr firing."
+            ],
+            [
+              "Modulate thalamic and brainstem circuits",
+              "Changes in inhibition alter the activity available to downstream motor structures."
+            ],
+            [
+              "Scale action",
+              "Selection, initiation, force, and speed can change with task and value."
+            ]
+          ],
+          "example": {
+            "title": "Comparing movement vigor across incentive conditions",
+            "setup": "Give the same reach target under two reward conditions and measure initiation time, peak speed, and accuracy.",
+            "observation": "Incentive can change how quickly a reach begins or how vigorously it is executed even when the physical target stays fixed.",
+            "interpretation": "Behavior can separate action selection from the scaling of the selected response.",
+            "caveat": "Speed–accuracy trade-offs and motivation can also contribute. Control the instructions and feedback."
+          }
+        },
+        "learning": {
+          "steps": [
+            [
+              "Predict an outcome",
+              "Recent experience associates the current cue or action with expected reward."
+            ],
+            [
+              "Detect a prediction error",
+              "An outcome better or worse than expected can change phasic dopamine activity."
+            ],
+            [
+              "Update learned associations",
+              "Dopamine-dependent modulation can shape corticostriatal plasticity and future choices."
+            ]
+          ],
+          "example": {
+            "title": "Reward omission after a predictive cue",
+            "setup": "Train an association between a cue and reward, then occasionally omit the expected reward.",
+            "observation": "In the classical prediction-error account, omission can reduce dopamine activity around the expected reward time.",
+            "interpretation": "A response to an omitted event depends on expectation rather than the physical presence of reward.",
+            "caveat": "Dopamine populations differ and can also carry movement or salience information."
+          }
+        }
+      },
+      "39": {
+        "signals": {
+          "steps": [
+            [
+              "Choose a recording modality",
+              "The interface selects a scale of neural activity and an appropriate sensor."
+            ],
+            [
+              "Extract useful features",
+              "Processing converts recorded activity into variables the interface can track or decode."
+            ],
+            [
+              "Check signal quality",
+              "Reliability and artifacts matter for both calibration and ongoing use."
+            ]
+          ],
+          "example": {
+            "title": "Separating movement-related EEG from artifacts",
+            "setup": "Record attempted hand movements with EEG plus independent eye and muscle recordings. Evaluate the classifier with artifact-controlled held-out data.",
+            "observation": "Accuracy may change when eye or muscle artifacts are removed or controlled.",
+            "interpretation": "A useful signal should remain informative when measurable non-neural cues are accounted for.",
+            "caveat": "Avoid using adjacent, overlapping samples in both training and test sets because this can inflate apparent accuracy."
+          }
+        },
+        "decoding": {
+          "steps": [
+            [
+              "Pair neural activity with a task variable",
+              "Calibration provides examples of intended or executed states."
+            ],
+            [
+              "Fit and validate a decoder",
+              "Estimate the mapping and test its performance on data held out from fitting."
+            ],
+            [
+              "Send online commands",
+              "Translate predicted states to device actions during actual control."
+            ]
+          ],
+          "example": {
+            "title": "Decoding reach direction across sessions",
+            "setup": "Train on a set of labeled reaches from one session. Test on a later session without tuning to it first.",
+            "observation": "A performance drop can appear even if within-session decoding was accurate.",
+            "interpretation": "Cross-session evaluation reveals how sensitive the decoder is to changes in recording or behavior.",
+            "caveat": "Differences in task design or label distributions can also lower accuracy. Report a suitable baseline."
+          }
+        },
+        "encoding": {
+          "steps": [
+            [
+              "Sense a device event",
+              "A force sensor or contact detector measures interaction with an object."
+            ],
+            [
+              "Map the signal to stimulation",
+              "An encoder chooses a stimulation pattern representing the event."
+            ],
+            [
+              "Provide usable perception",
+              "The user can use the perceived event to adjust the next action."
+            ]
+          ],
+          "example": {
+            "title": "Adding contact feedback to a grasping interface",
+            "setup": "Compare device-assisted grasping with visual feedback alone and with an additional contact percept. Measure grasp time, slip, or force overshoot.",
+            "observation": "Artificial contact feedback may improve performance if it arrives reliably and conveys the right information.",
+            "interpretation": "Test whether the percept provides information that the visual display does not provide quickly enough.",
+            "caveat": "Training and expectations can change performance. Match practice time and counterbalance conditions."
+          }
+        },
+        "closed-loop": {
+          "steps": [
+            [
+              "Decode an intended command",
+              "Neural activity is converted into a device action."
+            ],
+            [
+              "Return information about the action",
+              "Vision or artificial sensory feedback reports the resulting device state."
+            ],
+            [
+              "Adjust the next command",
+              "The user and device can adapt in response to outcomes."
+            ]
+          ],
+          "example": {
+            "title": "Adding feedback delay to a cursor task",
+            "setup": "Keep the decoder fixed while adding a known delay to cursor feedback. Compare target acquisition time and overshoot.",
+            "observation": "Longer delays can increase overshoot or slow correction.",
+            "interpretation": "Offline decoder accuracy and closed-loop controllability are different performance measures.",
+            "caveat": "Users can change strategy with practice. Measure early and late behavior separately."
+          }
+        },
+        "translation": {
+          "steps": [
+            [
+              "Identify the intended function",
+              "Define a task and outcomes that matter to the user."
+            ],
+            [
+              "Match system design to constraints",
+              "Balance signal quality, reliability, setup, maintenance, and invasiveness."
+            ],
+            [
+              "Evaluate in realistic use",
+              "Track practical performance over time as well as laboratory scores."
+            ]
+          ],
+          "example": {
+            "title": "Comparing two assistive interfaces for daily use",
+            "setup": "Compare a setup with higher laboratory accuracy but longer calibration against a quicker setup with lower peak accuracy.",
+            "observation": "The best option can differ by task when setup time, fatigue, and reliability are counted.",
+            "interpretation": "Useful evaluation combines technical performance with the user’s functional goals.",
+            "caveat": "A short laboratory session cannot establish long-term reliability or adoption."
+          }
+        }
+      }
+    }
+  </script>
+  <script>
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const chapters = JSON.parse(document.getElementById('chapter-data').textContent);
+    const depthContent = JSON.parse(document.getElementById('depth-data').textContent);
+    const chapterByNumber = new Map(chapters.map(chapter => [chapter.number, chapter]));
+    const breadcrumbs = document.getElementById('breadcrumbs');
+    const overview = document.getElementById('overview');
+    const reader = document.getElementById('reader');
+    const viewer = document.getElementById('overview-viewer');
+    const diagram = viewer.querySelector('svg');
+    const zoomOut = document.getElementById('zoom-out');
+    const zoomIn = document.getElementById('zoom-in');
+    const zoomLabel = document.getElementById('zoom-level');
+    const zoomLevels = [1, 1.25, 1.5, 2, 3, 4, 6];
+    let zoomIndex = 0;
+    let chartObserver;
+    let redrawChart;
+
+    const overviewCards = [
+      { number: 30, x: 520, y: 203, elements: 3 },
+      { number: 31, x: 700, y: 858, elements: 3 },
+      { number: 32, x: 115, y: 398, elements: 4 },
+      { number: 33, x: 115, y: 543, elements: 4 },
+      { number: 34, x: 741, y: 389, elements: 4 },
+      { number: 34, x: 745, y: 508, elements: 6, label: 'Movement Preparation' },
+      { number: 35, x: 546, y: 516, elements: 7 },
+      { number: 36, x: 1196, y: 516, elements: 7 },
+      { number: 37, x: 1435, y: 543, elements: 4 },
+      { number: 38, x: 1435, y: 398, elements: 4 },
+      { number: 39, x: 128, y: 938, elements: 3 }
+    ];
+
+    function escapeHtml(value) {
+      const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(value).replace(/[&<>"']/g, character => entities[character]);
+    }
+
+    function svgElement(name, attributes) {
+      const element = document.createElementNS(svgNamespace, name);
+      for (const [key, value] of Object.entries(attributes)) {
+        element.setAttribute(key, value);
+      }
+      return element;
+    }
+
+    function chapterHref(number, topicId, view) {
+      return '#chapter-' + [number, topicId, view].filter(Boolean).join('/');
+    }
+
+    function linkOverviewCard({ number, x, y, elements, label }) {
+      const card = diagram.querySelector('rect[x="' + x + '"][y="' + y + '"]');
+      const chapter = chapterByNumber.get(number);
+      const link = svgElement('a', {
+        href: chapterHref(number),
+        class: 'chapter-hit',
+        'aria-label': 'Chapter ' + number + ' — ' + (label || chapter.title)
+      });
+      card.before(link);
+      card.classList.add('hit-frame');
+
+      let element = card;
+      for (let index = 0; index < elements; index += 1) {
+        const next = element.nextElementSibling;
+        link.append(element);
+        element = next;
+      }
+
+      const badgeX = x + Number(card.getAttribute('width')) - 71;
+      const badge = svgElement('rect', {
+        x: badgeX, y: y - 10, width: 58, height: 21, rx: 9,
+        class: 'chapter-tag', 'aria-hidden': 'true'
+      });
+      const badgeLabel = svgElement('text', {
+        x: badgeX + 29, y: y + 5, 'text-anchor': 'middle',
+        class: 'chapter-tag-label', 'aria-hidden': 'true'
+      });
+      badgeLabel.textContent = 'Ch. ' + number;
+      link.append(badge, badgeLabel);
+    }
+
+    function updateZoom() {
+      if (overview.hidden) return;
+      const { width, height } = diagram.viewBox.baseVal;
+      const fitWidth = Math.min(viewer.offsetWidth, viewer.offsetHeight * width / height, width);
+      const zoom = zoomLevels[zoomIndex];
+      diagram.style.width = Math.floor(fitWidth * zoom) + 'px';
+      zoomLabel.value = Math.round(zoom * 100) + '%';
+      zoomOut.disabled = zoomIndex === 0;
+      zoomIn.disabled = zoomIndex === zoomLevels.length - 1;
+    }
+
+    function renderBreadcrumbs(chapter, topic, view) {
+      if (!chapter) {
+        breadcrumbs.innerHTML = '<a href="#chapters">Browse chapters</a><span class="breadcrumb-level">Layer 1 of 5</span>';
+        return;
+      }
+
+      const trail = [
+        ['Movement overview', '#overview'],
+        ['Chapter ' + chapter.number + ' · ' + chapter.short, chapterHref(chapter.number)]
+      ];
+      if (topic) {
+        trail.push([topic[1], chapterHref(chapter.number, topic[0])]);
+      }
+      if (view) {
+        trail.push(['Mechanism', chapterHref(chapter.number, topic[0], 'mechanism')]);
+      }
+      if (view === 'example') {
+        trail.push(['Worked example']);
+      }
+
+      const separator = '<span aria-hidden="true">/</span>';
+      breadcrumbs.innerHTML = trail.map(([label, href], index) => {
+        if (index === trail.length - 1) return '<span aria-current="page">' + escapeHtml(label) + '</span>';
+        return '<a href="' + href + '">' + escapeHtml(label) + '</a>';
+      }).join(separator) + '<span class="breadcrumb-level">Layer ' + trail.length + ' of 5</span>';
+    }
+
+    function chapterReference(chapter) {
+      return '<p class="source-line">Textbook chapter · '
+        + '<a href="https://neurology.mhmedical.com/content.aspx?bookid=3024&amp;sectionid=' + chapter.section
+        + '">Kandel et al., <i>Principles of Neural Science</i>, 6th ed., Ch. ' + chapter.number + '</a></p>';
+    }
+
+    function studyReferences(studies) {
+      if (!studies?.length) return '';
+      const links = studies.map(([label, href]) =>
+        '<a href="' + escapeHtml(href) + '">' + escapeHtml(label) + '</a>'
+      );
+      return '<p class="source-line">Related research · ' + links.join(' · ') + '</p>';
+    }
+
+    function deeperLink(href, label, context) {
+      return '<a class="depth-link" href="' + href + '"><span><strong>' + escapeHtml(label)
+        + '</strong><small>' + escapeHtml(context) + '</small></span><span aria-hidden="true">→</span></a>';
+    }
+
+    function renderChapter(chapter) {
+      const topicsById = new Map(chapter.nodes.map(topic => [topic[0], topic]));
+      const rows = chapter.rows.map(row => {
+        const links = row.map(id => {
+          const [, title, summary] = topicsById.get(id);
+          const emphasis = id === 'movement-preparation' ? ' research-focus' : '';
+          return '<a class="flow-node' + emphasis + '" data-topic="' + id + '" href="' + chapterHref(chapter.number, id)
+            + '"><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(summary) + '</span></a>';
+        });
+        return '<div class="flow-row">' + links.join('') + '</div>';
+      });
+      const position = chapters.indexOf(chapter);
+      const previous = chapters[position - 1];
+      const next = chapters[position + 1];
+      const previousLink = previous
+        ? '<a href="' + chapterHref(previous.number) + '">← Ch. ' + previous.number + ' · ' + escapeHtml(previous.short) + '</a>'
+        : '<a href="#overview">← Movement overview</a>';
+      const nextLink = next
+        ? '<a href="' + chapterHref(next.number) + '">Ch. ' + next.number + ' · ' + escapeHtml(next.short) + ' →</a>'
+        : '';
+      const hasReturn = chapter.edges.some(([, , kind]) => kind === 'return');
+
+      reader.innerHTML = [
+        '<p class="chapter-label">Chapter ' + chapter.number + '</p>',
+        '<h1 class="page-heading" tabindex="-1">' + escapeHtml(chapter.title) + '</h1>',
+        '<p class="lede">' + escapeHtml(chapter.intro) + '</p>',
+        '<p class="chart-instruction" id="chart-instruction">Select a block to read its notes.</p>',
+        '<section class="flowchart tone-' + chapter.tone + '" aria-label="Chapter flowchart" aria-describedby="chart-instruction">',
+        '<svg class="flow-lines" aria-hidden="true"><defs>',
+        '<marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#546e84"/></marker>',
+        '<marker id="return-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#287789"/></marker>',
+        '</defs><g class="edge-layer"></g></svg>',
+        ...rows,
+        '</section>',
+        hasReturn ? '<p class="chart-note">Dashed arrows show feedback or learning across trials.</p>' : '',
+        '<footer class="reader-footer">',
+        chapterReference(chapter),
+        '<nav class="page-navigation" aria-label="Adjacent chapters">' + previousLink + nextLink + '</nav>',
+        '</footer>'
+      ].join('\n');
+
+      const chart = reader.querySelector('.flowchart');
+      redrawChart = () => drawChapterArrows(chart, chapter.edges);
+      redrawChart();
+      chartObserver = new ResizeObserver(redrawChart);
+      chartObserver.observe(chart);
+    }
+
+    function drawChapterArrows(chart, edges) {
+      const layer = chart.querySelector('.edge-layer');
+      const chartRect = chart.getBoundingClientRect();
+      const cards = new Map(Array.from(chart.querySelectorAll('.flow-node'), card => {
+        const rect = card.getBoundingClientRect();
+        return [card.dataset.topic, {
+          x: rect.left + rect.width / 2 - chartRect.left - chart.clientLeft,
+          y: rect.top + rect.height / 2 - chartRect.top - chart.clientTop,
+          width: rect.width,
+          height: rect.height
+        }];
+      }));
+
+      const arrows = edges.map(([source, target, kind]) => {
+        const start = cards.get(source);
+        const end = cards.get(target);
+        let path;
+
+        if (kind === 'return') {
+          const lane = chart.clientWidth - 9;
+          path = 'M ' + (start.x + start.width / 2) + ' ' + start.y
+            + ' H ' + lane + ' V ' + end.y + ' H ' + (end.x + end.width / 2);
+        } else if (kind === 'lateral') {
+          path = 'M ' + (start.x + start.width / 2) + ' ' + start.y
+            + ' H ' + (end.x - end.width / 2);
+        } else {
+          const bottom = start.y + start.height / 2;
+          const top = end.y - end.height / 2;
+          const middle = (top + bottom) / 2;
+          path = 'M ' + start.x + ' ' + bottom + ' C ' + start.x + ' ' + middle
+            + ' ' + end.x + ' ' + middle + ' ' + end.x + ' ' + top;
+        }
+
+        return svgElement('path', {
+          d: path,
+          class: kind === 'return' ? 'flow-edge return' : 'flow-edge',
+          'marker-end': kind === 'return' ? 'url(#return-arrow)' : 'url(#flow-arrow)'
+        });
+      });
+      layer.replaceChildren(...arrows);
+    }
+
+    function renderTopic(chapter, topic) {
+      const [id, title, summary, bullets, sequence] = topic;
+      const notes = bullets.map(bullet => {
+        const [label, explanation] = bullet.split('|');
+        return '<li><strong>' + escapeHtml(label) + '.</strong> ' + escapeHtml(explanation) + '</li>';
+      });
+      const steps = sequence?.map(step => '<span class="sequence-step">' + escapeHtml(step) + '</span>');
+      const figure = steps
+        ? '<figure class="mechanism"><figcaption>' + (id === 'movement-preparation' ? 'Timing in an instructed-delay task' : 'Signal flow') + '</figcaption>'
+          + '<div class="sequence">' + steps.join('<span class="sequence-arrow" aria-hidden="true">→</span>') + '</div></figure>'
+        : '';
+      const depth = depthContent[chapter.number][id];
+
+      reader.innerHTML = [
+        '<p class="chapter-label">Chapter ' + chapter.number + ' · ' + escapeHtml(chapter.short) + '</p>',
+        '<h1 class="page-heading" tabindex="-1">' + escapeHtml(title) + '</h1>',
+        '<p class="lede">' + escapeHtml(summary) + '</p>',
+        '<article class="explanation tone-' + chapter.tone + '">',
+        '<h2>Key points</h2><ul>',
+        ...notes,
+        '</ul>',
+        figure,
+        '</article>',
+        deeperLink(chapterHref(chapter.number, id, 'mechanism'), 'Explore the mechanism', 'Follow how the signals and actions connect.'),
+        '<footer class="reader-footer">',
+        chapterReference(chapter),
+        studyReferences(depth.studies),
+        '<nav class="page-navigation" aria-label="Return links">',
+        '<a href="' + chapterHref(chapter.number) + '">← Back to the chapter flowchart</a>',
+        '<a href="#overview">Movement overview</a>',
+        '</nav></footer>'
+      ].join('\n');
+    }
+
+    function renderMechanism(chapter, topic, depth) {
+      const [id, title] = topic;
+      const stages = depth.steps.map(([heading, explanation], index) =>
+        '<li class="mechanism-step"><span class="step-index" aria-hidden="true">' + (index + 1)
+        + '</span><div><h2>' + escapeHtml(heading) + '</h2><p>' + escapeHtml(explanation) + '</p></div></li>'
+      );
+
+      reader.innerHTML = [
+        '<p class="chapter-label">Mechanism walkthrough</p>',
+        '<h1 class="page-heading" tabindex="-1">' + escapeHtml(title) + '</h1>',
+        '<ol class="mechanism-steps tone-' + chapter.tone + '" role="list">',
+        ...stages,
+        '</ol>',
+        deeperLink(chapterHref(chapter.number, id, 'mechanism/example'), 'Read the worked example', depth.example.title),
+        '<footer class="reader-footer">',
+        chapterReference(chapter),
+        '<nav class="page-navigation" aria-label="Return links">',
+        '<a href="' + chapterHref(chapter.number, id) + '">← Back to the topic notes</a>',
+        '<a href="' + chapterHref(chapter.number) + '">Chapter flowchart</a>',
+        '</nav></footer>'
+      ].join('\n');
+    }
+
+    function renderExample(chapter, topic, depth) {
+      const [id, topicTitle] = topic;
+      const { title, setup, observation, interpretation, caveat } = depth.example;
+      const sections = [
+        ['Setup', setup],
+        ['What to look for', observation],
+        ['Interpretation', interpretation],
+        ['What to control for', caveat]
+      ].map(([heading, detail]) =>
+        '<section class="case-card"><h2>' + heading + '</h2><p>' + escapeHtml(detail) + '</p></section>'
+      );
+
+      reader.innerHTML = [
+        '<p class="chapter-label">Worked example · ' + escapeHtml(topicTitle) + '</p>',
+        '<h1 class="page-heading" tabindex="-1">' + escapeHtml(title) + '</h1>',
+        '<div class="case-grid tone-' + chapter.tone + '">',
+        ...sections,
+        '</div>',
+        '<footer class="reader-footer">',
+        chapterReference(chapter),
+        studyReferences(depth.studies),
+        '<nav class="page-navigation" aria-label="Return links">',
+        '<a href="' + chapterHref(chapter.number, id, 'mechanism') + '">← Back to the mechanism</a>',
+        '<a href="' + chapterHref(chapter.number, id) + '">Topic notes</a>',
+        '</nav></footer>'
+      ].join('\n');
+    }
+
+    function showPage(moveFocus = false) {
+      chartObserver?.disconnect();
+      chartObserver = undefined;
+      redrawChart = undefined;
+      const route = location.hash.match(/^#chapter-(\d+)(?:\/([a-z0-9-]+)(?:\/(mechanism)(?:\/(example))?)?)?$/);
+      const chapter = route && chapterByNumber.get(Number(route[1]));
+      const topic = chapter && chapter.nodes.find(([id]) => id === route[2]);
+      const view = topic && (route[4] || route[3]);
+      const depth = topic && depthContent[chapter.number][topic[0]];
+      renderBreadcrumbs(chapter, topic, view);
+      overview.hidden = Boolean(chapter);
+      reader.hidden = !chapter;
+
+      if (view === 'example') {
+        renderExample(chapter, topic, depth);
+      } else if (view === 'mechanism') {
+        renderMechanism(chapter, topic, depth);
+      } else if (topic) {
+        renderTopic(chapter, topic);
+      } else if (chapter) {
+        renderChapter(chapter);
+      } else {
+        reader.replaceChildren();
+        updateZoom();
+      }
+
+      const pageTitle = view === 'example' ? depth.example.title : topic ? topic[1] : chapter?.title;
+      const viewLabel = view === 'mechanism' ? ' — Mechanism' : '';
+      document.title = pageTitle ? pageTitle + viewLabel + ' | Neural Control of Movement' : 'Neural Control of Movement';
+      if (moveFocus) {
+        const heading = chapter ? reader.querySelector('h1') : document.getElementById('overview-heading');
+        heading.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    }
+
+    diagram.setAttribute('role', 'group');
+    overviewCards.forEach(linkOverviewCard);
+    document.getElementById('chapter-grid').innerHTML = chapters.map(chapter =>
+      '<li><a href="' + chapterHref(chapter.number) + '"><span class="chapter-number">' + chapter.number
+      + '</span><span>' + escapeHtml(chapter.title) + '</span></a></li>'
+    ).join('');
+
+    zoomOut.addEventListener('click', () => {
+      zoomIndex -= 1;
+      updateZoom();
+    });
+    zoomIn.addEventListener('click', () => {
+      zoomIndex += 1;
+      updateZoom();
+    });
+    document.getElementById('fit').addEventListener('click', () => {
+      zoomIndex = 0;
+      updateZoom();
+      viewer.scrollTo(0, 0);
+    });
+
+    document.getElementById('overview-tools').hidden = false;
+    window.addEventListener('resize', updateZoom);
+    window.addEventListener('hashchange', () => showPage(location.hash !== '#chapters'));
+    window.addEventListener('beforeprint', () => redrawChart?.());
+    showPage();
+
+  </script>
+</body>
+</html>
