@@ -1,0 +1,183 @@
+% =====================================================================
+%  Curriculum Vitae — Kalpajyoti Hazarika
+%  Single-column, ATS-friendly academic CV (2 pages, A4).
+%
+%  Compile:  pdflatex cv.tex      (also works with xelatex / lualatex,
+%            Overleaf, MiKTeX or TeX Live — standard packages only)
+%
+%  To add dates, fill the second argument of \entry{...}{DATE}{...}.
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+% ---------- Engine-aware font setup ----------------------------------
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}        % makes the PDF text machine-readable (ATS)
+  \pdfgentounicode=1
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[scaled=0.95]{helvet}
+\else
+  \usepackage{fontspec}
+  \setsansfont{TeX Gyre Heros}[Scale=0.95]
+\fi
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------- Layout ---------------------------------------------------
+\usepackage[a4paper,margin=0.65in,top=0.6in,bottom=0.6in]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{charcoal}{HTML}{222222}
+\definecolor{muted}{HTML}{5A6270}
+
+\color{charcoal}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.06}
+\raggedright
+\urlstyle{same}
+
+\hypersetup{
+  pdftitle={Curriculum Vitae -- Kalpajyoti Hazarika},
+  pdfauthor={Kalpajyoti Hazarika},
+  pdfsubject={Academic CV: Neuroscience and Motor Control},
+  pdfkeywords={motor control, EEG, HD-EMG, motor unit decomposition, tDCS, voluntary action, neuroscience}
+}
+
+% Section headings: navy small caps with a thin navy rule
+\titleformat{\section}
+  {\color{navy}\normalfont\large\bfseries\scshape}
+  {}{0pt}{}
+  [\vspace{-6pt}{\color{navy}\rule{\linewidth}{0.5pt}}]
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+
+% Bullet lists
+\setlist[itemize]{leftmargin=1.1em, label={\color{navy}\textbullet}, itemsep=1.5pt, parsep=0pt, topsep=2pt}
+
+% ---------- Helper commands ------------------------------------------
+% \entry{Role or degree}{Dates}{Institution}
+\newcommand{\entry}[3]{%
+  \textbf{#1}\hfill{\color{muted}#2}\par
+  {\itshape #3}\par\vspace{1pt}}
+
+% \award{Title}{Year}{Description}
+\newcommand{\award}[3]{%
+  \item \textbf{#1}\ifx&#2&\else\ {\color{muted}(#2)}\fi\ --- #3}
+
+% \skillline{Category}{Items}
+\newcommand{\skillline}[2]{%
+  {\color{navy}\textbf{#1:}}\ #2\par\vspace{3pt}}
+
+% =====================================================================
+\begin{document}
+
+% ---------- Header ---------------------------------------------------
+\begin{center}
+  {\color{navy}\fontsize{22}{26}\selectfont\bfseries Kalpajyoti Hazarika}\\[4pt]
+  {\large PhD Researcher \,|\, Movement Control Lab, Centre for Neuroscience}\\[1pt]
+  {\large Indian Institute of Science (IISc), Bengaluru}\\[4pt]
+  Bengaluru, Karnataka, India \,\textbullet\,
+  \href{mailto:kalpajyotih@iisc.ac.in}{kalpajyotih@iisc.ac.in} \,\textbullet\,
+  +91 84748 10681\\[1pt]
+  \href{https://kalpajyot.github.io}{kalpajyot.github.io} \,\textbullet\,
+  \href{https://scholar.google.com/citations?user=WgVzKoQAAAAJ}{Google Scholar} \,\textbullet\,
+  \href{https://www.linkedin.com/in/kalpajyoti-hazarika-0207b3104/}{linkedin.com/in/kalpajyoti-hazarika} \,\textbullet\,
+  \href{https://github.com/Kalpajyot}{github.com/Kalpajyot}
+\end{center}
+\vspace{-4pt}
+
+% ---------- Research Experience --------------------------------------
+\section{Academic \& Research Experience}
+
+\entry{PhD Researcher}{Present}{Movement Control Lab, Centre for Neuroscience, Indian Institute of Science (IISc), Bengaluru}
+\begin{itemize}
+  \item Investigating human motor control, voluntary action and free will using a Libet clock reaching paradigm, with a focus on the timing of conscious intention (W-time) and neuromuscular preparation.
+  \item Designing and conducting multimodal experiments that integrate 20-channel EEG (readiness potential), 6-channel EOG, 32-channel (8\,$\times$\,4) wireless high-density EMG of the anterior deltoid, motor unit decomposition with peri-stimulus time histogram (PSTH) spike-train analysis, and pre/post transcranial direct current stimulation (tDCS) sessions.
+  \item Configuring and validating peripheral nerve (TENS) stimulation and soleus H-reflex recording circuits interfaced with the OT Bioelettronica SyncStation, together with custom behavioural hardware, including a force-sensing-resistor pinch button acquired through NI-DAQ.
+  \item Developing automated signal-processing and statistical pipelines in MATLAB and Python for EEG/EMG preprocessing, kinematic velocity-based trial truncation and linear mixed-effects modelling.
+\end{itemize}
+\vspace{4pt}
+
+\entry{Graduate Researcher (MTech) and Teaching Assistant}{}{Indian Institute of Technology (IIT) Guwahati}
+\begin{itemize}
+  \item Conducted graduate research as part of the MTech programme.
+  % \item Thesis: <title>; Supervisor: <name>.
+  \item Served as Teaching Assistant for the \textit{Neural Engineering} course.
+  \item Offered a Junior Research Fellow (JRF) position at IIT Guwahati.
+\end{itemize}
+
+% ---------- Education ------------------------------------------------
+\section{Education}
+
+\entry{PhD in Neuroscience}{Present}{Centre for Neuroscience, Indian Institute of Science (IISc), Bengaluru}
+\vspace{3pt}
+\entry{MTech}{}{Indian Institute of Technology (IIT) Guwahati}
+\vspace{3pt}
+\entry{Post Graduate Diploma in Statistical Methods and Analytics (PGDSMA)}{}{Indian Statistical Institute (ISI), North-East Centre}
+\vspace{3pt}
+\entry{BTech}{}{National Institute of Technology (NIT) Silchar}
+\vspace{3pt}
+\entry{BSc in Anthropology}{}{Cotton University, Guwahati}
+
+% ---------- Skills ---------------------------------------------------
+\section{Technical \& Analytical Skills}
+
+\skillline{Neurophysiology \& Experimental Techniques}{Electroencephalography (EEG); high-density surface electromyography (HD-EMG); motor unit decomposition; transcranial direct current stimulation (tDCS); peripheral nerve stimulation (TENS); H-reflex recording; Libet clock and voluntary action paradigms; anticipatory postural adjustments (APAs); computational neuromechanical modelling.}
+\skillline{Hardware \& Instrumentation}{OT Bioelettronica Muovi probes and SyncStation; National Instruments DAQ (NI USB-6356); 3D Guidance trakSTAR electromagnetic tracker; XP-Pen graphics tablet; force-sensing resistors (FSR); 3D-printed custom behavioural apparatus.}
+\skillline{Programming \& Software}{MATLAB (EEGLAB, ERPLAB, FieldTrip, \texttt{fitlme}); Python (NumPy, SciPy, Matplotlib, Plotly, PyTorch); Conda/Anaconda; Visual Studio Code; Git.}
+\skillline{AI \& Emerging Tools}{Agentic AI systems; Model Context Protocol (MCP); large language models (e.g., Llama-3.2-3B-Instruct).}
+
+% ---------- Awards ---------------------------------------------------
+\section{Scholarships, Fellowships \& Achievements}
+
+\begin{itemize}
+  \award{Anthriq Fellowship}{2026}{Recipient.}
+  \award{Ministry of Education (MoE) Scholarship}{}{Recipient during doctoral studies at IISc Bengaluru.}
+  \award{PhD Admission, Indian Institute of Science}{}{Selected through interview for the Centre for Neuroscience at IISc, India's top-ranked research institution.}
+  \award{Junior Research Fellow (JRF) Offer}{}{Offered a JRF position at \textbf{IIT Guwahati}.}
+  \award{Ministry of Education (MoE) Scholarship}{}{Recipient during MTech studies at \textbf{IIT Guwahati}.}
+  \award{GATE}{2017, 2018, 2021}{Qualified the Graduate Aptitude Test in Engineering in three separate years.}
+  \award{Assam Public Service Commission (APSC)}{}{Qualified the Preliminary Examination.}
+  \award{Indian Statistical Institute (ISI) Entrance Examination}{2017}{Qualified for the PGDSMA programme; awarded a Government of India scholarship and received a placement offer from \textbf{TATA}.}
+  \award{Post-Matric Scholarship}{}{Awarded by the Government of Assam.}
+  \award{JEE Main}{2013}{Qualified.}
+  \award{Higher Secondary Scholarship}{}{Financial Incentive to Meritorious Students.}
+  \award{HSLC Awards}{}{Anundoram Borooah Award; Amul Vidya Shree Award.}
+\end{itemize}
+
+% ---------- Conferences ----------------------------------------------
+\section{Conferences \& Presentations}
+
+\begin{itemize}
+  \item \textbf{IEEE Engineering in Medicine and Biology Society Conference (EMBC)} --- Selected for presentation.
+  \item \textbf{Centre for Neuroscience Annual Symposium} {\color{muted}(2026)}, IISc Bengaluru --- Presented research.
+  \item \textbf{1st NIMHANS International Conference on Clinical Neuropsychology and Cognitive Neuroscience (ICNCNC-2026)} --- Presented research.
+  \item \textbf{13th Annual Conference of Cognitive Science (ACCS)} --- Presented research.
+  \item \textbf{ADCIS Conference} --- Presented research.
+  \item \textbf{Centre for Neuroscience Annual Symposium} {\color{muted}(2025)}, IISc Bengaluru --- Presented research.
+\end{itemize}
+
+% ---------- Teaching & Service ---------------------------------------
+\section{Teaching, Leadership \& Outreach}
+
+{\color{navy}\textbf{Teaching}}\par\vspace{1pt}
+\begin{itemize}
+  \item \textbf{Teaching Assistant, IISc Bengaluru} --- \textit{Undergraduate Introductory Neurobiology Laboratory}; \textit{UB304 Advanced Neuro Laboratory}; \textit{Systems Neuroscience -- Motor Module} (2024), Centre for Neuroscience.
+  \item \textbf{Teaching Assistant, IIT Guwahati} --- \textit{Neural Engineering} (during MTech).
+\end{itemize}
+\vspace{3pt}
+{\color{navy}\textbf{Leadership \& Outreach}}\par\vspace{1pt}
+\begin{itemize}
+  \item \textbf{Organiser, Inter-State College Quiz Competition} --- Conducted and organised the competition at ISI North-East Centre.
+  \item \textbf{Volunteer, Brain and Computation Workshop} {\color{muted}(2023, 2026)} --- Supported workshop operations.
+  \item \textbf{Volunteer, Neurocon-2025} --- Centre for Neuroscience, IISc Bengaluru.
+  \item \textbf{Volunteer, IISc Open Day} {\color{muted}(2023, 2024, 2025)} --- Conducted interactive neuroscience demonstrations for the public.
+  \item \textbf{Volunteer, NERC-2022} --- Supported programme activities at IIT Guwahati.
+\end{itemize}
+
+\end{document}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Education and research experience of Kalpajyoti Hazarika.">
+  <meta name="description" content="Curriculum vitae of Kalpajyoti Hazarika, PhD researcher in neuroscience and motor control at the Indian Institute of Science (IISc), Bengaluru.">
   <title>CV | Kalpajyoti Hazarika</title>
   <script>
     document.documentElement.classList.add('js');
@@ -18,6 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cv.css">
 </head>
 <body>
   <header class="site-header">
@@ -37,14 +38,109 @@
     </nav>
   </header>
   <main><section id="cv" class="section container cv-section">
-      <div class="section-heading"><h1 class="section-number">04 / CV</h1></div>
-      <div class="timeline">
-        <div class="timeline-item"><p>Present</p><div><h2>PhD Scholar</h2><p>Centre for Neuroscience, Indian Institute of Science (IISc), Bangalore</p></div></div>
-        <div class="timeline-item"><p>Experience</p><div><h2>Junior Research Fellow (Project Associate)</h2><p>Indian Institute of Technology, Guwahati</p></div></div>
-        <div class="timeline-item"><p>Education</p><div><h2>M.Tech</h2><p>Indian Institute of Technology, Guwahati</p></div></div>
-        <div class="timeline-item"><p>Education</p><div><h2>PGDSMA</h2><p>Indian Statistical Institute, North East Centre</p></div></div>
-        <div class="timeline-item"><p>Education</p><div><h2>B.Tech</h2><p>National Institute of Technology, Silchar</p></div></div>
-        <div class="timeline-item"><p>Education</p><div><h2>B.Sc. in Anthropology</h2><p>Cotton University</p></div></div>
+      <div class="section-heading"><h1 class="section-number">04 / CV</h1><p class="section-note">Updated December 2026</p></div>
+      <div class="cv-intro">
+        <p class="lead">PhD researcher studying voluntary action, conscious intention and neuromuscular preparation in human motor control.</p>
+        <div class="cv-actions">
+          <a class="button primary" href="cv.pdf" download>Download PDF <span>↓</span></a>
+          <a class="button" href="cv.pdf" target="_blank" rel="noopener">View PDF <span>↗</span></a>
+          <a class="button" href="cv.tex" download>LaTeX source <span>↓</span></a>
+        </div>
+      </div>
+
+      <div class="cv-block">
+        <h2>Research Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item"><p>Present</p><div>
+            <h3>PhD Researcher</h3>
+            <p>Movement Control Lab, Centre for Neuroscience, Indian Institute of Science (IISc), Bengaluru</p>
+            <ul>
+              <li>Investigating human motor control, voluntary action and free will using a Libet clock reaching paradigm, with a focus on the timing of conscious intention (W-time) and neuromuscular preparation.</li>
+              <li>Designing and conducting multimodal experiments that integrate 20-channel EEG (readiness potential), 6-channel EOG, 32-channel (8 × 4) wireless high-density EMG of the anterior deltoid, motor unit decomposition with peri-stimulus time histogram (PSTH) spike-train analysis, and pre/post tDCS sessions.</li>
+              <li>Configuring and validating peripheral nerve (TENS) stimulation and soleus H-reflex recording circuits interfaced with the OT Bioelettronica SyncStation, together with custom behavioural hardware, including a force-sensing-resistor pinch button acquired through NI-DAQ.</li>
+              <li>Developing automated signal-processing and statistical pipelines in MATLAB and Python for EEG/EMG preprocessing, kinematic velocity-based trial truncation and linear mixed-effects modelling.</li>
+            </ul>
+          </div></div>
+          <div class="timeline-item"><p>MTech</p><div>
+            <h3>Graduate Researcher and Teaching Assistant</h3>
+            <p>Indian Institute of Technology (IIT) Guwahati</p>
+            <ul>
+              <li>Conducted graduate research as part of the MTech programme.</li>
+              <li>Served as Teaching Assistant for the <em>Neural Engineering</em> course.</li>
+              <li>Offered a Junior Research Fellow (JRF) position at IIT Guwahati.</li>
+            </ul>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="cv-block">
+        <h2>Education</h2>
+        <div class="timeline">
+          <div class="timeline-item"><p>Present</p><div><h3>PhD in Neuroscience</h3><p>Centre for Neuroscience, Indian Institute of Science (IISc), Bengaluru</p></div></div>
+          <div class="timeline-item"><p>Degree</p><div><h3>MTech</h3><p>Indian Institute of Technology (IIT) Guwahati</p></div></div>
+          <div class="timeline-item"><p>Diploma</p><div><h3>PGDSMA</h3><p>Post Graduate Diploma in Statistical Methods and Analytics, Indian Statistical Institute (ISI), North-East Centre</p></div></div>
+          <div class="timeline-item"><p>Degree</p><div><h3>BTech</h3><p>National Institute of Technology (NIT) Silchar</p></div></div>
+          <div class="timeline-item"><p>Degree</p><div><h3>BSc in Anthropology</h3><p>Cotton University, Guwahati</p></div></div>
+        </div>
+      </div>
+
+      <div class="cv-block">
+        <h2>Skills</h2>
+        <dl class="cv-skills">
+          <div><dt>Neurophysiology &amp; Experimental Techniques</dt><dd>EEG; high-density surface EMG (HD-EMG); motor unit decomposition; transcranial direct current stimulation (tDCS); peripheral nerve stimulation (TENS); H-reflex recording; Libet clock and voluntary action paradigms; anticipatory postural adjustments (APAs); computational neuromechanical modelling.</dd></div>
+          <div><dt>Hardware &amp; Instrumentation</dt><dd>OT Bioelettronica Muovi probes and SyncStation; National Instruments DAQ (NI USB-6356); 3D Guidance trakSTAR electromagnetic tracker; XP-Pen graphics tablet; force-sensing resistors (FSR); 3D-printed custom behavioural apparatus.</dd></div>
+          <div><dt>Programming &amp; Software</dt><dd>MATLAB (EEGLAB, ERPLAB, FieldTrip, fitlme); Python (NumPy, SciPy, Matplotlib, Plotly, PyTorch); Conda/Anaconda; Visual Studio Code; Git.</dd></div>
+          <div><dt>AI &amp; Emerging Tools</dt><dd>Agentic AI systems; Model Context Protocol (MCP); large language models (e.g., Llama-3.2-3B-Instruct).</dd></div>
+        </dl>
+      </div>
+
+      <div class="cv-block">
+        <h2>Awards &amp; Scholarships</h2>
+        <ul class="cv-list">
+          <li><strong>Anthriq Fellowship</strong> <span class="cv-year">2026</span> — Recipient.</li>
+          <li><strong>Ministry of Education (MoE) Scholarship</strong> — Recipient during doctoral studies at IISc Bengaluru.</li>
+          <li><strong>PhD Admission, Indian Institute of Science</strong> — Selected through interview for the Centre for Neuroscience at IISc, India's top-ranked research institution.</li>
+          <li><strong>Junior Research Fellow (JRF) Offer</strong> — Offered a JRF position at IIT Guwahati.</li>
+          <li><strong>Ministry of Education (MoE) Scholarship</strong> — Recipient during MTech studies at IIT Guwahati.</li>
+          <li><strong>GATE</strong> <span class="cv-year">2017, 2018, 2021</span> — Qualified the Graduate Aptitude Test in Engineering in three separate years.</li>
+          <li><strong>Assam Public Service Commission (APSC)</strong> — Qualified the Preliminary Examination.</li>
+          <li><strong>Indian Statistical Institute (ISI) Entrance Examination</strong> <span class="cv-year">2017</span> — Qualified for the PGDSMA programme; awarded a Government of India scholarship and received a placement offer from TATA.</li>
+          <li><strong>Post-Matric Scholarship</strong> — Awarded by the Government of Assam.</li>
+          <li><strong>JEE Main</strong> <span class="cv-year">2013</span> — Qualified.</li>
+          <li><strong>Higher Secondary Scholarship</strong> — Financial Incentive to Meritorious Students.</li>
+          <li><strong>HSLC Awards</strong> — Anundoram Borooah Award; Amul Vidya Shree Award.</li>
+        </ul>
+      </div>
+
+      <div class="cv-block">
+        <h2>Conferences &amp; Talks</h2>
+        <ul class="cv-list">
+          <li><strong>IEEE Engineering in Medicine and Biology Society Conference (EMBC)</strong> — Selected for presentation.</li>
+          <li><strong>Centre for Neuroscience Annual Symposium</strong> <span class="cv-year">2026</span> — Presented research, IISc Bengaluru.</li>
+          <li><strong>1st NIMHANS International Conference on Clinical Neuropsychology and Cognitive Neuroscience (ICNCNC-2026)</strong> — Presented research.</li>
+          <li><strong>13th Annual Conference of Cognitive Science (ACCS)</strong> — Presented research.</li>
+          <li><strong>ADCIS Conference</strong> — Presented research.</li>
+          <li><strong>Centre for Neuroscience Annual Symposium</strong> <span class="cv-year">2025</span> — Presented research, IISc Bengaluru.</li>
+        </ul>
+      </div>
+
+      <div class="cv-block">
+        <h2>Teaching &amp; Outreach</h2>
+        <div>
+          <h3 class="cv-subhead">Teaching</h3>
+          <ul class="cv-list">
+            <li><strong>Teaching Assistant, IISc Bengaluru</strong> — <em>Undergraduate Introductory Neurobiology Laboratory</em>; <em>UB304 Advanced Neuro Laboratory</em>; <em>Systems Neuroscience – Motor Module</em> (2024), Centre for Neuroscience.</li>
+            <li><strong>Teaching Assistant, IIT Guwahati</strong> — <em>Neural Engineering</em> (during MTech).</li>
+          </ul>
+          <h3 class="cv-subhead">Leadership &amp; Outreach</h3>
+          <ul class="cv-list">
+            <li><strong>Organiser, Inter-State College Quiz Competition</strong> — Conducted and organised the competition at ISI North-East Centre.</li>
+            <li><strong>Volunteer, Brain and Computation Workshop</strong> <span class="cv-year">2023, 2026</span> — Supported workshop operations.</li>
+            <li><strong>Volunteer, Neurocon-2025</strong> — Centre for Neuroscience, IISc Bengaluru.</li>
+            <li><strong>Volunteer, IISc Open Day</strong> <span class="cv-year">2023, 2024, 2025</span> — Conducted interactive neuroscience demonstrations for the public.</li>
+            <li><strong>Volunteer, NERC-2022</strong> — Supported programme activities at IIT Guwahati.</li>
+          </ul>
+        </div>
       </div>
     </section></main>
   <footer class="footer container"><span>© 2026 Kalpajyoti Hazarika</span><span>Computational neuroscience · IISc</span></footer>
