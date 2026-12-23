@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Doctoral research and interests of Kalpajyoti Hazarika.">
+  <meta name="description" content="Explore Kalpajyoti Hazarika’s research on movement preparation, conscious intention and voluntary action through interactive neuroscience stories.">
   <title>About | Kalpajyoti Hazarika</title>
   <script>
     document.documentElement.classList.add('js');
@@ -18,6 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="about.css">
 </head>
 <body>
   <header class="site-header">
@@ -36,25 +37,606 @@
       </div>
     </nav>
   </header>
-  <main><section id="about" class="section container split-section">
-      <h1 class="section-number">01 / ABOUT</h1>
-      <div>
-        <p class="lead">My doctoral research focuses on understanding the neural mechanisms of movement preparation, voluntary action, and conscious intention, exploring how the brain transforms internally generated intentions into purposeful movements.</p>
-        <div class="research-interests">
-          <h2>Research Interests and Objectives</h2>
-          <ul>
-            <li><strong>Movement Preparation and Motor Planning:</strong> Investigating the neural mechanisms underlying the preparation, planning, and initiation of voluntary movements, particularly self-initiated actions.</li>
-            <li><strong>Conscious Intention and Volitional Control:</strong> Exploring how conscious intentions emerge and interact with neural processes preceding voluntary movement.</li>
-            <li><strong>Neural Correlates of Movement Preparation:</strong> Examining preparatory neural activity and corticospinal excitability to understand how the brain prepares the motor system for action.</li>
-            <li><strong>Brain–Muscle Communication:</strong> Investigating the relationship between cortical activity, neural drive, and motor unit recruitment during movement preparation and execution using electromyography (EMG) and transcranial magnetic stimulation (TMS).</li>
-            <li><strong>Free Will and Intentional Binding:</strong> Studying the relationship between subjective intention, action initiation, and sensory consequences to understand the experience of voluntary action and perceived agency.</li>
-            <li><strong>Motor Preparation and Conscious Awareness:</strong> Understanding the temporal relationship between subjective awareness of intention, preparatory neural processes, and the onset of voluntary movement.</li>
-            <li><strong>Neural Mechanisms of Human Agency:</strong> Investigating how internally generated intentions are transformed into purposeful motor actions, contributing to our understanding of consciousness, self-agency, and voluntary motor control.</li>
-          </ul>
+  <main class="about-page">
+    <section class="about-hero container" id="about">
+      <div class="about-intro">
+        <p class="kicker">About Kalpajyoti Hazarika</p>
+        <h1>What happens <em>before we move?</em></h1>
+        <p class="about-lead">How does an intention in the mind become a purposeful movement of the body?</p>
+        <p>I'm Kalpa, a PhD scholar at the Centre for Neuroscience, IISc. I study how the brain prepares to move, how conscious intentions emerge, and how neural signals connect the moment of deciding to move with the action itself.</p>
+        <a class="about-cta" href="#objectives">Explore my research objectives <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="journey-card">
+        <div class="comic-scene">
+          <img class="brain-mascot" src="about-brain.webp" width="840" height="630" alt="A cartoon brain thinks about pressing a button at a teal control console." fetchpriority="high" decoding="async">
+        </div>
+        <div class="storyboard" aria-label="Follow a thought into action">
+          <div class="journey-heading">
+            <h2>Follow a thought into action</h2>
+            <button class="story-play" type="button" aria-pressed="false"><span aria-hidden="true">▶</span> Play journey</button>
+          </div>
+          <div class="story-controls" role="group" aria-label="Follow a thought into action stages">
+            <button class="story-step" type="button" aria-pressed="true" aria-controls="journey-scene-1">
+              <span class="story-icon" aria-hidden="true">💡</span>
+              <span class="story-name">Intend</span>
+            </button>
+            <button class="story-step" type="button" aria-pressed="false" aria-controls="journey-scene-2">
+              <span class="story-icon" aria-hidden="true">🧠</span>
+              <span class="story-name">Prepare</span>
+            </button>
+            <button class="story-step" type="button" aria-pressed="false" aria-controls="journey-scene-3">
+              <span class="story-icon" aria-hidden="true">👆</span>
+              <span class="story-name">Act</span>
+            </button>
+            <button class="story-step" type="button" aria-pressed="false" aria-controls="journey-scene-4">
+              <span class="story-icon" aria-hidden="true">✨</span>
+              <span class="story-name">Sense</span>
+            </button>
+          </div>
+          <div class="story-notes" aria-live="polite">
+            <p class="story-note" id="journey-scene-1"><strong>Intend.</strong> You form the goal of pressing the button.</p>
+            <p class="story-note" id="journey-scene-2"><strong>Prepare.</strong> Neural circuits organize an upcoming action while you can still be at rest.</p>
+            <p class="story-note" id="journey-scene-3"><strong>Act.</strong> A motor command contributes to the muscle activity that produces the press.</p>
+            <p class="story-note" id="journey-scene-4"><strong>Sense.</strong> You see or feel the outcome. That information can guide the next action.</p>
+          </div>
         </div>
       </div>
-    </section></main>
+    </section>
+
+    <section class="about-explorer container" id="objectives" aria-labelledby="objectives-title">
+      <div class="explorer-heading">
+        <h2 id="objectives-title">Research objectives</h2>
+        <p>Pick a question to discover the idea behind it, walk through a cartoon example, and unpack its scientific vocabulary.</p>
+      </div>
+      <div class="explorer-layout">
+        <nav class="objective-nav" aria-label="Research objectives">
+          <ul>
+            <li><a class="objective-link tone-teal" href="#motor-planning" data-objective-link>
+              <span class="objective-icon" aria-hidden="true">🎯</span>
+              <span>Motor planning</span><span class="objective-arrow" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="objective-link tone-coral" href="#conscious-intention" data-objective-link>
+              <span class="objective-icon" aria-hidden="true">💭</span>
+              <span>Conscious intention</span><span class="objective-arrow" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="objective-link tone-gold" href="#neural-correlates" data-objective-link>
+              <span class="objective-icon" aria-hidden="true">📈</span>
+              <span>Neural correlates</span><span class="objective-arrow" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="objective-link tone-teal" href="#brain-muscle" data-objective-link>
+              <span class="objective-icon" aria-hidden="true">💪</span>
+              <span>Brain–muscle communication</span><span class="objective-arrow" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="objective-link tone-coral" href="#intentional-binding" data-objective-link>
+              <span class="objective-icon" aria-hidden="true">⏳</span>
+              <span>Free will &amp; binding</span><span class="objective-arrow" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="objective-link tone-gold" href="#motor-awareness" data-objective-link>
+              <span class="objective-icon" aria-hidden="true">👁️</span>
+              <span>Motor preparation &amp; awareness</span><span class="objective-arrow" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="objective-link tone-teal" href="#human-agency" data-objective-link>
+              <span class="objective-icon" aria-hidden="true">🧭</span>
+              <span>Human agency</span><span class="objective-arrow" aria-hidden="true">→</span>
+            </a></li>
+          </ul>
+        </nav>
+        <div class="objective-panels">
+          <article class="objective-panel tone-teal" id="motor-planning" aria-labelledby="motor-planning-heading">
+            <div class="objective-header">
+              <span class="objective-icon objective-icon-large" aria-hidden="true">🎯</span>
+              <div>
+                <h3 id="motor-planning-heading" tabindex="-1">Movement Preparation &amp; Motor Planning</h3>
+                <p class="objective-question">How does the brain get ready before we move?</p>
+              </div>
+            </div>
+            <p class="objective-description">Imagine reaching for a cup of tea. Long before your fingers touch the handle, your nervous system must organize a goal into an action. I am interested in how voluntary movements are prepared, planned and initiated, especially when we choose the moment ourselves.</p>
+            <div class="research-focus-box">
+              <h4>What I’m investigating</h4>
+              <p>My research asks how the motor system changes as it shifts from waiting to preparing and finally initiating a movement.</p>
+            </div>
+            <div class="storyboard" aria-label="Reaching for a cup">
+              <h4 class="story-title">Reaching for a cup</h4>
+              <p class="story-instruction">Select a scene to explore it.</p>
+              <div class="story-controls" role="group" aria-label="Reaching for a cup stages">
+                <button class="story-step" type="button" aria-pressed="true" aria-controls="motor-planning-scene-1">
+                  <span class="story-icon" aria-hidden="true">💭</span>
+                  <span class="story-name">Choose</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="motor-planning-scene-2">
+                  <span class="story-icon" aria-hidden="true">🧠</span>
+                  <span class="story-name">Prepare</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="motor-planning-scene-3">
+                  <span class="story-icon" aria-hidden="true">✋</span>
+                  <span class="story-name">Move</span>
+                </button>
+              </div>
+              <div class="story-notes" aria-live="polite">
+                <p class="story-note" id="motor-planning-scene-1"><strong>Choose.</strong> You decide to pick up the cup. The goal gives the motor system something to work toward.</p>
+                <p class="story-note" id="motor-planning-scene-2"><strong>Prepare.</strong> The nervous system organizes the upcoming reach. Preparation can occur while the hand is still.</p>
+                <p class="story-note" id="motor-planning-scene-3"><strong>Move.</strong> Muscles work together to execute the reach. Sensory feedback helps guide the ongoing action.</p>
+              </div>
+            </div>
+            <section class="keyword-section" aria-label="Key concepts">
+              <h4>Explore the keywords</h4>
+              <p>Open a term to see what it means.</p>
+              <div class="keyword-grid">
+                <details class="keyword">
+                  <summary>Motor planning</summary>
+                  <p>The process of organizing the movements needed to achieve a goal.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Movement preparation</summary>
+                  <p>Changes in the motor system that help ready an action before it starts.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Self-initiated action</summary>
+                  <p>An action whose timing is selected by the person, without an immediate external go signal.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Voluntary movement</summary>
+                  <p>A purposeful, goal-directed action that can be initiated or controlled by the person.</p>
+                </details>
+              </div>
+            </section>
+            <div class="objective-reading">
+              <h4>Keep exploring</h4>
+              <ul>
+                <li><a href="neural-control-of-movement.html#chapter-34/movement-preparation">Motor cortex and movement preparation <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+            <nav class="objective-pagination" aria-label="Adjacent objectives">
+              <a class="next-objective" href="#conscious-intention" data-objective-link>Conscious intention <span aria-hidden="true">→</span></a>
+            </nav>
+            <a class="back-objectives" href="#objectives">↑ All research objectives</a>
+          </article>
+          <article class="objective-panel tone-coral" id="conscious-intention" aria-labelledby="conscious-intention-heading">
+            <div class="objective-header">
+              <span class="objective-icon objective-icon-large" aria-hidden="true">💭</span>
+              <div>
+                <h3 id="conscious-intention-heading" tabindex="-1">Conscious Intention &amp; Volitional Control</h3>
+                <p class="objective-question">When do we become aware of wanting to act?</p>
+              </div>
+            </div>
+            <p class="objective-description">Think of deciding when to tap your finger. Sometimes the desire to move feels sudden. Other times you can anticipate an action and choose to wait. I explore how the conscious experience of intending relates to the neural processes that precede voluntary action.</p>
+            <div class="research-focus-box">
+              <h4>What I’m investigating</h4>
+              <p>I want to understand how the brain&#x27;s preparation, the experience of wanting to move, and our ability to decide when to act are related.</p>
+            </div>
+            <div class="storyboard" aria-label="A finger tap, on your own terms">
+              <h4 class="story-title">A finger tap, on your own terms</h4>
+              <p class="story-instruction">Select a scene to explore it.</p>
+              <div class="story-controls" role="group" aria-label="A finger tap, on your own terms stages">
+                <button class="story-step" type="button" aria-pressed="true" aria-controls="conscious-intention-scene-1">
+                  <span class="story-icon" aria-hidden="true">💡</span>
+                  <span class="story-name">Intend</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="conscious-intention-scene-2">
+                  <span class="story-icon" aria-hidden="true">⏸️</span>
+                  <span class="story-name">Wait</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="conscious-intention-scene-3">
+                  <span class="story-icon" aria-hidden="true">👆</span>
+                  <span class="story-name">Act</span>
+                </button>
+              </div>
+              <div class="story-notes" aria-live="polite">
+                <p class="story-note" id="conscious-intention-scene-1"><strong>Intend.</strong> An intention is the experience or goal of doing something, such as tapping your finger.</p>
+                <p class="story-note" id="conscious-intention-scene-2"><strong>Wait.</strong> You can decide to delay a planned action. Preparation and the actual release of an action can be studied separately.</p>
+                <p class="story-note" id="conscious-intention-scene-3"><strong>Act.</strong> When you tap, the movement becomes observable. Researchers can compare it with your report of when you wanted to move.</p>
+              </div>
+            </div>
+            <section class="keyword-section" aria-label="Key concepts">
+              <h4>Explore the keywords</h4>
+              <p>Open a term to see what it means.</p>
+              <div class="keyword-grid">
+                <details class="keyword">
+                  <summary>Conscious intention</summary>
+                  <p>The experienced desire or plan to carry out an action.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Volitional control</summary>
+                  <p>The ability to govern purposeful actions, including selecting, delaying or stopping them.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Action selection</summary>
+                  <p>Choosing an action from the available alternatives.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Action inhibition</summary>
+                  <p>The withholding or stopping of an action that might otherwise occur.</p>
+                </details>
+              </div>
+            </section>
+            <div class="objective-reading">
+              <h4>Keep exploring</h4>
+              <ul>
+                <li><a href="neural-control-of-movement.html#chapter-34/intention">Intention and voluntary movement <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4743787/">Research on readiness and movement cancellation <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+            <nav class="objective-pagination" aria-label="Adjacent objectives">
+              <a href="#motor-planning" data-objective-link><span aria-hidden="true">←</span> Motor planning</a>
+              <a class="next-objective" href="#neural-correlates" data-objective-link>Neural correlates <span aria-hidden="true">→</span></a>
+            </nav>
+            <a class="back-objectives" href="#objectives">↑ All research objectives</a>
+          </article>
+          <article class="objective-panel tone-gold" id="neural-correlates" aria-labelledby="neural-correlates-heading">
+            <div class="objective-header">
+              <span class="objective-icon objective-icon-large" aria-hidden="true">📈</span>
+              <div>
+                <h3 id="neural-correlates-heading" tabindex="-1">Neural Correlates of Movement Preparation</h3>
+                <p class="objective-question">Can we observe the nervous system preparing an action?</p>
+              </div>
+            </div>
+            <p class="objective-description">A hand can look completely still while the nervous system is getting ready to act. By studying preparatory neural activity and corticospinal excitability, I aim to understand what changes in the motor system before a movement begins.</p>
+            <div class="research-focus-box">
+              <h4>What I’m investigating</h4>
+              <p>I am interested in comparing signals across the preparation period and in identifying which changes are associated with the upcoming action.</p>
+            </div>
+            <div class="storyboard" aria-label="From rest to movement">
+              <h4 class="story-title">From rest to movement</h4>
+              <p class="story-instruction">Select a scene to explore it.</p>
+              <div class="story-controls" role="group" aria-label="From rest to movement stages">
+                <button class="story-step" type="button" aria-pressed="true" aria-controls="neural-correlates-scene-1">
+                  <span class="story-icon" aria-hidden="true">🌙</span>
+                  <span class="story-name">Rest</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="neural-correlates-scene-2">
+                  <span class="story-icon" aria-hidden="true">⚡</span>
+                  <span class="story-name">Prepare</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="neural-correlates-scene-3">
+                  <span class="story-icon" aria-hidden="true">📈</span>
+                  <span class="story-name">Record</span>
+                </button>
+              </div>
+              <div class="story-notes" aria-live="polite">
+                <p class="story-note" id="neural-correlates-scene-1"><strong>Rest.</strong> A resting period provides a comparison for the signals recorded during movement preparation.</p>
+                <p class="story-note" id="neural-correlates-scene-2"><strong>Prepare.</strong> Neural activity and responsiveness along the motor pathway can change during preparation. The pattern depends on the task and timing.</p>
+                <p class="story-note" id="neural-correlates-scene-3"><strong>Record.</strong> Researchers align recorded signals to movement onset and compare many trials to identify consistent patterns.</p>
+              </div>
+            </div>
+            <section class="keyword-section" aria-label="Key concepts">
+              <h4>Explore the keywords</h4>
+              <p>Open a term to see what it means.</p>
+              <div class="keyword-grid">
+                <details class="keyword">
+                  <summary>Preparatory neural activity</summary>
+                  <p>Changes in neural signals observed before an action takes place.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Readiness potential</summary>
+                  <p>A slow electrical brain signal that is often seen when recordings from many self-initiated movements are averaged around their onset.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Corticospinal excitability</summary>
+                  <p>How responsive the pathway from motor cortex through the spinal cord to the muscles is to stimulation.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Motor-evoked potential (MEP)</summary>
+                  <p>A measurable muscle response elicited by stimulation of the motor system, often recorded with EMG after TMS.</p>
+                </details>
+              </div>
+            </section>
+            <div class="objective-reading">
+              <h4>Keep exploring</h4>
+              <ul>
+                <li><a href="neural-control-of-movement.html#chapter-34/movement-preparation/mechanism">Movement preparation mechanisms <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5706717/">Motor preparation and corticospinal output <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8192467/">What does the readiness potential represent? <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+            <nav class="objective-pagination" aria-label="Adjacent objectives">
+              <a href="#conscious-intention" data-objective-link><span aria-hidden="true">←</span> Conscious intention</a>
+              <a class="next-objective" href="#brain-muscle" data-objective-link>Brain–muscle communication <span aria-hidden="true">→</span></a>
+            </nav>
+            <a class="back-objectives" href="#objectives">↑ All research objectives</a>
+          </article>
+          <article class="objective-panel tone-teal" id="brain-muscle" aria-labelledby="brain-muscle-heading">
+            <div class="objective-header">
+              <span class="objective-icon objective-icon-large" aria-hidden="true">💪</span>
+              <div>
+                <h3 id="brain-muscle-heading" tabindex="-1">Brain–Muscle Communication</h3>
+                <p class="objective-question">How does a neural signal become a muscle contraction?</p>
+              </div>
+            </div>
+            <p class="objective-description">The brain and muscles communicate through pathways linking the cortex, spinal cord and motor units. I study how cortical activity, neural drive and patterns of muscle recruitment are related during preparation and movement, using electromyography (EMG) and transcranial magnetic stimulation (TMS).</p>
+            <div class="research-focus-box">
+              <h4>What I’m investigating</h4>
+              <p>These methods offer complementary ways to investigate motor-system function, from a response to brain stimulation to electrical activity recorded from the muscles.</p>
+            </div>
+            <div class="storyboard" aria-label="Follow the motor pathway">
+              <h4 class="story-title">Follow the motor pathway</h4>
+              <p class="story-instruction">Select a scene to explore it.</p>
+              <div class="story-controls" role="group" aria-label="Follow the motor pathway stages">
+                <button class="story-step" type="button" aria-pressed="true" aria-controls="brain-muscle-scene-1">
+                  <span class="story-icon" aria-hidden="true">🧠</span>
+                  <span class="story-name">Cortex</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="brain-muscle-scene-2">
+                  <span class="story-icon" aria-hidden="true">⚡</span>
+                  <span class="story-name">Spinal cord</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="brain-muscle-scene-3">
+                  <span class="story-icon" aria-hidden="true">💪</span>
+                  <span class="story-name">Muscle</span>
+                </button>
+              </div>
+              <div class="story-notes" aria-live="polite">
+                <p class="story-note" id="brain-muscle-scene-1"><strong>Cortex.</strong> Networks in the brain help generate and organize motor commands. TMS can be used in research to probe the responsiveness of the motor pathway.</p>
+                <p class="story-note" id="brain-muscle-scene-2"><strong>Spinal cord.</strong> Descending signals interact with spinal circuits that influence the activity of motor neurons.</p>
+                <p class="story-note" id="brain-muscle-scene-3"><strong>Muscle.</strong> Motor neurons activate muscle fibres. EMG records electrical activity associated with their activation.</p>
+              </div>
+            </div>
+            <section class="keyword-section" aria-label="Key concepts">
+              <h4>Explore the keywords</h4>
+              <p>Open a term to see what it means.</p>
+              <div class="keyword-grid">
+                <details class="keyword">
+                  <summary>Neural drive</summary>
+                  <p>The neural input reaching a population of motor neurons that contributes to muscle activation.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Motor unit</summary>
+                  <p>A motor neuron together with the muscle fibres it innervates.</p>
+                </details>
+                <details class="keyword">
+                  <summary>EMG</summary>
+                  <p>Electromyography, a technique for recording electrical activity associated with muscle activation.</p>
+                </details>
+                <details class="keyword">
+                  <summary>TMS</summary>
+                  <p>Transcranial magnetic stimulation, a non-invasive way to stimulate the brain with brief magnetic pulses in a research or clinical setting.</p>
+                </details>
+              </div>
+            </section>
+            <div class="objective-reading">
+              <h4>Keep exploring</h4>
+              <ul>
+                <li><a href="neural-control-of-movement.html#chapter-31/motor-unit">Motor units and muscle action <span aria-hidden="true">↗</span></a></li>
+                <li><a href="neural-control-of-movement.html#chapter-34/neural-drive/mechanism">Neural drive and muscle output <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+            <nav class="objective-pagination" aria-label="Adjacent objectives">
+              <a href="#neural-correlates" data-objective-link><span aria-hidden="true">←</span> Neural correlates</a>
+              <a class="next-objective" href="#intentional-binding" data-objective-link>Free will &amp; binding <span aria-hidden="true">→</span></a>
+            </nav>
+            <a class="back-objectives" href="#objectives">↑ All research objectives</a>
+          </article>
+          <article class="objective-panel tone-coral" id="intentional-binding" aria-labelledby="intentional-binding-heading">
+            <div class="objective-header">
+              <span class="objective-icon objective-icon-large" aria-hidden="true">⏳</span>
+              <div>
+                <h3 id="intentional-binding-heading" tabindex="-1">Free Will &amp; Intentional Binding</h3>
+                <p class="objective-question">Why can an action and its consequence feel close together?</p>
+              </div>
+            </div>
+            <p class="objective-description">When you press a switch and a light appears, you often experience the light as the consequence of your own action. Intentional binding explores how we perceive the timing of our actions and their effects. I am interested in how subjective intention and sensory consequences contribute to this experience.</p>
+            <div class="research-focus-box">
+              <h4>What I’m investigating</h4>
+              <p>My research examines the timing and experience of voluntary action as part of the wider scientific discussion about free will and agency. Timing judgments can reflect several influences, including expectation and attention.</p>
+            </div>
+            <div class="storyboard" aria-label="Press a button, see a star">
+              <h4 class="story-title">Press a button, see a star</h4>
+              <p class="story-instruction">Select a scene to explore it.</p>
+              <div class="story-controls" role="group" aria-label="Press a button, see a star stages">
+                <button class="story-step" type="button" aria-pressed="true" aria-controls="intentional-binding-scene-1">
+                  <span class="story-icon" aria-hidden="true">👆</span>
+                  <span class="story-name">Action</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="intentional-binding-scene-2">
+                  <span class="story-icon" aria-hidden="true">✨</span>
+                  <span class="story-name">Outcome</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="intentional-binding-scene-3">
+                  <span class="story-icon" aria-hidden="true">🕰️</span>
+                  <span class="story-name">Estimate</span>
+                </button>
+              </div>
+              <div class="story-notes" aria-live="polite">
+                <p class="story-note" id="intentional-binding-scene-1"><strong>Action.</strong> Imagine deciding when to press a button. The press has a physical time.</p>
+                <p class="story-note" id="intentional-binding-scene-2"><strong>Outcome.</strong> A star appears after the press. The action and outcome are separate events.</p>
+                <p class="story-note" id="intentional-binding-scene-3"><strong>Estimate.</strong> In some experiments, people judge the action and its effect as being closer together in time. This perception is known as intentional binding.</p>
+              </div>
+            </div>
+            <div class="binding-demo" data-stage="idle">
+              <h4>Try the action and effect</h4>
+              <p>Press the button and notice the delay before the star appears.</p>
+              <div class="binding-stage">
+                <button class="binding-trigger" type="button">Press</button>
+                <span class="binding-star" aria-hidden="true"><span>✦</span></span>
+                <p class="binding-status" role="status">Ready when you are.</p>
+              </div>
+              <p>This is an illustration of an action followed by an effect. In controlled studies, researchers compare subjective timing judgments with the actual event times.</p>
+            </div>
+            <section class="keyword-section" aria-label="Key concepts">
+              <h4>Explore the keywords</h4>
+              <p>Open a term to see what it means.</p>
+              <div class="keyword-grid">
+                <details class="keyword">
+                  <summary>Intentional binding</summary>
+                  <p>A shift in perceived timing in which a voluntary action and its outcome may be experienced as closer together.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Temporal perception</summary>
+                  <p>The way we experience and judge the timing and duration of events.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Sensory consequence</summary>
+                  <p>An event we see, hear or feel as a result of an action.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Free will</summary>
+                  <p>The philosophical and scientific question of how choice, intention and responsibility relate to our actions.</p>
+                </details>
+              </div>
+            </section>
+            <div class="objective-reading">
+              <h4>Keep exploring</h4>
+              <ul>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5701922/">A review of agency and intentional binding <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4030148/">Action intentions and effects <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+            <nav class="objective-pagination" aria-label="Adjacent objectives">
+              <a href="#brain-muscle" data-objective-link><span aria-hidden="true">←</span> Brain–muscle communication</a>
+              <a class="next-objective" href="#motor-awareness" data-objective-link>Motor preparation &amp; awareness <span aria-hidden="true">→</span></a>
+            </nav>
+            <a class="back-objectives" href="#objectives">↑ All research objectives</a>
+          </article>
+          <article class="objective-panel tone-gold" id="motor-awareness" aria-labelledby="motor-awareness-heading">
+            <div class="objective-header">
+              <span class="objective-icon objective-icon-large" aria-hidden="true">👁️</span>
+              <div>
+                <h3 id="motor-awareness-heading" tabindex="-1">Motor Preparation &amp; Conscious Awareness</h3>
+                <p class="objective-question">How do we compare brain activity, awareness and movement in time?</p>
+              </div>
+            </div>
+            <p class="objective-description">A voluntary action involves both measurable events and personal experience. I want to understand the temporal relationship between preparatory neural processes, the moment a person reports awareness of intending to act, and the observable onset of movement.</p>
+            <div class="research-focus-box">
+              <h4>What I’m investigating</h4>
+              <p>By examining these signals and reports together, I hope to better characterize how movement preparation and conscious awareness relate. Their exact timing can vary across tasks, individuals and measurement methods.</p>
+            </div>
+            <div class="storyboard" aria-label="Three events on a conceptual timeline">
+              <h4 class="story-title">Three events on a conceptual timeline</h4>
+              <p class="story-instruction">Select a scene to explore it.</p>
+              <div class="story-controls" role="group" aria-label="Three events on a conceptual timeline stages">
+                <button class="story-step" type="button" aria-pressed="true" aria-controls="motor-awareness-scene-1">
+                  <span class="story-icon" aria-hidden="true">📈</span>
+                  <span class="story-name">Neural signal</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="motor-awareness-scene-2">
+                  <span class="story-icon" aria-hidden="true">💭</span>
+                  <span class="story-name">Awareness</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="motor-awareness-scene-3">
+                  <span class="story-icon" aria-hidden="true">✋</span>
+                  <span class="story-name">Movement</span>
+                </button>
+              </div>
+              <div class="story-notes" aria-live="polite">
+                <p class="story-note" id="motor-awareness-scene-1"><strong>Neural signal.</strong> Neural recordings can reveal patterns of activity associated with preparation across trials.</p>
+                <p class="story-note" id="motor-awareness-scene-2"><strong>Awareness.</strong> A participant can report when they noticed an intention. That report is a subjective estimate.</p>
+                <p class="story-note" id="motor-awareness-scene-3"><strong>Movement.</strong> Observable movement or its muscle activity provides a reference point for comparing the events across trials.</p>
+              </div>
+            </div>
+            <section class="keyword-section" aria-label="Key concepts">
+              <h4>Explore the keywords</h4>
+              <p>Open a term to see what it means.</p>
+              <div class="keyword-grid">
+                <details class="keyword">
+                  <summary>Subjective awareness</summary>
+                  <p>The experience a person reports having, such as noticing a desire to move.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Movement onset</summary>
+                  <p>The point at which a movement begins, identified using an appropriate behavioural or physiological measure.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Temporal alignment</summary>
+                  <p>Using a shared time reference to compare multiple recordings or events.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Readiness potential</summary>
+                  <p>An averaged electrical brain signal associated with self-initiated movement; its interpretation remains an active research question.</p>
+                </details>
+              </div>
+            </section>
+            <div class="objective-reading">
+              <h4>Keep exploring</h4>
+              <ul>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6307533/">Neural oscillations and voluntary movement initiation <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8192467/">Readiness-potential interpretation <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+            <nav class="objective-pagination" aria-label="Adjacent objectives">
+              <a href="#intentional-binding" data-objective-link><span aria-hidden="true">←</span> Free will &amp; binding</a>
+              <a class="next-objective" href="#human-agency" data-objective-link>Human agency <span aria-hidden="true">→</span></a>
+            </nav>
+            <a class="back-objectives" href="#objectives">↑ All research objectives</a>
+          </article>
+          <article class="objective-panel tone-teal" id="human-agency" aria-labelledby="human-agency-heading">
+            <div class="objective-header">
+              <span class="objective-icon objective-icon-large" aria-hidden="true">🧭</span>
+              <div>
+                <h3 id="human-agency-heading" tabindex="-1">Neural Mechanisms of Human Agency</h3>
+                <p class="objective-question">What makes an action feel like something I did?</p>
+              </div>
+            </div>
+            <p class="objective-description">When you deliberately move your hand, you usually experience yourself as the person controlling that movement. I am fascinated by how internally generated goals become purposeful actions and how the brain constructs the experience of being the author of those actions.</p>
+            <div class="research-focus-box">
+              <h4>What I’m investigating</h4>
+              <p>I explore how intentions, motor predictions and sensory feedback may work together to support the experience of self-agency and voluntary control.</p>
+            </div>
+            <div class="storyboard" aria-label="Did my action cause that effect?">
+              <h4 class="story-title">Did my action cause that effect?</h4>
+              <p class="story-instruction">Select a scene to explore it.</p>
+              <div class="story-controls" role="group" aria-label="Did my action cause that effect? stages">
+                <button class="story-step" type="button" aria-pressed="true" aria-controls="human-agency-scene-1">
+                  <span class="story-icon" aria-hidden="true">🎯</span>
+                  <span class="story-name">Intend</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="human-agency-scene-2">
+                  <span class="story-icon" aria-hidden="true">🔮</span>
+                  <span class="story-name">Predict</span>
+                </button>
+                <button class="story-step" type="button" aria-pressed="false" aria-controls="human-agency-scene-3">
+                  <span class="story-icon" aria-hidden="true">✅</span>
+                  <span class="story-name">Compare</span>
+                </button>
+              </div>
+              <div class="story-notes" aria-live="polite">
+                <p class="story-note" id="human-agency-scene-1"><strong>Intend.</strong> You aim to move an object to a particular spot. The motor system uses the goal to organize the action.</p>
+                <p class="story-note" id="human-agency-scene-2"><strong>Predict.</strong> The nervous system can anticipate aspects of the sensory consequences of the action.</p>
+                <p class="story-note" id="human-agency-scene-3"><strong>Compare.</strong> You see where the object actually goes. The relationship between the expected and observed result is one of several cues that can shape your sense of agency.</p>
+              </div>
+            </div>
+            <section class="keyword-section" aria-label="Key concepts">
+              <h4>Explore the keywords</h4>
+              <p>Open a term to see what it means.</p>
+              <div class="keyword-grid">
+                <details class="keyword">
+                  <summary>Sense of agency</summary>
+                  <p>The feeling that one is initiating or controlling an action and its consequences.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Sensory prediction</summary>
+                  <p>The nervous system&#x27;s expectation about what an action will feel or look like.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Sensory feedback</summary>
+                  <p>Information from the senses about the actual state of the body and the environment.</p>
+                </details>
+                <details class="keyword">
+                  <summary>Prediction error</summary>
+                  <p>A difference between an expected sensory outcome and what is observed.</p>
+                </details>
+              </div>
+            </section>
+            <div class="objective-reading">
+              <h4>Keep exploring</h4>
+              <ul>
+                <li><a href="neural-control-of-movement.html#chapter-30/feedback">Sensorimotor feedback <span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4030148/">How intentions and action effects shape agency <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </div>
+            <nav class="objective-pagination" aria-label="Adjacent objectives">
+              <a href="#motor-awareness" data-objective-link><span aria-hidden="true">←</span> Motor preparation &amp; awareness</a>
+            </nav>
+            <a class="back-objectives" href="#objectives">↑ All research objectives</a>
+          </article>
+        </div>
+      </div>
+      <div class="about-ending">
+        <p>Curious about the circuits behind these questions?</p>
+        <a class="text-link" href="neural-control-of-movement.html">Explore the Neural Control of Movement guide <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
   <footer class="footer container"><span>© 2026 Kalpajyoti Hazarika</span><span>Computational neuroscience · IISc</span></footer>
   <script src="site.js"></script>
+  <script src="about.js"></script>
 </body>
 </html>
