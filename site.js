@@ -1,14 +1,3 @@
-const brainRain = document.querySelector('.brain-rain');
-for (let i = 0; i < 200; i += 1) {
-  const brain = document.createElement('span');
-  brain.className = 'falling-brain';
-  brain.textContent = '🧠';
-  brain.style.setProperty('--x', `${Math.random() * 100}%`);
-  brain.style.setProperty('--delay', `${Math.random() * 18}s`);
-  brain.style.setProperty('--duration', `${8 + Math.random() * 12}s`);
-  brain.style.setProperty('--size', `${0.65 + Math.random() * 0.9}rem`);
-  brainRain.appendChild(brain);
-}
 const themeToggle = document.querySelector('.theme-toggle');
 const savedTheme = localStorage.getItem('theme');
 const initialTheme = savedTheme === 'dark' ? 'dark' : 'light';
@@ -29,5 +18,15 @@ themeToggle.addEventListener('click', () => {
 });
 const toggle = document.querySelector('.menu-toggle');
 const links = document.querySelector('.nav-links');
+const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+const currentLink = currentPage === 'research.html' && window.location.hash === '#resources'
+  ? 'research.html#resources'
+  : currentPage === 'research.html'
+    ? 'research.html'
+    : currentPage;
+if (currentPage === 'index.html') document.querySelector('.brand').setAttribute('aria-current', 'page');
+links.querySelectorAll('a').forEach((link) => {
+  if (link.getAttribute('href') === currentLink) link.setAttribute('aria-current', 'page');
+});
 toggle.addEventListener('click', () => { const open = links.classList.toggle('open'); toggle.setAttribute('aria-expanded', open); });
 links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => links.classList.remove('open')));
