@@ -18,6 +18,8 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
   </noscript>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="research.css">
 </head>
 <body>
   <header class="site-header">
@@ -36,12 +38,138 @@
       </div>
     </nav>
   </header>
-  <main><section id="research" class="section container">
-      <div class="section-heading"><h1 class="section-number">02 / RESEARCH</h1><p class="section-note">Questions I keep returning to</p></div>
-      <div class="research-grid">
-        <article class="research-card"><span>01</span><h2>Motor decisions</h2><p>How does the brain weigh options and commit to a movement? Every action begins with a choice, often made in a fraction of a second. I study how the brain gathers evidence, weighs competing options, and decides when it has enough information to act, tracing that process from the first signs of deliberation to the moment of commitment.</p></article>
-        <article class="research-card"><span>02</span><h2>Motor control</h2><p>How are intentions transformed into precise, adaptive actions? Once a decision is made, the brain must turn an abstract goal into coordinated muscle activity. I'm interested in the computations that make movement accurate yet flexible, and in how the motor system corrects errors and adapts as conditions change.</p></article>
-        <article class="research-card"><span>03</span><h2>Intention decoding</h2><p>Can biophysical signals reveal movement before it begins? Neural and physiological signals carry traces of what we're about to do, even before we move. Using signal processing and computational models, I work on reading out these intentions early and reliably, with applications in brain–computer interfaces and assistive technology.</p></article>
+  <main class="research-page">
+    <section class="research-intro container" id="research">
+      <div>
+        <p class="kicker">Computational neuroscience research</p>
+        <h1>From a decision to <em>purposeful action.</em></h1>
+        <p class="research-lead">What happens when we choose, prepare and carry out a movement? I study how the brain makes motor decisions, controls actions and encodes movement intentions in neural and physiological signals.</p>
+        <div class="research-actions">
+          <a class="about-cta" href="#research-explorer">Explore the research questions <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#resources">Find neuroscience resources <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="research-mascot">
+        <img src="about-brain.webp" width="840" height="630" alt="A cartoon brain at a control console, ready to make a decision." fetchpriority="high" decoding="async">
+      </figure>
+    </section>
+
+    <section class="about-explorer container research-explorer" id="research-explorer" data-explorer aria-labelledby="research-explorer-title">
+      <div class="explorer-heading">
+        <h2 id="research-explorer-title">Explore my research</h2>
+        <p>Try a simple interactive model, investigate the key concepts and follow the links to the deeper neuroscience.</p>
+      </div>
+      <div class="explorer-layout">
+        <nav class="objective-nav" aria-label="Research themes">
+          <ul>
+            <li><a class="objective-link tone-coral" href="#motor-decisions" data-objective-link>
+              <span class="objective-icon" aria-hidden="true">⚖️</span><span>Motor decisions</span><span class="objective-arrow" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="objective-link tone-teal" href="#motor-control" data-objective-link>
+              <span class="objective-icon" aria-hidden="true">🎯</span><span>Motor control</span><span class="objective-arrow" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="objective-link tone-gold" href="#intention-decoding" data-objective-link>
+              <span class="objective-icon" aria-hidden="true">📈</span><span>Intention decoding</span><span class="objective-arrow" aria-hidden="true">→</span>
+            </a></li>
+          </ul>
+        </nav>
+        <div class="objective-panels">
+          <article class="objective-panel tone-coral" id="motor-decisions" aria-labelledby="motor-decisions-heading">
+            <div class="objective-header">
+              <span class="objective-icon objective-icon-large" aria-hidden="true">⚖️</span>
+              <div><h3 id="motor-decisions-heading" tabindex="-1">Motor decisions</h3><p class="objective-question">How does the brain choose an action and decide when to commit?</p></div>
+            </div>
+            <p class="objective-description">Picture two possible directions to move. Before acting, the brain has to weigh information about the options and choose a response. I am interested in the evolving neural processes that link deliberation, action selection and the timing of voluntary movement.</p>
+            <div class="research-focus-box"><h4>My research question</h4><p>How do changes in the motor system relate to competing choices and the moment at which a movement is initiated?</p></div>
+            <section class="research-lab" id="decision-demo" data-demo>
+              <div class="lab-heading"><div><h4>Try an evidence accumulator</h4><p>Each clue nudges a toy decision model toward one of two choices.</p></div><button class="lab-reset" type="button">Reset</button></div>
+              <div class="decision-choices">
+                <button class="clue-button clue-left" type="button" data-clue="-1"><span aria-hidden="true">⬅️</span> Clue for left</button>
+                <button class="clue-button clue-right" type="button" data-clue="1"><span aria-hidden="true">➡️</span> Clue for right</button>
+              </div>
+              <div class="decision-meter" aria-hidden="true">
+                <span class="decision-edge">L</span>
+                <div class="decision-track"><span class="decision-center"></span><span class="decision-marker"></span></div>
+                <span class="decision-edge">R</span>
+              </div>
+              <p class="lab-status" role="status">No preference yet. Add a clue to begin.</p>
+              <p class="lab-caption">A simplified illustration of evidence accumulation. The values and threshold are arbitrary, not experimental recordings.</p>
+            </section>
+            <section class="keyword-section" aria-label="Key concepts">
+              <h4>Explore the keywords</h4><p>Open a term to learn how it relates to decision-making.</p>
+              <div class="keyword-grid">
+                <details class="keyword"><summary>Evidence accumulation</summary><p>Combining available information over time to support a choice. Models can describe how competing evidence influences the timing of a decision.</p></details>
+                <details class="keyword"><summary>Action selection</summary><p>The process of choosing a movement from possible alternatives.</p></details>
+                <details class="keyword"><summary>Decision threshold</summary><p>A criterion in a simplified decision model at which accumulated evidence is sufficient to commit to an option.</p></details>
+                <details class="keyword"><summary>Reaction time</summary><p>The interval between a stimulus or instruction and an observable response.</p></details>
+              </div>
+            </section>
+            <div class="objective-reading"><h4>Keep exploring</h4><ul><li><a href="about.html#conscious-intention">Conscious intention &amp; volitional control ↗</a></li><li><a href="neural-control-of-movement.html#chapter-38/input">Basal ganglia and action selection ↗</a></li></ul></div>
+            <nav class="objective-pagination" aria-label="Adjacent research themes"><a class="next-objective" href="#motor-control" data-objective-link>Motor control <span aria-hidden="true">→</span></a></nav>
+            <a class="back-objectives" href="#research-explorer">↑ All research themes</a>
+          </article>
+          <article class="objective-panel tone-teal" id="motor-control" aria-labelledby="motor-control-heading">
+            <div class="objective-header">
+              <span class="objective-icon objective-icon-large" aria-hidden="true">🎯</span>
+              <div><h3 id="motor-control-heading" tabindex="-1">Motor control</h3><p class="objective-question">How does an intention become a precise, adaptive movement?</p></div>
+            </div>
+            <p class="objective-description">Reaching for something seems effortless, yet the brain must coordinate neural commands, muscles and sensory information. I want to understand the computations and signals that make movements both accurate and flexible when conditions change.</p>
+            <div class="research-focus-box"><h4>My research question</h4><p>How do preparatory activity and brain–muscle communication support coordinated movement, and how does sensory feedback contribute to correction?</p></div>
+            <section class="research-lab" id="control-demo" data-demo>
+              <div class="lab-heading"><div><h4>Guide a reach</h4><p>Start the cartoon hand moving, then shift its target and watch it adjust.</p></div><button class="lab-reset" type="button">Reset</button></div>
+              <div class="reach-stage" aria-hidden="true">
+                <span class="reach-start">Start</span><span class="reach-target">🎯</span><span class="reach-hand">👋</span>
+              </div>
+              <div class="lab-actions"><button class="lab-action reach-start-button" type="button">Start reach</button><button class="lab-action reach-shift-button" type="button">Shift target</button></div>
+              <p class="lab-status" role="status">Ready to reach the target.</p>
+              <p class="lab-caption">A conceptual feedback-control animation, using an illustrative cursor and target.</p>
+            </section>
+            <section class="keyword-section" aria-label="Key concepts">
+              <h4>Explore the keywords</h4><p>Open a term to understand how the motor system organizes action.</p>
+              <div class="keyword-grid">
+                <details class="keyword"><summary>Feedforward control</summary><p>Commands prepared from a goal or prediction that can guide movement before new sensory feedback arrives.</p></details>
+                <details class="keyword"><summary>Sensory feedback</summary><p>Information about the body or environment that can help guide ongoing movements and future actions.</p></details>
+                <details class="keyword"><summary>Motor unit recruitment</summary><p>Activation of motor neurons and the muscle fibres they innervate to produce force.</p></details>
+                <details class="keyword"><summary>Motor adaptation</summary><p>Adjustment of movement based on changing conditions and experience.</p></details>
+              </div>
+            </section>
+            <div class="objective-reading"><h4>Keep exploring</h4><ul><li><a href="about.html#brain-muscle">Brain–muscle communication ↗</a></li><li><a href="neural-control-of-movement.html#chapter-30/feedback">Sensorimotor feedback ↗</a></li><li><a href="neural-control-of-movement.html#chapter-34/movement-preparation">Movement preparation ↗</a></li></ul></div>
+            <nav class="objective-pagination" aria-label="Adjacent research themes"><a href="#motor-decisions" data-objective-link><span aria-hidden="true">←</span> Motor decisions</a><a class="next-objective" href="#intention-decoding" data-objective-link>Intention decoding <span aria-hidden="true">→</span></a></nav>
+            <a class="back-objectives" href="#research-explorer">↑ All research themes</a>
+          </article>
+          <article class="objective-panel tone-gold" id="intention-decoding" aria-labelledby="intention-decoding-heading">
+            <div class="objective-header">
+              <span class="objective-icon objective-icon-large" aria-hidden="true">📈</span>
+              <div><h3 id="intention-decoding-heading" tabindex="-1">Intention decoding</h3><p class="objective-question">Can biological signals reveal an upcoming movement?</p></div>
+            </div>
+            <p class="objective-description">Neural and muscular activity can contain information related to preparation and movement. Using signal processing and computational models, I am interested in how such information can be extracted and interpreted, with potential applications in brain–computer interfaces and assistive technology.</p>
+            <div class="research-focus-box"><h4>My research question</h4><p>Which features carry information about movement preparation, and how can models distinguish them from variability in the recorded signals?</p></div>
+            <section class="research-lab" id="decoding-demo" data-demo>
+              <div class="lab-heading"><div><h4>Decode a toy signal</h4><p>Choose a synthetic pattern and vary the noise to see how a simple classifier responds.</p></div><button class="lab-reset" type="button">Reset</button></div>
+              <div class="lab-actions decoding-options" role="group" aria-label="Illustrative signal pattern">
+                <button class="lab-action" data-pattern="rest" type="button" aria-pressed="true">Rest</button>
+                <button class="lab-action" data-pattern="prepare" type="button" aria-pressed="false">Prepare</button>
+                <button class="lab-action" data-pattern="move" type="button" aria-pressed="false">Move</button>
+              </div>
+              <div class="signal-chart" aria-label="Synthetic feature values" role="img"></div>
+              <label class="noise-control">Signal noise <input class="noise-slider" type="range" min="0" max="100" value="0"><output class="noise-value">0%</output></label>
+              <p class="lab-status" role="status"></p>
+              <p class="lab-caption">This demonstration uses invented signal features and a rule-based classifier for teaching. It does not display data or accuracy from my research.</p>
+            </section>
+            <section class="keyword-section" aria-label="Key concepts">
+              <h4>Explore the keywords</h4><p>Unpack the tools used to interpret biological signals.</p>
+              <div class="keyword-grid">
+                <details class="keyword"><summary>Signal processing</summary><p>Methods for transforming, cleaning and analysing recorded signals to extract informative patterns.</p></details>
+                <details class="keyword"><summary>Feature extraction</summary><p>Representing a signal using measured characteristics, such as its amplitude or frequency content.</p></details>
+                <details class="keyword"><summary>Intention decoding</summary><p>Using signals and models to estimate information related to a person's intended action.</p></details>
+                <details class="keyword"><summary>Brain–computer interface</summary><p>A system that translates measured neural activity into output, such as commands to an external device.</p></details>
+              </div>
+            </section>
+            <div class="objective-reading"><h4>Keep exploring</h4><ul><li><a href="about.html#neural-correlates">Neural correlates of movement preparation ↗</a></li><li><a href="neural-control-of-movement.html#chapter-39/decoding">Brain–machine interfaces and decoding ↗</a></li><li><a href="#resources">Signal processing resources ↗</a></li></ul></div>
+            <nav class="objective-pagination" aria-label="Adjacent research themes"><a href="#motor-control" data-objective-link><span aria-hidden="true">←</span> Motor control</a></nav>
+            <a class="back-objectives" href="#research-explorer">↑ All research themes</a>
+          </article>
+        </div>
       </div>
     </section>
     <section class="resource-hub section container" id="resources">
@@ -72,13 +200,15 @@
           <button class="resource-filter" type="button" aria-pressed="false" data-category="journals">Research Journals</button>
         </div>
       </div>
-      <p class="sr-only" id="resource-status" role="status"></p>
+      <div class="resource-results"><p id="resource-status" role="status"></p><button class="resource-filter" id="resource-reset" type="button" hidden>Clear filters</button></div>
       <div class="resource-grid" id="resource-grid"></div>
       <p class="resource-empty" id="resource-empty" hidden>No resources match your search.</p>
     </section>
   </main>
   <footer class="footer container"><span>© 2026 Kalpajyoti Hazarika</span><span>Computational neuroscience · IISc</span></footer>
   <script src="site.js"></script>
+  <script src="explorer.js"></script>
+  <script src="research.js"></script>
   <script src="resources.js"></script>
 </body>
 </html>

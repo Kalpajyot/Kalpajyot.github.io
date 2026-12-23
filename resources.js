@@ -35,6 +35,7 @@ const resourceGrid = document.querySelector('#resource-grid');
 const resourceSearch = document.querySelector('#resource-search');
 const resourceEmpty = document.querySelector('#resource-empty');
 const resourceStatus = document.querySelector('#resource-status');
+const resourceReset = document.querySelector('#resource-reset');
 const resourceFilters = document.querySelectorAll('.resource-filter');
 let activeCategory = 'all';
 
@@ -48,25 +49,33 @@ const renderResources = () => {
   resourceGrid.innerHTML = matches.map((resource) => `
     <article class="resource-card">
       <p class="resource-category">${resource.label}</p>
-      <h2>${resource.name}</h2>
+      <h3>${resource.name}</h3>
       <p>${resource.description}</p>
       <a class="resource-link" href="${resource.url}" target="_blank" rel="noopener noreferrer">${resource.action} <span>↗</span></a>
     </article>
   `).join('');
   resourceEmpty.hidden = matches.length > 0;
   resourceStatus.textContent = `${matches.length} ${matches.length === 1 ? 'resource' : 'resources'} found`;
+  resourceReset.hidden = !query && activeCategory === 'all';
+};
+
+const setResourceCategory = category => {
+  activeCategory = category;
+  resourceFilters.forEach(item => {
+    const active = item.dataset.category === category;
+    item.classList.toggle('is-active', active);
+    item.setAttribute('aria-pressed', String(active));
+  });
+  renderResources();
 };
 
 resourceFilters.forEach((filter) => {
-  filter.addEventListener('click', () => {
-    activeCategory = filter.dataset.category;
-    resourceFilters.forEach((item) => {
-      const active = item === filter;
-      item.classList.toggle('is-active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    renderResources();
-  });
+  filter.addEventListener('click', () => setResourceCategory(filter.dataset.category));
+});
+resourceReset.addEventListener('click', () => {
+  resourceSearch.value = '';
+  setResourceCategory('all');
+  resourceSearch.focus();
 });
 resourceSearch.addEventListener('input', renderResources);
 renderResources();

@@ -378,7 +378,7 @@ html:not(.js) .theme-toggle { display: none; }
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .resource-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow); }
-.resource-card h2 { margin: 11px 0 12px; font-family: var(--serif); font-size: 1.55rem; font-weight: 400; letter-spacing: -.025em; line-height: 1.16; }
+.resource-card h3 { margin: 11px 0 12px; font-family: var(--serif); font-size: 1.55rem; font-weight: 400; letter-spacing: -.025em; line-height: 1.16; }
 .resource-card > p:not(.resource-category) { margin: 0 0 18px; color: var(--muted); font-size: .88rem; }
 .resource-category { margin: 0; color: var(--terracotta); font-size: .64rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
 .resource-link { width: fit-content; margin-top: auto; padding-bottom: 3px; border-bottom: 1px solid var(--gold); color: var(--accent); font-size: .78rem; font-weight: 600; }

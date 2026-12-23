@@ -1,4 +1,4 @@
-.about-page {
+.about-page, .research-page {
   --comic-ink: #24474a;
   --comic-shadow: #d6c9af;
   --comic-paper: #fff4d5;
@@ -13,7 +13,7 @@
   --tone-ink: var(--teal-ink);
 }
 
-[data-theme="dark"] .about-page {
+[data-theme="dark"] .about-page, [data-theme="dark"] .research-page {
   --comic-ink: #a2c5bd;
   --comic-shadow: #0c1514;
   --comic-paper: #283d38;

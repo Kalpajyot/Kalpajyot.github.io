@@ -11,359 +11,7 @@
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     } catch {}
   </script>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #192b3b;
-      --muted: #485e71;
-      --accent: #194c88;
-      --line: #c8d5e2;
-      --surface: #fff;
-      --page: #f1f5f9;
-      --hover: #eaf3ff;
-      --viewer: #e8eef4;
-      --flow-arrow: #546e84;
-      --return-arrow: #287789;
-      font: 100%/1.55 system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--page); }
-    a { color: var(--accent); text-underline-offset: 0.16em; }
-    a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-    }
-    [hidden] { display: none !important; }
-    h1, h2, p { margin: 0; }
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-    .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
-    .guide-header {
-      max-width: 78rem;
-      margin: auto;
-      padding: 0.5rem clamp(1rem, 4vw, 2.5rem);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem 1.1rem;
-    }
-    .site-home { font-size: 0.92rem; font-weight: 650; white-space: nowrap; }
-    .breadcrumbs {
-      flex: 1 1 24rem;
-      min-width: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 0.7rem;
-      align-items: baseline;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-    .breadcrumbs a { font-weight: 650; }
-    .breadcrumb-level {
-      margin-inline-start: auto;
-      color: var(--muted);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    .theme-toggle { margin-left: auto; font-size: 0.82rem; min-width: 6rem; }
-    html:not(.js) .theme-toggle { display: none; }
-    .overview-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem 1rem;
-      align-items: center;
-      justify-content: center;
-      padding: 0.45rem 1rem;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    .zoom-controls { display: flex; gap: 0.4rem; align-items: center; }
-    button {
-      min-width: 2.45rem;
-      min-height: 2.45rem;
-      padding: 0.2rem 0.65rem;
-      border: 1px solid #91a9be;
-      border-radius: 0.45rem;
-      background: var(--surface);
-      color: var(--ink);
-      font: inherit;
-      font-weight: 650;
-      cursor: pointer;
-    }
-    button:hover:not(:disabled) { background: var(--hover); }
-    button:disabled { opacity: 0.45; cursor: default; }
-    #zoom-level { min-width: 3.15rem; text-align: center; font-variant-numeric: tabular-nums; }
-    #overview-viewer {
-      height: clamp(29rem, calc(100dvh - 6.85rem), 1200px);
-      overflow: auto;
-      background: var(--viewer);
-    }
-    #overview-viewer > svg { display: block; width: min(100%, 1920px); height: auto; margin-inline: auto; }
-    .chapter-hit:hover > .hit-frame, .chapter-hit:focus-visible > .hit-frame {
-      stroke: #173f6d;
-      stroke-width: 4;
-    }
-    .chapter-hit:focus-visible { outline: none; }
-    .chapter-hit:hover > .chapter-tag, .chapter-hit:focus-visible > .chapter-tag { fill: #245b9b; }
-    .chapter-hit > .chapter-tag { fill: #253f56; stroke: #fff; stroke-width: 1.4; }
-    .chapter-hit > .chapter-tag-label { fill: #fff; font: bold 14px Arial,sans-serif; }
-    .chapter-index, .reader { max-width: 75rem; margin: auto; padding: clamp(1.2rem, 4vw, 2.8rem); }
-    .chapter-index h2 { font-size: 1.25rem; margin-bottom: 0.9rem; }
-    .chapter-grid {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
-      gap: 0.65rem;
-    }
-    .chapter-grid a {
-      display: flex;
-      align-items: baseline;
-      gap: 0.65rem;
-      padding: 0.75rem 0.85rem;
-      height: 100%;
-      border: 1px solid var(--line);
-      border-radius: 0.55rem;
-      background: var(--surface);
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 650;
-    }
-    .chapter-grid a:hover { border-color: var(--accent); background: var(--hover); }
-    .chapter-grid .chapter-number {
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-    .page-heading {
-      font-size: clamp(1.85rem, 4.3vw, 3.2rem);
-      line-height: 1.13;
-      letter-spacing: -0.035em;
-      text-wrap: balance;
-    }
-    .page-heading:focus, #overview-heading:focus { outline: none; }
-    .chapter-label { color: var(--muted); font-weight: 650; margin-bottom: 0.35rem; }
-    .lede {
-      max-width: 68ch;
-      margin-top: 0.75rem;
-      color: var(--muted);
-      font-size: 1.07rem;
-    }
-    .chart-instruction { color: var(--muted); margin: 1.3rem 0 0.5rem; font-size: 0.93rem; }
-    .flowchart {
-      position: relative;
-      max-width: 58rem;
-      border: 1px solid var(--line);
-      border-radius: 0.85rem;
-      background: var(--surface);
-      padding: 1.25rem clamp(1.1rem, 4vw, 3.2rem);
-      display: grid;
-      gap: 1.85rem;
-      overflow: hidden;
-    }
-    .flow-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .flow-edge { fill: none; stroke: var(--flow-arrow); stroke-width: 1.8; }
-    .flow-edge.return { stroke: var(--return-arrow); stroke-dasharray: 5 4; }
-    #flow-arrow path { fill: var(--flow-arrow); }
-    #return-arrow path { fill: var(--return-arrow); }
-    .flow-row { display: flex; justify-content: center; align-items: stretch; gap: clamp(1rem, 4vw, 3rem); }
-    .flow-node {
-      position: relative;
-      display: grid;
-      gap: 0.23rem;
-      align-content: center;
-      text-align: center;
-      flex: 1 1 0;
-      min-width: 0;
-      max-width: 21rem;
-      padding: 0.62rem 0.7rem;
-      border: 1.5px solid var(--node-border, #9db1c2);
-      border-radius: 0.6rem;
-      background: var(--node-bg, #f2f6fa);
-      color: var(--node-ink, #203e57);
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-    .flow-node strong { line-height: 1.24; }
-    .flow-node span { font-size: 0.9rem; line-height: 1.32; }
-    .flow-node:hover, .flow-node:focus-visible { border-color: currentColor; text-decoration: underline; }
-    .tone-cortical { --node-bg: #eaf3ff; --node-border: #83a9d4; --node-ink: #194c88; }
-    .tone-spinal { --node-bg: #e9f5ee; --node-border: #86b6a0; --node-ink: #225e4a; }
-    .tone-cerebellar { --node-bg: #fff0e2; --node-border: #d99a60; --node-ink: #8b420a; }
-    .tone-basal { --node-bg: #f2ecfb; --node-border: #b09bce; --node-ink: #644290; }
-    .tone-execution { --node-bg: #fff0ef; --node-border: #d89897; --node-ink: #953539; }
-    .flow-node.research-focus {
-      --node-bg: #153e6e;
-      --node-border: #4c8bd2;
-      --node-ink: #fff;
-      border-width: 2px;
-    }
-    .chart-note { margin-top: 0.55rem; color: var(--muted); font-size: 0.88rem; }
-    .reader-footer { max-width: 58rem; margin-top: 1.45rem; color: var(--muted); font-size: 0.95rem; }
-    .source-line + .source-line { margin-top: 0.25rem; }
-    .page-navigation {
-      margin-top: 1.25rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.55rem 1.5rem;
-    }
-    .page-navigation a { font-weight: 650; }
-    .explanation {
-      max-width: 58rem;
-      margin-top: 1.2rem;
-      padding: clamp(0.95rem, 3vw, 1.8rem);
-      border: 1px solid var(--line);
-      border-radius: 0.85rem;
-      background: var(--surface);
-    }
-    .explanation h2 { font-size: 1.22rem; }
-    .explanation ul { padding-left: 1.35rem; margin: 0.6rem 0 0; }
-    .explanation li { padding-left: 0.13rem; }
-    .explanation li + li { margin-top: 0.65rem; }
-    .mechanism { margin: 1.4rem 0 0; }
-    .mechanism figcaption { font-weight: 650; margin-bottom: 0.55rem; }
-    .sequence {
-      display: flex;
-      align-items: center;
-      gap: 0.42rem;
-      flex-wrap: wrap;
-    }
-    .sequence-step {
-      padding: 0.45rem 0.6rem;
-      background: var(--node-bg, #f2f6fa);
-      border: 1px solid var(--node-border, #9db1c2);
-      border-radius: 0.4rem;
-      font-size: 0.91rem;
-      font-weight: 600;
-      color: var(--node-ink, #203e57);
-    }
-    .sequence-arrow { color: var(--muted); font-weight: 700; }
-    .depth-link {
-      max-width: 58rem;
-      margin-top: 1rem;
-      padding: 0.85rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: center;
-      border: 1px solid #83a9d4;
-      border-radius: 0.65rem;
-      background: var(--hover);
-      text-decoration: none;
-    }
-    .depth-link:hover { border-color: var(--accent); text-decoration: underline; }
-    .depth-link strong, .depth-link small { display: block; }
-    .depth-link small { color: var(--muted); font-size: 0.9rem; }
-    .mechanism-steps {
-      max-width: 58rem;
-      margin: 1.2rem 0 0;
-      padding: 0;
-      display: grid;
-      gap: 1.55rem;
-      list-style: none;
-    }
-    .mechanism-step {
-      position: relative;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 0.85rem;
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--node-border, #9db1c2);
-      border-radius: 0.65rem;
-      background: var(--surface);
-      break-inside: avoid;
-    }
-    .mechanism-step + .mechanism-step::before {
-      content: "↓";
-      position: absolute;
-      inset-block-end: 100%;
-      inset-inline-start: 1.55rem;
-      color: var(--muted);
-      line-height: 1.55rem;
-      font-weight: 700;
-    }
-    .step-index {
-      display: grid;
-      place-items: center;
-      width: 2rem;
-      height: 2rem;
-      border-radius: 50%;
-      color: var(--node-ink, var(--accent));
-      background: var(--node-bg, #eaf3ff);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-    .mechanism-step h2, .case-card h2 { font-size: 1.08rem; margin-bottom: 0.25rem; }
-    .case-grid {
-      max-width: 58rem;
-      margin-top: 1.2rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
-      gap: 0.85rem;
-    }
-    .case-card {
-      padding: 0.95rem 1rem;
-      border: 1px solid var(--line);
-      border-radius: 0.65rem;
-      background: var(--surface);
-      break-inside: avoid;
-    }
-    .case-card h2 { color: var(--node-ink, var(--accent)); }
-    @media screen {
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-        --ink: #f3eee2;
-        --muted: #b0c0ce;
-        --accent: #a3c8f1;
-        --line: #35495a;
-        --surface: #1a2936;
-        --page: #101c27;
-        --hover: #233c52;
-        --viewer: #152431;
-        --flow-arrow: #8eabc0;
-        --return-arrow: #6fbaba;
-      }
-      [data-theme="dark"] .tone-neutral { --node-bg: #293d50; --node-border: #7892a6; --node-ink: #e0ebf4; }
-      [data-theme="dark"] .tone-cortical { --node-bg: #234362; --node-border: #6e9bca; --node-ink: #d4e8ff; }
-      [data-theme="dark"] .tone-spinal { --node-bg: #244438; --node-border: #73aa92; --node-ink: #ceefdf; }
-      [data-theme="dark"] .tone-cerebellar { --node-bg: #4c3525; --node-border: #cc9664; --node-ink: #ffe0c2; }
-      [data-theme="dark"] .tone-basal { --node-bg: #3e3252; --node-border: #ad96d2; --node-ink: #e9dcff; }
-      [data-theme="dark"] .tone-execution { --node-bg: #4b3035; --node-border: #cf9295; --node-ink: #ffd5d4; }
-    }
-    @media (max-width: 44rem) {
-      #overview-viewer { height: clamp(15rem, 63vw, 31rem); }
-      .breadcrumbs { flex-basis: 100%; order: 1; }
-      .flowchart { padding-inline: 0.85rem; }
-      .flow-row { gap: 0.85rem; }
-      .flow-node { padding-inline: 0.5rem; }
-      .flow-node span { font-size: 0.82rem; }
-    }
-    @page { size: landscape; margin: 8mm; }
-    @media print {
-      body { background: #fff; }
-      .site-header, .overview-tools, .chapter-index, .page-navigation, .depth-link { display: none; }
-      #overview-viewer { height: auto; overflow: visible; background: #fff; }
-      #overview-viewer > svg { width: 100% !important; break-inside: avoid; }
-      .reader { max-width: none; padding: 0; }
-      .flowchart, .explanation { break-inside: avoid; }
-      .flowchart { gap: 1.05rem; padding-block: 0.75rem; }
-      .flow-node { padding-block: 0.34rem; }
-      .reader, #overview-viewer { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    }
-  </style>
+  <link rel="stylesheet" href="movement-guide.css">
 </head>
 <body>
   <header class="site-header">
@@ -377,7 +25,19 @@
   </header>
   <main>
     <section id="overview">
-      <h1 id="overview-heading" class="visually-hidden" tabindex="-1">Neural Control of Movement</h1>
+      <section class="guide-intro">
+        <div>
+          <p class="guide-kicker">Interactive chapter guide · Kandel, Part V</p>
+          <h1 id="overview-heading" tabindex="-1">Neural Control of Movement</h1>
+          <p>Follow the nervous system from a movement goal to muscle activation and sensory feedback. Play the pathway, explore the map, then open any chapter for animated mechanisms and worked examples.</p>
+          <a class="guide-cta" href="#chapters">Explore all ten chapters <span aria-hidden="true">↓</span></a>
+        </div>
+        <img src="about-brain.webp" width="840" height="630" alt="A friendly cartoon brain at a motor-control console." decoding="async">
+      </section>
+      <section class="overview-playback" id="pathway" aria-label="Animated movement overview" hidden>
+        <div id="overview-playback-controls"></div>
+        <div class="overview-stages" id="overview-stages" role="group" aria-label="Movement pathway stages"></div>
+      </section>
       <div class="overview-tools" id="overview-tools" hidden>
         <p>Select a numbered block to open its chapter.</p>
         <div class="zoom-controls" role="group" aria-label="Overview zoom">
@@ -466,31 +126,31 @@
   </g>
 
   <g aria-label="Information flow">
-    <path d="M960 181V203" class="edge" marker-end="url(#arrow)"/>
-    <path d="M960 286V311" class="edge"/>
+    <path data-overview-edge="goal" d="M960 181V203" class="edge" marker-end="url(#arrow)"/>
+    <path data-overview-edge="prepare" d="M960 286V311" class="edge"/>
     <path d="M960 311H300V338" class="edge" marker-end="url(#arrow)"/>
     <path d="M960 311H1620V338" class="edge" marker-end="url(#arrow)"/>
-    <path d="M960 311V338" class="edge" marker-end="url(#arrow)"/>
-    <path d="M960 375V389" class="edge" marker-end="url(#arrow)"/>
-    <path d="M960 477V508" class="edge command" marker-end="url(#command)"/>
-    <path d="M960 670V760" class="edge command" marker-end="url(#command)"/>
+    <path data-overview-edge="prepare" d="M960 311V338" class="edge" marker-end="url(#arrow)"/>
+    <path data-overview-edge="prepare" d="M960 375V389" class="edge" marker-end="url(#arrow)"/>
+    <path data-overview-edge="prepare" d="M960 477V508" class="edge command" marker-end="url(#command)"/>
+    <path data-overview-edge="drive" d="M960 670V760" class="edge command" marker-end="url(#command)"/>
     <path d="M960 379H640V516" class="edge" marker-end="url(#arrow)"/>
     <path d="M1135 477V494H1283V516" class="edge" marker-end="url(#arrow)"/>
     <path d="M640 675V782H700" class="edge" marker-end="url(#arrow)"/>
     <path d="M1283 675V813H1220" class="edge" marker-end="url(#arrow)"/>
     <path d="M300 543V496" class="edge spinal" marker-end="url(#spinal)"/>
-    <path d="M485 477H517V818H700" class="edge spinal" marker-end="url(#spinal)"/>
-    <path d="M1435 420H1179" class="edge basal" marker-end="url(#basal)"/>
-    <path d="M1435 578H1427V448H1179" class="edge cerebellar" marker-end="url(#cerebellar)"/>
+    <path data-overview-edge="drive" d="M485 477H517V818H700" class="edge spinal" marker-end="url(#spinal)"/>
+    <path data-overview-edge="prepare" d="M1435 420H1179" class="edge basal" marker-end="url(#basal)"/>
+    <path data-overview-edge="prepare" d="M1435 578H1427V448H1179" class="edge cerebellar" marker-end="url(#cerebellar)"/>
     <path d="M1179 466H1405V631H1435" class="edge cerebellar copy" marker-end="url(#cerebellar)"/>
-    <path d="M960 842V858" class="edge execution" marker-end="url(#execution)"/>
-    <path d="M960 924V945" class="edge execution" marker-end="url(#execution)"/>
-    <path d="M960 995V1018" class="edge feedback" marker-end="url(#feedback)"/>
-    <path d="M673 1063H60V465H115" class="edge feedback" marker-end="url(#feedback)"/>
-    <path d="M1247 1063H1860V247H1400" class="edge feedback" marker-end="url(#feedback)"/>
-    <path d="M1860 383H1210V403H1179" class="edge feedback" marker-end="url(#feedback)"/>
-    <path d="M1860 605H1805" class="edge feedback" marker-end="url(#feedback)"/>
-    <path d="M1610 1063V1017" class="edge feedback" marker-end="url(#feedback)"/>
+    <path data-overview-edge="execute" d="M960 842V858" class="edge execution" marker-end="url(#execution)"/>
+    <path data-overview-edge="execute" d="M960 924V945" class="edge execution" marker-end="url(#execution)"/>
+    <path data-overview-edge="feedback" d="M960 995V1018" class="edge feedback" marker-end="url(#feedback)"/>
+    <path data-overview-edge="feedback" d="M673 1063H60V465H115" class="edge feedback" marker-end="url(#feedback)"/>
+    <path data-overview-edge="feedback" d="M1247 1063H1860V247H1400" class="edge feedback" marker-end="url(#feedback)"/>
+    <path data-overview-edge="feedback" d="M1860 383H1210V403H1179" class="edge feedback" marker-end="url(#feedback)"/>
+    <path data-overview-edge="feedback" d="M1860 605H1805" class="edge feedback" marker-end="url(#feedback)"/>
+    <path data-overview-edge="feedback" d="M1610 1063V1017" class="edge feedback" marker-end="url(#feedback)"/>
     <circle cx="1860" cy="383" r="4" fill="#287789"/>
     <circle cx="1860" cy="605" r="4" fill="#287789"/>
     <circle cx="1610" cy="1063" r="4" fill="#287789"/>
@@ -499,13 +159,13 @@
   <g aria-label="Movement control and sensorimotor principles">
     <rect x="650" y="129" width="620" height="52" rx="12" fill="#203e57"/>
     <text x="960" y="163" class="heading center white">Movement Control System</text>
-    <rect x="520" y="203" width="880" height="83" rx="12" class="neutral-card"/>
+    <rect data-overview-node="goal" x="520" y="203" width="880" height="83" rx="12" class="neutral-card"/>
     <text x="960" y="237" class="heading center">Principles of Sensorimotor Control</text>
     <text x="960" y="265" class="body center">Intention and goals · Internal models · Sensorimotor transformations · Feedforward and feedback</text>
   </g>
 
   <g aria-label="Spinal circuits and locomotion">
-    <rect x="115" y="398" width="370" height="98" rx="10" class="green-card"/>
+    <rect data-overview-node="drive" x="115" y="398" width="370" height="98" rx="10" class="green-card"/>
     <text x="135" y="430" class="subheading green-text">Spinal sensorimotor integration</text>
     <text x="135" y="458" class="body">Stretch reflex · Golgi tendon reflex</text>
     <text x="135" y="482" class="body">Interneurons · Reflex modulation</text>
@@ -518,7 +178,7 @@
   </g>
 
   <g aria-label="Cortical planning, movement preparation, gaze, and posture">
-    <rect x="741" y="389" width="438" height="88" rx="10" class="blue-card"/>
+    <rect data-overview-node="prepare" x="741" y="389" width="438" height="88" rx="10" class="blue-card"/>
     <text x="960" y="420" class="heading center blue-text">Motor Cortices</text>
     <text x="960" y="447" class="small center">SMA · Premotor cortex · Primary motor cortex (M1)</text>
     <text x="960" y="469" class="small center blue-text">Motor planning · Corticospinal output</text>
@@ -531,7 +191,7 @@
     <text x="558" y="637" class="small">Eye–head</text>
     <text x="558" y="658" class="small">coordination</text>
 
-    <rect x="745" y="508" width="430" height="162" rx="12" fill="#153e6e" stroke="#70a7e8" stroke-width="4"/>
+    <rect data-overview-node="prepare" x="745" y="508" width="430" height="162" rx="12" fill="#153e6e" stroke="#70a7e8" stroke-width="4"/>
     <text x="960" y="549" class="heading center white" style="font-size: 32px">Movement Preparation</text>
     <path d="M767 567H1153" stroke="#6d95be" stroke-width="1.3"/>
     <text x="960" y="598" class="prep-detail center white">Premovement inhibition · Corticospinal excitability</text>
@@ -553,12 +213,12 @@
   </g>
 
   <g aria-label="Basal ganglia and cerebellum">
-    <rect x="1435" y="398" width="370" height="98" rx="10" class="purple-card"/>
+    <rect data-overview-node="prepare" x="1435" y="398" width="370" height="98" rx="10" class="purple-card"/>
     <text x="1455" y="430" class="subheading purple-text">Basal Ganglia</text>
     <text x="1455" y="458" class="body">Action selection · Movement initiation</text>
     <text x="1455" y="482" class="body">Vigor · Reward-based learning</text>
     <text x="1310" y="412" class="note center purple-text">Selection via thalamus</text>
-    <rect x="1435" y="543" width="370" height="100" rx="10" class="orange-card"/>
+    <rect data-overview-node="prepare" x="1435" y="543" width="370" height="100" rx="10" class="orange-card"/>
     <text x="1455" y="575" class="subheading orange-text">Cerebellum</text>
     <text x="1455" y="603" class="body">Prediction · Error detection</text>
     <text x="1455" y="627" class="body">Coordination · Timing · Motor learning</text>
@@ -567,19 +227,19 @@
   </g>
 
   <g aria-label="Neural drive, muscle activation, movement, and sensory feedback">
-    <rect x="700" y="760" width="520" height="82" rx="11" class="neutral-card"/>
+    <rect data-overview-node="drive" x="700" y="760" width="520" height="82" rx="11" class="neutral-card"/>
     <text x="960" y="789" class="heading center">Neural Drive to Muscle</text>
     <text x="960" y="812" class="small center">Descending commands · Spinal or brainstem integration</text>
     <text x="960" y="831" class="small center">Motor neuron recruitment</text>
-    <rect x="700" y="858" width="520" height="66" rx="11" class="red-card"/>
+    <rect data-overview-node="execute" x="700" y="858" width="520" height="66" rx="11" class="red-card"/>
     <text x="960" y="886" class="subheading center red-text">Motor Unit and Muscle Action</text>
     <text x="960" y="911" class="body center">α-motoneurons · Motor units · Contraction · Force</text>
-    <rect x="760" y="945" width="400" height="50" rx="11" fill="#9d353d"/>
+    <rect data-overview-node="execute" x="760" y="945" width="400" height="50" rx="11" fill="#9d353d"/>
     <text x="960" y="978" class="heading center white">Movement Execution</text>
-    <rect x="673" y="1018" width="574" height="79" rx="11" class="teal-card"/>
+    <rect data-overview-node="feedback" x="673" y="1018" width="574" height="79" rx="11" class="teal-card"/>
     <text x="960" y="1050" class="heading center teal-text">Sensory Feedback</text>
     <text x="960" y="1078" class="body center">Proprioception · Cutaneous feedback · Vision · Vestibular input</text>
-    <rect x="1420" y="947" width="380" height="70" rx="11" class="teal-card"/>
+    <rect data-overview-node="feedback" x="1420" y="947" width="380" height="70" rx="11" class="teal-card"/>
     <text x="1610" y="977" class="subheading center teal-text">Correction and Adaptation</text>
     <text x="1610" y="1001" class="small center">Online correction · Trial-to-trial learning</text>
     <rect x="1374" y="1050" width="176" height="26" rx="9" fill="#fff"/>
@@ -619,7 +279,11 @@
 
       </div>
       <section class="chapter-index" id="chapters">
-        <h2>Chapters 30–39</h2>
+        <div class="chapter-index-heading">
+          <div><h2>Chapters 30–39</h2><p>Choose a chapter, or search for a specific topic.</p></div>
+          <label class="chapter-search"><span class="visually-hidden">Search chapters and topics</span><input id="chapter-search" type="search" autocomplete="off" placeholder="Search chapters or concepts…" /></label>
+        </div>
+        <p class="chapter-results" id="chapter-results" role="status"></p>
         <ol class="chapter-grid" id="chapter-grid" start="30"></ol>
       </section>
       <noscript><p class="chapter-index">Turn on JavaScript to open chapter flowcharts, notes, mechanisms, and examples in this file.</p></noscript>
@@ -2957,382 +2621,7 @@
       }
     }
   </script>
-  <script>
-    const svgNamespace = 'http://www.w3.org/2000/svg';
-    const chapters = JSON.parse(document.getElementById('chapter-data').textContent);
-    const depthContent = JSON.parse(document.getElementById('depth-data').textContent);
-    const chapterByNumber = new Map(chapters.map(chapter => [chapter.number, chapter]));
-    const breadcrumbs = document.getElementById('breadcrumbs');
-    const overview = document.getElementById('overview');
-    const reader = document.getElementById('reader');
-    const viewer = document.getElementById('overview-viewer');
-    const diagram = viewer.querySelector('svg');
-    const zoomOut = document.getElementById('zoom-out');
-    const zoomIn = document.getElementById('zoom-in');
-    const zoomLabel = document.getElementById('zoom-level');
-    const zoomLevels = [1, 1.25, 1.5, 2, 3, 4, 6];
-    let zoomIndex = 0;
-    let chartObserver;
-    let redrawChart;
-
-    const overviewCards = [
-      { number: 30, x: 520, y: 203, elements: 3 },
-      { number: 31, x: 700, y: 858, elements: 3 },
-      { number: 32, x: 115, y: 398, elements: 4 },
-      { number: 33, x: 115, y: 543, elements: 4 },
-      { number: 34, x: 741, y: 389, elements: 4 },
-      { number: 34, x: 745, y: 508, elements: 6, label: 'Movement Preparation' },
-      { number: 35, x: 546, y: 516, elements: 7 },
-      { number: 36, x: 1196, y: 516, elements: 7 },
-      { number: 37, x: 1435, y: 543, elements: 4 },
-      { number: 38, x: 1435, y: 398, elements: 4 },
-      { number: 39, x: 128, y: 938, elements: 3 }
-    ];
-
-    function escapeHtml(value) {
-      const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-      return String(value).replace(/[&<>"']/g, character => entities[character]);
-    }
-
-    function svgElement(name, attributes) {
-      const element = document.createElementNS(svgNamespace, name);
-      for (const [key, value] of Object.entries(attributes)) {
-        element.setAttribute(key, value);
-      }
-      return element;
-    }
-
-    function chapterHref(number, topicId, view) {
-      return '#chapter-' + [number, topicId, view].filter(Boolean).join('/');
-    }
-
-    function linkOverviewCard({ number, x, y, elements, label }) {
-      const card = diagram.querySelector('rect[x="' + x + '"][y="' + y + '"]');
-      const chapter = chapterByNumber.get(number);
-      const link = svgElement('a', {
-        href: chapterHref(number),
-        class: 'chapter-hit',
-        'aria-label': 'Chapter ' + number + ' — ' + (label || chapter.title)
-      });
-      card.before(link);
-      card.classList.add('hit-frame');
-
-      let element = card;
-      for (let index = 0; index < elements; index += 1) {
-        const next = element.nextElementSibling;
-        link.append(element);
-        element = next;
-      }
-
-      const badgeX = x + Number(card.getAttribute('width')) - 71;
-      const badge = svgElement('rect', {
-        x: badgeX, y: y - 10, width: 58, height: 21, rx: 9,
-        class: 'chapter-tag', 'aria-hidden': 'true'
-      });
-      const badgeLabel = svgElement('text', {
-        x: badgeX + 29, y: y + 5, 'text-anchor': 'middle',
-        class: 'chapter-tag-label', 'aria-hidden': 'true'
-      });
-      badgeLabel.textContent = 'Ch. ' + number;
-      link.append(badge, badgeLabel);
-    }
-
-    function updateZoom() {
-      if (overview.hidden) return;
-      const { width, height } = diagram.viewBox.baseVal;
-      const fitWidth = Math.min(viewer.offsetWidth, viewer.offsetHeight * width / height, width);
-      const zoom = zoomLevels[zoomIndex];
-      diagram.style.width = Math.floor(fitWidth * zoom) + 'px';
-      zoomLabel.value = Math.round(zoom * 100) + '%';
-      zoomOut.disabled = zoomIndex === 0;
-      zoomIn.disabled = zoomIndex === zoomLevels.length - 1;
-    }
-
-    function renderBreadcrumbs(chapter, topic, view) {
-      if (!chapter) {
-        breadcrumbs.innerHTML = '<a href="#chapters">Browse chapters</a><span class="breadcrumb-level">Layer 1 of 5</span>';
-        return;
-      }
-
-      const trail = [
-        ['Movement overview', '#overview'],
-        ['Chapter ' + chapter.number + ' · ' + chapter.short, chapterHref(chapter.number)]
-      ];
-      if (topic) {
-        trail.push([topic[1], chapterHref(chapter.number, topic[0])]);
-      }
-      if (view) {
-        trail.push(['Mechanism', chapterHref(chapter.number, topic[0], 'mechanism')]);
-      }
-      if (view === 'example') {
-        trail.push(['Worked example']);
-      }
-
-      const separator = '<span aria-hidden="true">/</span>';
-      breadcrumbs.innerHTML = trail.map(([label, href], index) => {
-        if (index === trail.length - 1) return '<span aria-current="page">' + escapeHtml(label) + '</span>';
-        return '<a href="' + href + '">' + escapeHtml(label) + '</a>';
-      }).join(separator) + '<span class="breadcrumb-level">Layer ' + trail.length + ' of 5</span>';
-    }
-
-    function chapterReference(chapter) {
-      return '<p class="source-line">Textbook chapter · '
-        + '<a href="https://neurology.mhmedical.com/content.aspx?bookid=3024&amp;sectionid=' + chapter.section
-        + '">Kandel et al., <i>Principles of Neural Science</i>, 6th ed., Ch. ' + chapter.number + '</a></p>';
-    }
-
-    function studyReferences(studies) {
-      if (!studies?.length) return '';
-      const links = studies.map(([label, href]) =>
-        '<a href="' + escapeHtml(href) + '">' + escapeHtml(label) + '</a>'
-      );
-      return '<p class="source-line">Related research · ' + links.join(' · ') + '</p>';
-    }
-
-    function deeperLink(href, label, context) {
-      return '<a class="depth-link" href="' + href + '"><span><strong>' + escapeHtml(label)
-        + '</strong><small>' + escapeHtml(context) + '</small></span><span aria-hidden="true">→</span></a>';
-    }
-
-    function renderChapter(chapter) {
-      const topicsById = new Map(chapter.nodes.map(topic => [topic[0], topic]));
-      const rows = chapter.rows.map(row => {
-        const links = row.map(id => {
-          const [, title, summary] = topicsById.get(id);
-          const emphasis = id === 'movement-preparation' ? ' research-focus' : '';
-          return '<a class="flow-node' + emphasis + '" data-topic="' + id + '" href="' + chapterHref(chapter.number, id)
-            + '"><strong>' + escapeHtml(title) + '</strong><span>' + escapeHtml(summary) + '</span></a>';
-        });
-        return '<div class="flow-row">' + links.join('') + '</div>';
-      });
-      const position = chapters.indexOf(chapter);
-      const previous = chapters[position - 1];
-      const next = chapters[position + 1];
-      const previousLink = previous
-        ? '<a href="' + chapterHref(previous.number) + '">← Ch. ' + previous.number + ' · ' + escapeHtml(previous.short) + '</a>'
-        : '<a href="#overview">← Movement overview</a>';
-      const nextLink = next
-        ? '<a href="' + chapterHref(next.number) + '">Ch. ' + next.number + ' · ' + escapeHtml(next.short) + ' →</a>'
-        : '';
-      const hasReturn = chapter.edges.some(([, , kind]) => kind === 'return');
-
-      reader.innerHTML = [
-        '<p class="chapter-label">Chapter ' + chapter.number + '</p>',
-        '<h1 class="page-heading" tabindex="-1">' + escapeHtml(chapter.title) + '</h1>',
-        '<p class="lede">' + escapeHtml(chapter.intro) + '</p>',
-        '<p class="chart-instruction" id="chart-instruction">Select a block to read its notes.</p>',
-        '<section class="flowchart tone-' + chapter.tone + '" aria-label="Chapter flowchart" aria-describedby="chart-instruction">',
-        '<svg class="flow-lines" aria-hidden="true"><defs>',
-        '<marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#546e84"/></marker>',
-        '<marker id="return-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#287789"/></marker>',
-        '</defs><g class="edge-layer"></g></svg>',
-        ...rows,
-        '</section>',
-        hasReturn ? '<p class="chart-note">Dashed arrows show feedback or learning across trials.</p>' : '',
-        '<footer class="reader-footer">',
-        chapterReference(chapter),
-        '<nav class="page-navigation" aria-label="Adjacent chapters">' + previousLink + nextLink + '</nav>',
-        '</footer>'
-      ].join('\n');
-
-      const chart = reader.querySelector('.flowchart');
-      redrawChart = () => drawChapterArrows(chart, chapter.edges);
-      redrawChart();
-      chartObserver = new ResizeObserver(redrawChart);
-      chartObserver.observe(chart);
-    }
-
-    function drawChapterArrows(chart, edges) {
-      const layer = chart.querySelector('.edge-layer');
-      const chartRect = chart.getBoundingClientRect();
-      const cards = new Map(Array.from(chart.querySelectorAll('.flow-node'), card => {
-        const rect = card.getBoundingClientRect();
-        return [card.dataset.topic, {
-          x: rect.left + rect.width / 2 - chartRect.left - chart.clientLeft,
-          y: rect.top + rect.height / 2 - chartRect.top - chart.clientTop,
-          width: rect.width,
-          height: rect.height
-        }];
-      }));
-
-      const arrows = edges.map(([source, target, kind]) => {
-        const start = cards.get(source);
-        const end = cards.get(target);
-        let path;
-
-        if (kind === 'return') {
-          const lane = chart.clientWidth - 9;
-          path = 'M ' + (start.x + start.width / 2) + ' ' + start.y
-            + ' H ' + lane + ' V ' + end.y + ' H ' + (end.x + end.width / 2);
-        } else if (kind === 'lateral') {
-          path = 'M ' + (start.x + start.width / 2) + ' ' + start.y
-            + ' H ' + (end.x - end.width / 2);
-        } else {
-          const bottom = start.y + start.height / 2;
-          const top = end.y - end.height / 2;
-          const middle = (top + bottom) / 2;
-          path = 'M ' + start.x + ' ' + bottom + ' C ' + start.x + ' ' + middle
-            + ' ' + end.x + ' ' + middle + ' ' + end.x + ' ' + top;
-        }
-
-        return svgElement('path', {
-          d: path,
-          class: kind === 'return' ? 'flow-edge return' : 'flow-edge',
-          'marker-end': kind === 'return' ? 'url(#return-arrow)' : 'url(#flow-arrow)'
-        });
-      });
-      layer.replaceChildren(...arrows);
-    }
-
-    function renderTopic(chapter, topic) {
-      const [id, title, summary, bullets, sequence] = topic;
-      const notes = bullets.map(bullet => {
-        const [label, explanation] = bullet.split('|');
-        return '<li><strong>' + escapeHtml(label) + '.</strong> ' + escapeHtml(explanation) + '</li>';
-      });
-      const steps = sequence?.map(step => '<span class="sequence-step">' + escapeHtml(step) + '</span>');
-      const figure = steps
-        ? '<figure class="mechanism"><figcaption>' + (id === 'movement-preparation' ? 'Timing in an instructed-delay task' : 'Signal flow') + '</figcaption>'
-          + '<div class="sequence">' + steps.join('<span class="sequence-arrow" aria-hidden="true">→</span>') + '</div></figure>'
-        : '';
-      const depth = depthContent[chapter.number][id];
-
-      reader.innerHTML = [
-        '<p class="chapter-label">Chapter ' + chapter.number + ' · ' + escapeHtml(chapter.short) + '</p>',
-        '<h1 class="page-heading" tabindex="-1">' + escapeHtml(title) + '</h1>',
-        '<p class="lede">' + escapeHtml(summary) + '</p>',
-        '<article class="explanation tone-' + chapter.tone + '">',
-        '<h2>Key points</h2><ul>',
-        ...notes,
-        '</ul>',
-        figure,
-        '</article>',
-        deeperLink(chapterHref(chapter.number, id, 'mechanism'), 'Explore the mechanism', 'Follow how the signals and actions connect.'),
-        '<footer class="reader-footer">',
-        chapterReference(chapter),
-        studyReferences(depth.studies),
-        '<nav class="page-navigation" aria-label="Return links">',
-        '<a href="' + chapterHref(chapter.number) + '">← Back to the chapter flowchart</a>',
-        '<a href="#overview">Movement overview</a>',
-        '</nav></footer>'
-      ].join('\n');
-    }
-
-    function renderMechanism(chapter, topic, depth) {
-      const [id, title] = topic;
-      const stages = depth.steps.map(([heading, explanation], index) =>
-        '<li class="mechanism-step"><span class="step-index" aria-hidden="true">' + (index + 1)
-        + '</span><div><h2>' + escapeHtml(heading) + '</h2><p>' + escapeHtml(explanation) + '</p></div></li>'
-      );
-
-      reader.innerHTML = [
-        '<p class="chapter-label">Mechanism walkthrough</p>',
-        '<h1 class="page-heading" tabindex="-1">' + escapeHtml(title) + '</h1>',
-        '<ol class="mechanism-steps tone-' + chapter.tone + '" role="list">',
-        ...stages,
-        '</ol>',
-        deeperLink(chapterHref(chapter.number, id, 'mechanism/example'), 'Read the worked example', depth.example.title),
-        '<footer class="reader-footer">',
-        chapterReference(chapter),
-        '<nav class="page-navigation" aria-label="Return links">',
-        '<a href="' + chapterHref(chapter.number, id) + '">← Back to the topic notes</a>',
-        '<a href="' + chapterHref(chapter.number) + '">Chapter flowchart</a>',
-        '</nav></footer>'
-      ].join('\n');
-    }
-
-    function renderExample(chapter, topic, depth) {
-      const [id, topicTitle] = topic;
-      const { title, setup, observation, interpretation, caveat } = depth.example;
-      const sections = [
-        ['Setup', setup],
-        ['What to look for', observation],
-        ['Interpretation', interpretation],
-        ['What to control for', caveat]
-      ].map(([heading, detail]) =>
-        '<section class="case-card"><h2>' + heading + '</h2><p>' + escapeHtml(detail) + '</p></section>'
-      );
-
-      reader.innerHTML = [
-        '<p class="chapter-label">Worked example · ' + escapeHtml(topicTitle) + '</p>',
-        '<h1 class="page-heading" tabindex="-1">' + escapeHtml(title) + '</h1>',
-        '<div class="case-grid tone-' + chapter.tone + '">',
-        ...sections,
-        '</div>',
-        '<footer class="reader-footer">',
-        chapterReference(chapter),
-        studyReferences(depth.studies),
-        '<nav class="page-navigation" aria-label="Return links">',
-        '<a href="' + chapterHref(chapter.number, id, 'mechanism') + '">← Back to the mechanism</a>',
-        '<a href="' + chapterHref(chapter.number, id) + '">Topic notes</a>',
-        '</nav></footer>'
-      ].join('\n');
-    }
-
-    function showPage(moveFocus = false) {
-      chartObserver?.disconnect();
-      chartObserver = undefined;
-      redrawChart = undefined;
-      const route = location.hash.match(/^#chapter-(\d+)(?:\/([a-z0-9-]+)(?:\/(mechanism)(?:\/(example))?)?)?$/);
-      const chapter = route && chapterByNumber.get(Number(route[1]));
-      const topic = chapter && chapter.nodes.find(([id]) => id === route[2]);
-      const view = topic && (route[4] || route[3]);
-      const depth = topic && depthContent[chapter.number][topic[0]];
-      renderBreadcrumbs(chapter, topic, view);
-      overview.hidden = Boolean(chapter);
-      reader.hidden = !chapter;
-
-      if (view === 'example') {
-        renderExample(chapter, topic, depth);
-      } else if (view === 'mechanism') {
-        renderMechanism(chapter, topic, depth);
-      } else if (topic) {
-        renderTopic(chapter, topic);
-      } else if (chapter) {
-        renderChapter(chapter);
-      } else {
-        reader.replaceChildren();
-        updateZoom();
-      }
-
-      const pageTitle = view === 'example' ? depth.example.title : topic ? topic[1] : chapter?.title;
-      const viewLabel = view === 'mechanism' ? ' — Mechanism' : '';
-      document.title = pageTitle ? pageTitle + viewLabel + ' | Neural Control of Movement' : 'Neural Control of Movement';
-      if (moveFocus) {
-        const heading = chapter ? reader.querySelector('h1') : document.getElementById('overview-heading');
-        heading.focus({ preventScroll: true });
-        window.scrollTo(0, 0);
-      }
-    }
-
-    diagram.setAttribute('role', 'group');
-    overviewCards.forEach(linkOverviewCard);
-    document.getElementById('chapter-grid').innerHTML = chapters.map(chapter =>
-      '<li><a href="' + chapterHref(chapter.number) + '"><span class="chapter-number">' + chapter.number
-      + '</span><span>' + escapeHtml(chapter.title) + '</span></a></li>'
-    ).join('');
-
-    zoomOut.addEventListener('click', () => {
-      zoomIndex -= 1;
-      updateZoom();
-    });
-    zoomIn.addEventListener('click', () => {
-      zoomIndex += 1;
-      updateZoom();
-    });
-    document.getElementById('fit').addEventListener('click', () => {
-      zoomIndex = 0;
-      updateZoom();
-      viewer.scrollTo(0, 0);
-    });
-
-    document.getElementById('overview-tools').hidden = false;
-    window.addEventListener('resize', updateZoom);
-    window.addEventListener('hashchange', () => showPage(location.hash !== '#chapters'));
-    window.addEventListener('beforeprint', () => redrawChart?.());
-    showPage();
-
-  </script>
+  <script src="movement-guide.js"></script>
   <script src="site.js"></script>
 </body>
 </html>
