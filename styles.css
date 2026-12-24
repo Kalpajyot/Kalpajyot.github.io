@@ -103,7 +103,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); }
 .nav-links a:hover::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
-.menu-toggle, .theme-toggle {
+.menu-toggle, .theme-toggle, .sound-toggle {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
@@ -113,8 +113,18 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 }
 .menu-toggle { display: none; padding: 8px 14px; font-size: .8rem; }
 .theme-toggle { padding: 8px 13px; min-width: 94px; color: var(--accent); font-size: .75rem; white-space: nowrap; }
-html:not(.js) .theme-toggle { display: none; }
-.menu-toggle:hover, .theme-toggle:hover { border-color: var(--accent); background: var(--surface-tint); }
+.sound-toggle { padding: 8px 13px 8px 11px; min-width: 104px; color: var(--accent); font-size: .75rem; white-space: nowrap; }
+.sound-toggle::before { content: "\266A"; display: inline-block; margin-right: 6px; transition: transform .3s ease; }
+.sound-toggle[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-tint); }
+.sound-toggle[aria-pressed="true"]::before { animation: note-bob 2.4s ease-in-out infinite; }
+@keyframes note-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px) rotate(-8deg); } }
+html:not(.js) .theme-toggle, html:not(.js) .sound-toggle { display: none; }
+.sound-toggle[hidden] { display: none; }
+.menu-toggle:hover, .theme-toggle:hover, .sound-toggle:hover { border-color: var(--accent); background: var(--surface-tint); }
+@media (min-width: 901px) and (max-width: 1000px) {
+  .sound-toggle { min-width: 0; padding: 8px 12px; font-size: 0; }
+  .sound-toggle::before { margin-right: 0; font-size: .85rem; }
+}
 
 .hero-banner {
   display: block;
@@ -437,7 +447,7 @@ html:not(.js) .theme-toggle { display: none; }
   html:not(.js) .nav-links { flex-wrap: wrap; gap: 12px 18px; }
   .nav-links a { padding: 10px 0; font-size: .9rem; }
   .nav-links a::after { right: auto; width: 40px; }
-  .theme-toggle { align-self: flex-start; margin-top: 8px; }
+  .theme-toggle, .sound-toggle { align-self: flex-start; margin-top: 8px; }
   .research-grid, .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .movement-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .movement-map li:nth-child(3)::after { display: none; }
