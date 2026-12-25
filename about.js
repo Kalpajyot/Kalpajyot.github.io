@@ -4,11 +4,22 @@ document.querySelectorAll('.storyboard').forEach(board => {
   const notes = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
   const playButton = board.querySelector('.story-play');
   const journey = board.closest('.journey-card');
+  const scene = journey ? journey.querySelector('.comic-scene') : null;
+  const stages = ['intend', 'prepare', 'act', 'sense'];
   let currentStep = 0;
   let timer;
 
+  const showStage = index => {
+    if (!scene) return;
+    // Restart the scene's animations even when the same stage is chosen again.
+    delete scene.dataset.stage;
+    void scene.offsetWidth;
+    scene.dataset.stage = stages[index] || stages[0];
+  };
+
   const selectStep = index => {
     currentStep = index;
+    showStage(index);
     buttons.forEach((button, position) => {
       const selected = position === index;
       button.setAttribute('aria-pressed', String(selected));
@@ -41,7 +52,7 @@ document.querySelectorAll('.storyboard').forEach(board => {
         return;
       }
       selectStep(currentStep + 1);
-      timer = setTimeout(advance, 2400);
+      timer = setTimeout(advance, 2800);
     };
 
     playButton.addEventListener('click', () => {
@@ -53,7 +64,7 @@ document.querySelectorAll('.storyboard').forEach(board => {
       playButton.setAttribute('aria-pressed', 'true');
       playButton.textContent = '❚❚ Pause journey';
       journey.dataset.playing = '';
-      timer = setTimeout(advance, 2400);
+      timer = setTimeout(advance, 2800);
     });
 
     document.addEventListener('visibilitychange', () => {
