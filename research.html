@@ -96,6 +96,35 @@
               <p class="lab-status" role="status">No preference yet. Add a clue to begin.</p>
               <p class="lab-caption">A simplified illustration of evidence accumulation. The values and threshold are arbitrary, not experimental recordings.</p>
             </section>
+            <section class="research-lab ddm-lab" id="ddm-demo" data-demo>
+              <div class="lab-heading"><div><h4>Watch a drift diffusion model</h4><p>On each trial, noisy evidence ramps up over time. The moment it hits a threshold, the decision is made and a movement is triggered.</p></div><button class="lab-reset" type="button">Reset</button></div>
+              <div class="ddm-stage">
+                <canvas class="ddm-canvas" role="img" aria-label="Drift diffusion model: evidence starts at zero and ramps toward a right or left threshold."></canvas>
+                <span class="ddm-response" aria-hidden="true"></span>
+              </div>
+              <div class="ddm-legend" aria-hidden="true">
+                <span class="ddm-key ddm-key-trace">Current trial</span>
+                <span class="ddm-key ddm-key-mean">Average ramp (drift)</span>
+                <span class="ddm-key ddm-key-ghost">Earlier trials</span>
+                <span class="ddm-key ddm-key-hist">Bars: decision-time distribution</span>
+              </div>
+              <div class="lab-actions">
+                <button class="lab-action ddm-play" type="button" aria-pressed="true">Pause</button>
+                <button class="lab-action ddm-step" type="button">Run one trial</button>
+              </div>
+              <div class="ddm-controls">
+                <label class="ddm-control"><span>Evidence strength (drift)</span><input class="ddm-drift" type="range" min="0" max="3" step="0.1" value="1.5"><output class="ddm-value">1.5</output></label>
+                <label class="ddm-control"><span>Threshold (caution)</span><input class="ddm-bound" type="range" min="0.6" max="1.6" step="0.05" value="1"><output class="ddm-value">1.00</output></label>
+                <label class="ddm-control"><span>Noise</span><input class="ddm-noise" type="range" min="0.4" max="1.6" step="0.1" value="1"><output class="ddm-value">1.0</output></label>
+              </div>
+              <dl class="ddm-stats">
+                <div><dt>Trials</dt><dd class="ddm-n">0</dd></div>
+                <div><dt>Chose right (correct)</dt><dd class="ddm-right">–</dd></div>
+                <div><dt>Mean decision time</dt><dd class="ddm-rt">–</dd></div>
+              </dl>
+              <p class="lab-status ddm-status" role="status" aria-live="off">Evidence starts at zero and drifts toward the right threshold, with random noise added every millisecond.</p>
+              <p class="lab-caption">Simulated as dx = v·dt + σ·dW in 1 ms steps and shown at half speed. Raise the threshold to see slower but more accurate choices; weaken the drift to see more errors. Parameters are unitless and illustrative, not fitted to data.</p>
+            </section>
             <section class="keyword-section" aria-label="Key concepts">
               <h4>Explore the keywords</h4><p>Open a term to learn how it relates to decision-making.</p>
               <div class="keyword-grid">
